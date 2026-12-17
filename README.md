@@ -3,16 +3,8 @@
 
 ## 1. Architecture and repository
 
-```text
-Load generator (HTTP POST + WebSocket subscriptions)
-    -> AWS ALB -> 4 Tomcat ingest servers (server-v2)
-    -> RabbitMQ topic exchange -> 10 resort queues
-    -> Consumer (consumer-v3) -> bounded write-behind batches -> MongoDB
-                              -> Redis analytics projection (when enabled)
-                              -> RabbitMQ leaderboard fanout -> ingest WebSockets
 
-Read clients -> Tomcat Stats / Metrics / Dashboard APIs -> MongoDB / Redis
-```
+![SkiTrak system architecture](architecture.png)
 
 | Directory | Contents |
 | --- | --- |
