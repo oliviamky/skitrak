@@ -1,0 +1,677 @@
+========== PREFLIGHT ==========
+MainPID=16158
+NRestarts=0
+ActiveState=active
+SubState=running
+InvocationID=62aad0bff37c4ac8a81a51143fa160f4
+Restart=on-failure
+RestartUSec=5s
+StartLimitIntervalUSec=0
+name	messages_ready	messages_unacknowledged	consumers
+resort.3.dlq	0	0	0
+resort.4	0	0	1
+resort.9	0	0	1
+resort.7.dlq	0	0	0
+leaderboard.server2	0	0	1
+resort.2	0	0	1
+resort.6.dlq	0	0	0
+leaderboard.server1	0	0	1
+resort.5	0	0	1
+resort.8.dlq	0	0	0
+resort.9.dlq	0	0	0
+leaderboard.server8	0	0	1
+resort.2.dlq	0	0	0
+resort.4.dlq	0	0	0
+resort.1	0	0	1
+resort.3	0	0	1
+resort.6	0	0	1
+resort.7	0	0	1
+resort.10	0	0	1
+resort.10.dlq	0	0	0
+resort.1.dlq	1	0	0
+leaderboard.server9	0	0	1
+resort.8	0	0	1
+resort.5.dlq	0	0	0
+PASS: Initial cluster healthy
+Recovery event: ca3c64ba-25f7-41ac-a2f5-1ff4f70a1830
+Admission probe: b66bdf96-f478-4227-a83a-4519b6a1da0f
+Post-recovery event: 4be52549-5fef-420a-b282-9fb26ccb066c
+========== TEST 8A: MONGODB UNREACHABLE ==========
+MongoDB network blocked
+bash: connect: No route to host
+bash: line 1: /dev/tcp/172.31.45.17/27017: No route to host
+UTC: 08:27:50Z
+Event: ca3c64ba-25f7-41ac-a2f5-1ff4f70a1830 HTTP=201
+{"eventId":"ca3c64ba-25f7-41ac-a2f5-1ff4f70a1830","resortID":"1","dayID":"1","skierID":"99021","liftID":"5","vertical":383,"time":100,"timestamp":"08:27:50.375833Z","serverId":"server9"}
+========== TEST 8B: CONSUMER FAILURE ==========
+Waiting for Consumer fail-stop: 0
+Waiting for Consumer fail-stop: 1
+Waiting for Consumer fail-stop: 2
+Waiting for Consumer fail-stop: 3
+Waiting for Consumer fail-stop: 4
+Waiting for Consumer fail-stop: 5
+Waiting for Consumer fail-stop: 6
+Waiting for Consumer fail-stop: 7
+Waiting for Consumer fail-stop: 8
+PASS: New Consumer invocation detected
+MainPID=26058
+NRestarts=1
+ActiveState=active
+SubState=running
+InvocationID=26de9c95476a4b778c908111c74a8700
+========== RABBITMQ MESSAGE RETENTION ==========
+name	messages_ready	messages_unacknowledged	consumers
+resort.3.dlq	0	0	0
+resort.4	0	0	0
+resort.9	0	0	0
+resort.7.dlq	0	0	0
+leaderboard.server2	0	0	1
+resort.2	0	0	0
+resort.6.dlq	0	0	0
+leaderboard.server1	0	0	1
+resort.5	0	0	0
+resort.8.dlq	0	0	0
+resort.9.dlq	0	0	0
+leaderboard.server8	0	0	1
+resort.2.dlq	0	0	0
+resort.4.dlq	0	0	0
+resort.1	1	0	0
+resort.3	0	0	0
+resort.6	0	0	0
+resort.7	0	0	0
+resort.10	0	0	0
+resort.10.dlq	0	0	0
+resort.1.dlq	1	0	0
+leaderboard.server9	0	0	1
+resort.8	0	0	0
+resort.5.dlq	0	0	0
+Resort 1 pending: 1
+MongoDB document count during outage: 0
+PASS: Unpersisted message retained
+========== TEST 8C: ADMISSION CONTROL ==========
+UTC: 08:28:22Z
+Event: b66bdf96-f478-4227-a83a-4519b6a1da0f HTTP=503
+{"message":"ingest temporarily unavailable"}
+PASS: HTTP 503 observed during dependency failure
+========== RESTORE MONGODB NETWORK ==========
+MongoDB network restored
+PASS: MongoDB connectivity restored
+========== TEST 8D: AUTOMATIC RECOVERY ==========
+Recovery elapsed: 0s
+MainPID=0
+NRestarts=1
+ActiveState=activating
+SubState=auto-restart
+InvocationID=26de9c95476a4b778c908111c74a8700
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 11s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 23s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 36s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 49s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 61s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 73s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 85s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 97s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 109s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 121s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 133s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 144s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 161s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 173s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 188s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 200s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 212s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 226s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 240s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 254s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 266s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 292s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 304s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 316s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 328s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 340s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 352s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 365s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 376s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 388s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 400s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 412s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 425s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 436s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 448s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 460s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 471s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 483s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 494s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 506s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 518s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 531s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 543s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 554s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=1 Unacked=0 Consumers=0
+Recovery elapsed: 566s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=0 Unacked=0 Consumers=10
+Recovery event count: 1
+Redis projection ready: false
+Recovery elapsed: 580s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=0 Unacked=0 Consumers=10
+Recovery event count: 1
+Redis projection ready: false
+Recovery elapsed: 594s
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+Ready=0 Unacked=0 Consumers=10
+Recovery event count: 1
+Redis projection ready: true
+PASS: Automatic recovery completed
+Observed recovery time: 594s
+========== TEST 8E: POST-RECOVERY WRITE ==========
+UTC: 08:38:21Z
+Event: 4be52549-5fef-420a-b282-9fb26ccb066c HTTP=201
+{"eventId":"4be52549-5fef-420a-b282-9fb26ccb066c","resortID":"1","dayID":"1","skierID":"99023","liftID":"5","vertical":383,"time":100,"timestamp":"08:38:21.475194Z","serverId":"server1"}
+PASS: New event persisted after recovery
+========== FINAL CONSUMER STATE ==========
+MainPID=26211
+NRestarts=2
+ActiveState=active
+SubState=running
+InvocationID=da0f1703635b4435931599e0af87ac11
+========== FINAL QUEUE STATE ==========
+name	messages_ready	messages_unacknowledged	consumers
+resort.3.dlq	0	0	0
+resort.4	0	0	1
+resort.9	0	0	1
+resort.7.dlq	0	0	0
+leaderboard.server2	0	0	1
+resort.2	0	0	1
+resort.6.dlq	0	0	0
+leaderboard.server1	0	0	1
+resort.5	0	0	1
+resort.8.dlq	0	0	0
+resort.9.dlq	0	0	0
+leaderboard.server8	0	0	1
+resort.2.dlq	0	0	0
+resort.4.dlq	0	0	0
+resort.1	0	0	1
+resort.3	0	0	1
+resort.6	0	0	1
+resort.7	0	0	1
+resort.10	0	0	1
+resort.10.dlq	0	0	0
+resort.1.dlq	1	0	0
+leaderboard.server9	0	0	1
+resort.8	0	0	1
+resort.5.dlq	0	0	0
+========== RECOVERY JOURNAL ==========
+08:27:49 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:49 AM util.MongoDB logPoolStats
+08:27:49 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:49 AM ConsumerPool logQueueStats
+08:27:49 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:49 AM ConsumerPool logQueueStats
+08:27:51 ip-172-31-41-233.us-west-2.compute.internal java[16158]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:27:54 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:54 AM util.MongoDB logPoolStats
+08:27:54 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:54 AM ConsumerPool logQueueStats
+08:27:54 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:54 AM ConsumerPool logQueueStats
+08:27:56 ip-172-31-41-233.us-west-2.compute.internal java[16158]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:27:59 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:59 AM util.MongoDB logPoolStats
+08:27:59 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:59 AM ConsumerPool logQueueStats
+08:27:59 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:27:59 AM ConsumerPool logQueueStats
+08:28:01 ip-172-31-41-233.us-west-2.compute.internal java[16158]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:28:04 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:04 AM util.MongoDB logPoolStats
+08:28:04 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:04 AM ConsumerPool logQueueStats
+08:28:04 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:04 AM ConsumerPool logQueueStats
+08:28:06 ip-172-31-41-233.us-west-2.compute.internal java[16158]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:28:09 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:09 AM util.MongoDB logPoolStats
+08:28:09 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:09 AM ConsumerPool logQueueStats
+08:28:09 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:09 AM ConsumerPool logQueueStats
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:10 AM MongoBatchWriter openCircuit
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:10 AM ConsumerPool requestRecovery
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: SEVERE: MongoDB write unavailable
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: com.mongodb.MongoSocketReadTimeoutException: Timeout while receiving message
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.createReadTimeoutException(InternalStreamConnection.java:819)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.translateReadException(InternalStreamConnection.java:807)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:857)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.receiveCommandMessageResponse(InternalStreamConnection.java:517)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.sendAndReceiveInternal(InternalStreamConnection.java:448)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.lambda$sendAndReceive$0(InternalStreamConnection.java:375)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.sendAndReceive(InternalStreamConnection.java:378)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.UsageTrackingInternalConnection.sendAndReceive(UsageTrackingInternalConnection.java:111)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultConnectionPool$PooledConnection.sendAndReceive(DefaultConnectionPool.java:747)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.CommandProtocolImpl.execute(CommandProtocolImpl.java:61)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServer$DefaultServerProtocolExecutor.execute(DefaultServer.java:208)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServerConnection.executeProtocol(DefaultServerConnection.java:112)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServerConnection.command(DefaultServerConnection.java:82)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServer$OperationCountTrackingConnection.command(DefaultServer.java:306)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.executeCommand(MixedBulkWriteOperation.java:423)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.executeBulkWriteBatch(MixedBulkWriteOperation.java:270)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.lambda$execute$2(MixedBulkWriteOperation.java:206)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.lambda$withSourceAndConnection$0(SyncOperationHelper.java:131)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.withSuppliedResource(SyncOperationHelper.java:156)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.lambda$withSourceAndConnection$1(SyncOperationHelper.java:130)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.withSuppliedResource(SyncOperationHelper.java:156)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.withSourceAndConnection(SyncOperationHelper.java:129)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.lambda$execute$3(MixedBulkWriteOperation.java:191)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.lambda$decorateWriteWithRetries$0(MixedBulkWriteOperation.java:148)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.async.function.RetryingSyncSupplier.get(RetryingSyncSupplier.java:67)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:210)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:80)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.client.internal.MongoClusterImpl$OperationExecutorImpl.execute(MongoClusterImpl.java:446)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.client.internal.MongoCollectionImpl.executeBulkWrite(MongoCollectionImpl.java:470)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.client.internal.MongoCollectionImpl.bulkWrite(MongoCollectionImpl.java:450)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at MongoBatchWriter.writeBatch(MongoBatchWriter.java:248)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at MongoBatchWriter.runWriter(MongoBatchWriter.java:175)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.SocketStream.read(SocketStream.java:182)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:824)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:10 AM ConsumerPool lambda$start$11
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: WARNING: CHECKPOINT_INVALID: restart/rebuild required
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:10 AM ConsumerPool lambda$ackAfterBoth$18
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: WARNING: Persistence or aggregation failed
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: java.util.concurrent.CompletionException: com.mongodb.MongoSocketReadTimeoutException: Timeout while receiving message
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at MongoBatchWriter.fail(MongoBatchWriter.java:327)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at MongoBatchWriter.writeBatch(MongoBatchWriter.java:268)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at MongoBatchWriter.runWriter(MongoBatchWriter.java:175)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: Caused by: com.mongodb.MongoSocketReadTimeoutException: Timeout while receiving message
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.createReadTimeoutException(InternalStreamConnection.java:819)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.translateReadException(InternalStreamConnection.java:807)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:857)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.receiveCommandMessageResponse(InternalStreamConnection.java:517)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.sendAndReceiveInternal(InternalStreamConnection.java:448)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.lambda$sendAndReceive$0(InternalStreamConnection.java:375)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.sendAndReceive(InternalStreamConnection.java:378)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.UsageTrackingInternalConnection.sendAndReceive(UsageTrackingInternalConnection.java:111)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultConnectionPool$PooledConnection.sendAndReceive(DefaultConnectionPool.java:747)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.CommandProtocolImpl.execute(CommandProtocolImpl.java:61)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServer$DefaultServerProtocolExecutor.execute(DefaultServer.java:208)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServerConnection.executeProtocol(DefaultServerConnection.java:112)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServerConnection.command(DefaultServerConnection.java:82)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.DefaultServer$OperationCountTrackingConnection.command(DefaultServer.java:306)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.executeCommand(MixedBulkWriteOperation.java:423)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.executeBulkWriteBatch(MixedBulkWriteOperation.java:270)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.lambda$execute$2(MixedBulkWriteOperation.java:206)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.lambda$withSourceAndConnection$0(SyncOperationHelper.java:131)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.withSuppliedResource(SyncOperationHelper.java:156)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.lambda$withSourceAndConnection$1(SyncOperationHelper.java:130)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.withSuppliedResource(SyncOperationHelper.java:156)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.SyncOperationHelper.withSourceAndConnection(SyncOperationHelper.java:129)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.lambda$execute$3(MixedBulkWriteOperation.java:191)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.lambda$decorateWriteWithRetries$0(MixedBulkWriteOperation.java:148)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.async.function.RetryingSyncSupplier.get(RetryingSyncSupplier.java:67)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:210)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.operation.MixedBulkWriteOperation.execute(MixedBulkWriteOperation.java:80)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.client.internal.MongoClusterImpl$OperationExecutorImpl.execute(MongoClusterImpl.java:446)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.client.internal.MongoCollectionImpl.executeBulkWrite(MongoCollectionImpl.java:470)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.client.internal.MongoCollectionImpl.bulkWrite(MongoCollectionImpl.java:450)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at MongoBatchWriter.writeBatch(MongoBatchWriter.java:248)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.SocketStream.read(SocketStream.java:182)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at com.mongodb.internal.connection.InternalStreamConnection.receiveResponseBuffers(InternalStreamConnection.java:824)
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: 8:28:10 AM ConsumerPool main
+08:28:10 ip-172-31-41-233.us-west-2.compute.internal java[16158]: SEVERE: FATAL_CONSUMER MongoDB write unavailable
+08:28:11 ip-172-31-41-233.us-west-2.compute.internal systemd[1]: skitrak-consumer.service: Failed with result 'exit-code'.
+08:28:16 ip-172-31-41-233.us-west-2.compute.internal systemd[1]: skitrak-consumer.service: Scheduled restart job, restart counter is at 1.
+08:28:16 ip-172-31-41-233.us-west-2.compute.internal systemd[1]: Started skitrak-consumer.service - SkiTrak RabbitMQ Consumer.
+08:28:16 ip-172-31-41-233.us-west-2.compute.internal java[26058]: SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool close
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool close
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: INFO: TIMING_SUMMARY_STARTED
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: INFO: BATCH_ACK_METRICS ackCalls=0 fallbackChannels=0 multiAckCalls=0 maxAckBatch=0 nackCalls=0 ackSendFailures=0 ackGenerations=0 connectionRecoveries=0 staleDeliveries=0 staleCompletions=0 tracked=0 maxTrackedPerChannel=0
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool printTimingStats
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: 8:28:20 AM ConsumerPool close
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]: Exception in thread "main" com.mongodb.MongoTimeoutException: Timed out while waiting for a server that matches ReadPreferenceServerSelector{readPreference=primary}. Client view of cluster state is {type=UNKNOWN, servers=[{address=172.31.45.17:27017, type=UNKNOWN, state=CONNECTING, exception={com.mongodb.MongoSocketOpenException: Exception opening socket}, caused by {java.net.ConnectException: No route to host (connect failed)}}]
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.connection.BaseCluster.logAndThrowTimeoutException(BaseCluster.java:427)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.connection.BaseCluster.lambda$selectServer$0(BaseCluster.java:154)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.Timeout.lambda$onExistsAndExpired$16(Timeout.java:236)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.Timeout.lambda$run$10(Timeout.java:201)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.TimePoint.checkedCall(TimePoint.java:99)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.Timeout.call(Timeout.java:174)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.Timeout.run(Timeout.java:194)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.Timeout.onExistsAndExpired(Timeout.java:233)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.time.Timeout.onExpired(Timeout.java:226)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.connection.BaseCluster.selectServer(BaseCluster.java:153)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.connection.SingleServerCluster.selectServer(SingleServerCluster.java:47)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.binding.ClusterBinding.getReadConnectionSource(ClusterBinding.java:82)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.ClientSessionBinding.getConnectionSource(ClientSessionBinding.java:108)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.ClientSessionBinding.getReadConnectionSource(ClientSessionBinding.java:88)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.SyncOperationHelper.withSuppliedResource(SyncOperationHelper.java:148)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.SyncOperationHelper.withSourceAndConnection(SyncOperationHelper.java:129)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.SyncOperationHelper.lambda$executeRetryableRead$4(SyncOperationHelper.java:195)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.SyncOperationHelper.lambda$decorateReadWithRetries$13(SyncOperationHelper.java:317)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.async.function.RetryingSyncSupplier.get(RetryingSyncSupplier.java:67)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.SyncOperationHelper.executeRetryableRead(SyncOperationHelper.java:201)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.SyncOperationHelper.executeRetryableRead(SyncOperationHelper.java:180)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.internal.operation.CommandReadOperation.execute(CommandReadOperation.java:52)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.MongoClusterImpl$OperationExecutorImpl.execute(MongoClusterImpl.java:424)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.MongoDatabaseImpl.executeCommand(MongoDatabaseImpl.java:215)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.MongoDatabaseImpl.runCommand(MongoDatabaseImpl.java:184)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.MongoDatabaseImpl.runCommand(MongoDatabaseImpl.java:179)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at com.mongodb.client.internal.MongoDatabaseImpl.runCommand(MongoDatabaseImpl.java:169)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at ConsumerPool.start(ConsumerPool.java:160)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal java[26058]:         at ConsumerPool.main(ConsumerPool.java:800)
+08:28:20 ip-172-31-41-233.us-west-2.compute.internal systemd[1]: skitrak-consumer.service: Failed with result 'exit-code'.
+08:28:25 ip-172-31-41-233.us-west-2.compute.internal systemd[1]: skitrak-consumer.service: Scheduled restart job, restart counter is at 2.
+08:28:25 ip-172-31-41-233.us-west-2.compute.internal systemd[1]: Started skitrak-consumer.service - SkiTrak RabbitMQ Consumer.
+08:28:25 ip-172-31-41-233.us-west-2.compute.internal java[26211]: SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:44 AM ConsumerPool restoreFromMongo
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: AGGREGATOR_RECOVERED persistedUniqueEvents=10500009
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:44 AM ConsumerPool publishCheckpoint
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:44 AM MongoBatchWriter <init>
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:44 AM ConsumerPool start
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:44 AM ConsumerPool start
+08:37:44 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: ConsumerPool started: channels=10, registrations=10, initialThreads=10, maxThreads=10, prefetch=1000, dynamicScaling=false, poolSize=10, batchAckSize=50
+08:37:49 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:37:49 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:49 AM util.MongoDB logPoolStats
+08:37:49 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:49 AM ConsumerPool logQueueStats
+08:37:49 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:49 AM ConsumerPool logQueueStats
+08:37:54 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:37:54 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:54 AM util.MongoDB logPoolStats
+08:37:54 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:54 AM ConsumerPool logQueueStats
+08:37:54 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:54 AM ConsumerPool logQueueStats
+08:37:59 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:37:59 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:59 AM util.MongoDB logPoolStats
+08:37:59 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:59 AM ConsumerPool logQueueStats
+08:37:59 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:37:59 AM ConsumerPool logQueueStats
+08:38:04 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:38:04 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:04 AM util.MongoDB logPoolStats
+08:38:04 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:04 AM ConsumerPool logQueueStats
+08:38:04 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:04 AM ConsumerPool logQueueStats
+08:38:09 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:38:09 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:09 AM util.MongoDB logPoolStats
+08:38:09 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:09 AM ConsumerPool logQueueStats
+08:38:09 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:09 AM ConsumerPool logQueueStats
+08:38:14 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:38:14 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:14 AM ConsumerPool publishCheckpoint
+08:38:14 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:14 AM util.MongoDB logPoolStats
+08:38:14 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:14 AM ConsumerPool logQueueStats
+08:38:14 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:14 AM ConsumerPool logQueueStats
+08:38:19 ip-172-31-41-233.us-west-2.compute.internal java[26211]: INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+08:38:19 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:19 AM util.MongoDB logPoolStats
+08:38:19 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:19 AM ConsumerPool logQueueStats
+08:38:19 ip-172-31-41-233.us-west-2.compute.internal java[26211]: 8:38:19 AM ConsumerPool logQueueStats
+========== FINAL RESULTS ==========
+Automatic restart: true
+Message retention observed: true
+Admission rejection observed: true
+Automatic recovery: true
+Post-recovery persistence: true
+========== ALL TEST 8 CHECKS PASSED ==========

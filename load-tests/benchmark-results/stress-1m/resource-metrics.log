@@ -1,0 +1,14 @@
+04:07:24Z mongo_free_KiB=16399420 ready=0 unacked=0 dlq=0 largest_resort_ready=0
+04:07:38Z mongo_free_KiB=16399352 ready=0 unacked=0 dlq=0 largest_resort_ready=0
+04:07:45Z mongo_free_KiB=16399352 ready=0 unacked=2701 dlq=0 largest_resort_ready=0
+04:07:54Z mongo_free_KiB=16399368 ready=0 unacked=2379 dlq=0 largest_resort_ready=0
+04:08:02Z mongo_free_KiB=16383016 ready=0 unacked=2261 dlq=0 largest_resort_ready=0
+04:08:10Z mongo_free_KiB=16377196 ready=0 unacked=4330 dlq=0 largest_resort_ready=0
+04:08:18Z mongo_free_KiB=16368612 ready=25683 unacked=9890 dlq=0 largest_resort_ready=3099
+04:08:26Z mongo_free_KiB=16237704 ready=36649 unacked=10000 dlq=0 largest_resort_ready=4111
+04:08:33Z mongo_free_KiB=16237704 ready=22804 unacked=9850 dlq=0 largest_resort_ready=2850
+04:08:42Z mongo_free_KiB=16233832 ready=10705 unacked=10000 dlq=0 largest_resort_ready=1739
+04:08:50Z mongo_free_KiB=16225584 ready=5300 unacked=9902 dlq=0 largest_resort_ready=1162
+04:08:58Z mongo_free_KiB=16176424 ready=0 unacked=4203 dlq=0 largest_resort_ready=0
+04:09:07Z mongo_free_KiB=16270400 ready=0 unacked=8035 dlq=0 largest_resort_ready=0
+04:09:15Z mongo_free_KiB=16270400 ready=20189 unacked=10000 dlq=0 largest_resort_ready=2341

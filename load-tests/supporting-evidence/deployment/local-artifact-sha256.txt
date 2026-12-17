@@ -1,0 +1,2 @@
+ce5d71df2ece61d868762f354a03789a7c55ff7bae580a85f5fc70ec4affc401  ski-consumer-1.0-SNAPSHOT.jar
+16b7527feae115833bcb387df90bf5d3c2c5df47c916980c35d193b1897e2b91  server-v2-1.0-SNAPSHOT.war

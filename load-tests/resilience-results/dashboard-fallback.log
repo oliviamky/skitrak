@@ -1,0 +1,124 @@
+========== PREPARING TEST DATA ==========
+Event ID: 7b494bde-aa1c-49b4-8277-649ca8909392
+POST status: 201
+========== TEST 1: NORMAL ==========
+UTC: 08:08:18Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:14.263Z
+{"schemaVersion": 1, "generatedAtMs": 0, "startTime": "08:03:14.263Z", "endTime": "08:08:14.263Z", "topN": 10, "data": {"activeSkiers": 0, "swipesPerSecond": [], "swipesPerMinute": [], "mostActiveSkiers": [], "mostActiveResorts": [], "participationPatterns": []}}
+UTC: 08:08:19Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:14.263Z
+{"schemaVersion": 1, "generatedAtMs": 0, "startTime": "08:03:14.263Z", "endTime": "08:08:14.263Z", "topN": 10, "data": {"activeSkiers": 0, "swipesPerSecond": [], "swipesPerMinute": [], "mostActiveSkiers": [], "mostActiveResorts": [], "participationPatterns": []}}
+UTC: 08:08:21Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:14.263Z
+{"schemaVersion": 1, "generatedAtMs": 0, "startTime": "08:03:14.263Z", "endTime": "08:08:14.263Z", "topN": 10, "data": {"activeSkiers": 0, "swipesPerSecond": [], "swipesPerMinute": [], "mostActiveSkiers": [], "mostActiveResorts": [], "participationPatterns": []}}
+UTC: 08:08:22Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:14.263Z
+{"schemaVersion": 1, "generatedAtMs": 0, "startTime": "08:03:14.263Z", "endTime": "08:08:14.263Z", "topN": 10, "data": {"activeSkiers": 0, "swipesPerSecond": [], "swipesPerMinute": [], "mostActiveSkiers": [], "mostActiveResorts": [], "participationPatterns": []}}
+UTC: 08:08:23Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:14.263Z
+{"schemaVersion": 1, "generatedAtMs": 0, "startTime": "08:03:14.263Z", "endTime": "08:08:14.263Z", "topN": 10, "data": {"activeSkiers": 0, "swipesPerSecond": [], "swipesPerMinute": [], "mostActiveSkiers": [], "mostActiveResorts": [], "participationPatterns": []}}
+UTC: 08:08:24Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:14.263Z
+{"schemaVersion": 1, "generatedAtMs": 0, "startTime": "08:03:14.263Z", "endTime": "08:08:14.263Z", "topN": 10, "data": {"activeSkiers": 0, "swipesPerSecond": [], "swipesPerMinute": [], "mostActiveSkiers": [], "mostActiveResorts": [], "participationPatterns": []}}
+UTC: 08:08:25Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:08:24.301Z
+{"schemaVersion": 1, "generatedAtMs": 10038, "startTime": "08:03:24.301Z", "endTime": "08:08:24.301Z", "topN": 10, "data": {"activeSkiers": 1, "swipesPerSecond": [{"swipes": 1, "bucket": "08:08:18.000Z"}], "swipesPerMinute": [{"swipes": 1, "bucket": "08:08:00.000Z"}], "mostActiveSkiers": [{"totalVertical": 383, "skierID": "99001"}], "mostActiveResorts": [{"totalSwipes": 1, "resortID": "1"}], "participationPatterns": [{"uniqueSkiers": 1, "totalSwipes": 1, "resortID": "1", "dayID": "1", "hour": 1.0}]}}
+PASS: Normal operation
+========== TEST 2: MONGODB UNREACHABLE ==========
+UTC: 08:08:27Z
+HTTP/1.1 200 
+X-Data-Source: redis-fallback
+X-Data-Stale: true
+X-Data-As-Of: 08:08:24.301Z
+{"schemaVersion": 1, "generatedAtMs": 10038, "startTime": "08:03:24.301Z", "endTime": "08:08:24.301Z", "topN": 10, "data": {"activeSkiers": 1, "swipesPerSecond": [{"swipes": 1, "bucket": "08:08:18.000Z"}], "swipesPerMinute": [{"swipes": 1, "bucket": "08:08:00.000Z"}], "mostActiveSkiers": [{"totalVertical": 383, "skierID": "99001"}], "mostActiveResorts": [{"totalSwipes": 1, "resortID": "1"}], "participationPatterns": [{"uniqueSkiers": 1, "totalSwipes": 1, "resortID": "1", "dayID": "1", "hour": 1.0}]}}
+PASS: Redis fallback
+========== TEST 3: BOTH UNREACHABLE ==========
+UTC: 08:08:27Z
+HTTP/1.1 200 
+X-Data-Source: local-snapshot
+X-Data-Stale: true
+X-Data-As-Of: 08:08:24.301Z
+{"schemaVersion": 1, "generatedAtMs": 10038, "startTime": "08:03:24.301Z", "endTime": "08:08:24.301Z", "topN": 10, "data": {"activeSkiers": 1, "swipesPerSecond": [{"swipes": 1, "bucket": "08:08:18.000Z"}], "swipesPerMinute": [{"swipes": 1, "bucket": "08:08:00.000Z"}], "mostActiveSkiers": [{"totalVertical": 383, "skierID": "99001"}], "mostActiveResorts": [{"totalSwipes": 1, "resortID": "1"}], "participationPatterns": [{"uniqueSkiers": 1, "totalSwipes": 1, "resortID": "1", "dayID": "1", "hour": 1.0}]}}
+PASS: Local snapshot fallback
+========== TEST 4: SNAPSHOT EXPIRATION ==========
+UTC: 08:08:57Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+PASS: Expired snapshot rejected
+========== TEST 5: RECOVERY ==========
+UTC: 08:08:57Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:08:58Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:08:59Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:01Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:02Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:03Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:04Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:05Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:06Z
+HTTP/1.1 503 
+X-Data-Source: unavailable
+X-Data-Stale: true
+{"message":"Dashboard data temporarily unavailable"}
+UTC: 08:09:07Z
+HTTP/1.1 200 
+X-Data-Source: materialized
+X-Data-Stale: false
+X-Data-As-Of: 08:09:06.342Z
+{"schemaVersion": 1, "generatedAtMs": 52079, "startTime": "08:04:06.342Z", "endTime": "08:09:06.342Z", "topN": 10, "data": {"activeSkiers": 1, "swipesPerSecond": [{"bucket": "08:08:18.000Z", "swipes": 1}], "swipesPerMinute": [{"bucket": "08:08:00.000Z", "swipes": 1}], "mostActiveSkiers": [{"skierID": "99001", "totalVertical": 383}], "mostActiveResorts": [{"resortID": "1", "totalSwipes": 1}], "participationPatterns": [{"resortID": "1", "dayID": "1", "hour": 1, "uniqueSkiers": 1, "totalSwipes": 1}]}}
+PASS: Read-path recovery
+========== ALL FIVE TESTS PASSED ==========

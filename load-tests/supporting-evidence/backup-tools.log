@@ -1,0 +1,10 @@
+/usr/bin/mongodump
+/usr/bin/mongorestore
+/usr/bin/mongoexport
+/usr/bin/gzip
+/usr/bin/sha256sum
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1   20G  5.0G   15G  25% /
+/dev/nvme0n1p1   20G  5.0G   15G  25% /
+986M	/var/lib/mongo
+1.2G	/var/lib/mongo

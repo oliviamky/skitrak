@@ -1,0 +1,27 @@
+INFO: TIMING_SUMMARY_STARTED
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_LAG_SUMMARY samples=500000 mean=1170.530 ms, max=4667 ms, >=100ms=229660 (45.93%), invalid=0
+4:01:15 AM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=58071 persistedDeliveries=500000 batches=501 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+4:01:15 AM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=58071 checkedOut=0 peakCheckedOut=4 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=519 mean=0.9172 ms p50=0.0445 ms p95=0.2703 ms p99=7.6677 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+4:01:15 AM util.MongoDB logPoolStats
+INFO: DB_POOL size=4 checkedOut=0 max=20
+4:01:15 AM ConsumerPool printTimingStats
+INFO: DB_WRITE_METRICS persistedDeliveries=500000 writeThroughput=10950.96 events/s batches=501 meanBatch=998.00 maxBatch=1000 bufferDepth=0 batchQueueDepth=0 batchQueueCapacity=4 sampledPeakQueuedBatches=4
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_DB_BATCH_WRITE samples=501 mean=228.9314 ms p50=262.1440 ms p95=402.6532 ms p99=457.1791 ms
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_JSON_DESERIALIZATION samples=500000 mean=0.0070 ms p50=0.0034 ms p95=0.0115 ms p99=0.0248 ms
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_SKIER_VERTICAL samples=500000 mean=0.0014 ms p50=0.0006 ms p95=0.0012 ms p99=0.0026 ms
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_TOPN samples=500000 mean=0.0006 ms p50=0.0002 ms p95=0.0007 ms p99=0.0076 ms
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_RESORT_LOCK_WAIT samples=500000 mean=0.0001 ms p50=0.0000 ms p95=0.0001 ms p99=0.0001 ms
+4:01:15 AM ConsumerPool printTimingStats
+INFO: BATCH_ACK_METRICS ackCalls=12471 fallbackChannels=0 multiAckCalls=12322 maxAckBatch=50 nackCalls=0 ackSendFailures=0 ackGenerations=0 connectionRecoveries=0 staleDeliveries=0 staleCompletions=0 tracked=0 maxTrackedPerChannel=1000
+4:01:15 AM ConsumerPool printTimingStats
+INFO: CONSUMER_INCOMPLETE_STATS received=500000 consumed=500000 processed=500000 aggregationFailures=0
+4:01:15 AM ConsumerPool printTimingStats
+INFO: TIMING_SUMMARY_COMPLETED

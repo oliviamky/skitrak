@@ -1,0 +1,31 @@
+metric,scope,unit,mean,peak,peakIntervalMean,waitCount,note
+MongoDB server-side active connections,connections.active,connections,10.633333333333333,14.0,,,30/30 samples
+Queries/sec,opcounters.query,queries/s,1.234755256332432,4.185768387482559,,,29 intervals
+Read commands/sec,metrics.commands,commands/s,1.234755256332432,4.185768387482559,,,"find + aggregate + count + distinct, may overlap Queries/sec"
+Write operations/sec,opcounters.insert + update + delete,ops/s,6898.405165277855,14176.01585728444,,,"Server operations received, including failures"
+Persisted swipes/sec,Consumer persistedDeliveries,swipes/s,5843.203477874708,14764.565043894654,,,"Successful deliveries over writer sampling window, including matched upserts"
+Database lock wait time,Collection.W,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Collection.r,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Collection.w,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Database.R,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Database.W,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Database.r,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Database.w,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Global.W,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Global.r,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Global.w,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,MultiDocumentTransactionsBarrier.W,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,Mutex.r,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,ReplicationStateTransition.w,us/wait,,,,,No comparable acquireWaitCount
+Database lock wait time,oplog.w,us/wait,,,,,No comparable acquireWaitCount
+WiredTiger cache-hit estimate,wiredTiger.cache,%,99.99699914674534,100.0,,,"29 valid intervals, weighted by page requests"
+MongoDB CPU,mongod,%,159.29364734166776,199.874,,,100% per CPU core
+MongoDB memory,mongod RSS,MiB,828.6296622983871,842.41015625,,,
+Disk I/O,nvme0n1 r/s,IOPS,0.0,0.0,,,"vol-018ff4dea4e6c63ad, 29 samples"
+Disk I/O,nvme0n1 rkB/s,KiB/s,0.0,0.0,,,"vol-018ff4dea4e6c63ad, 29 samples"
+Disk I/O,nvme0n1 r_await,ms,,0.0,,,"vol-018ff4dea4e6c63ad, No operation-weighted latency available"
+Disk I/O,nvme0n1 w/s,IOPS,50.93034482758622,178.2,,,"vol-018ff4dea4e6c63ad, 29 samples"
+Disk I/O,nvme0n1 wkB/s,KiB/s,2871.298275862069,11843.2,,,"vol-018ff4dea4e6c63ad, 29 samples"
+Disk I/O,nvme0n1 w_await,ms,1.358112770653631,2.67,,,"vol-018ff4dea4e6c63ad, 29 samples"
+Disk I/O,nvme0n1 aqu-sz,requests,0.06896551724137932,0.29,,,"vol-018ff4dea4e6c63ad, 29 samples"
+Disk I/O,nvme0n1 %util,%,2.689655172413794,5.8,,,"vol-018ff4dea4e6c63ad, 29 samples"

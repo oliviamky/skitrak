@@ -1,0 +1,127 @@
+D  client-part1/README.md
+D  client-part1/pom.xml
+D  client-part1/src/main/java/IngestPath.java
+D  client-part1/src/main/java/SkierServlet.java
+D  client-part1/src/main/java/model/LiftRide.java
+D  client-part1/src/main/java/model/ResponseMsg.java
+D  client-part1/src/main/java/model/SwipeGen.java
+D  client-part1/src/main/java/util/RequestMetric.java
+D  client-part1/src/main/java/util/RequestStats.java
+D  client-part2/src/main/java/LeaderboardSubscriber.java
+D  client-part2/src/main/java/model/LiftRide.java
+D  client-part2/src/main/java/model/ResponseMsg.java
+D  client-part2/src/main/java/model/SwipeGen.java
+D  client-part2/src/main/java/util/ClientConfig.java
+D  client-part2/src/main/java/util/RequestMetric.java
+D  client-part2/src/main/java/util/RequestStats.java
+D  client-part2/throughput_10s.csv
+R  client-part2/README.md -> consumer-v3/README.md
+A  consumer-v3/WEB-INF/web.xml
+R  client-part2/pom.xml -> consumer-v3/pom.xml
+AM consumer-v3/src/main/java/Aggregator.java
+A  consumer-v3/src/main/java/AsyncLeaderboardBroadcast.java
+A  consumer-v3/src/main/java/AsyncLeaderboardChannelPool.java
+AM consumer-v3/src/main/java/AutoScale.java
+AM consumer-v3/src/main/java/BatchAckState.java
+AM consumer-v3/src/main/java/ConsumerPool.java
+A  consumer-v3/src/main/java/DeadLetterQueue.java
+RM client-part2/src/main/java/IngestPath.java -> consumer-v3/src/main/java/IngestPath.java
+R  client-part1/src/main/java/LeaderboardSubscriber.java -> consumer-v3/src/main/java/LeaderboardSubscriber.java
+AM consumer-v3/src/main/java/MetricsClient.java
+AM consumer-v3/src/main/java/MongoBatchWriter.java
+AM consumer-v3/src/main/java/RedisBuckets.java
+AM consumer-v3/src/main/java/TopN.java
+A  consumer-v3/src/main/java/model/QueueMessage.java
+A  consumer-v3/src/main/java/model/SkierNode.java
+R  Server/src/main/java/model/SwipeGen.java -> consumer-v3/src/main/java/model/SwipeGen.java
+R  client-part1/src/main/java/util/ClientConfig.java -> consumer-v3/src/main/java/util/ClientConfig.java
+A  consumer-v3/src/main/java/util/ConsumerLag.java
+AM consumer-v3/src/main/java/util/MongoDB.java
+R  Server/src/main/java/util/RequestMetric.java -> consumer-v3/src/main/java/util/RequestMetric.java
+A  consumer-v3/src/main/java/util/RequestPacer.java
+R  client-part2/src/main/java/util/Stats.java -> consumer-v3/src/main/java/util/Stats.java
+A  consumer-v3/src/main/java/util/TimeMetric.java
+AM consumer-v3/src/test/java/MongoBatchWriterIntegrationTest.java
+A  consumer-v3/src/test/java/PacerTest.java
+A  consumer-v3/throughput_10s.csv
+AM database/schema.js
+AM load-tests/deployment/cluster.env
+AM load-tests/deployment/deploy-ec1-ec3.sh
+AM load-tests/deployment/deploy-ec2.sh
+A  load-tests/deployment/deploy-mongodb.sh
+AM load-tests/deployment/deploy-redis.sh
+A  load-tests/deployment/mongodb-config.sh
+AM load-tests/deployment/run-benchmark.sh
+AM load-tests/deployment/run-query-benchmark.sh
+A  load-tests/deployment/setup-rabbitmq.sh
+A  load-tests/deployment/test/test-redis-cache.sh
+A  load-tests/monitoring/mongo-metrics.js
+ D "results/Little's Law Prediction vs. Actual Throughput.png"
+ D results/Part1screeshot.png
+ D results/Part2screenshot_1.png
+ D results/Part2screenshot_2.png
+ D results/Part2screenshot_3.png
+ D "results/synethic_leaderboard_pushes 9.29.17\342\200\257PM.png"
+R  Server/README.md -> server-v2/README.md
+RM Server/pom.xml -> server-v2/pom.xml
+AM server-v2/src/main/java/AnalyticsRefresh.java
+AM server-v2/src/main/java/ChannelPool.java
+A  server-v2/src/main/java/DeadLetterQueue.java
+RM Server/src/main/java/LeaderboardEndpoint.java -> server-v2/src/main/java/LeaderboardEndpoint.java
+AM server-v2/src/main/java/LeaderboardStartup.java
+AM server-v2/src/main/java/LeaderboardSubscriber.java
+AM server-v2/src/main/java/MaterializedAnalytics.java
+AM server-v2/src/main/java/MetricsServlet.java
+AM server-v2/src/main/java/Reader.java
+AM server-v2/src/main/java/RedisWindow.java
+RM Server/src/main/java/SkierServlet.java -> server-v2/src/main/java/SkierServlet.java
+AM server-v2/src/main/java/StatsService.java
+AM server-v2/src/main/java/SwipeQueries.java
+R  Server/src/main/java/model/LiftRide.java -> server-v2/src/main/java/model/LiftRide.java
+AM server-v2/src/main/java/model/QueueMessage.java
+R  Server/src/main/java/model/ResponseMsg.java -> server-v2/src/main/java/model/ResponseMsg.java
+A  server-v2/src/main/java/resources/lift_vertical.json
+AM server-v2/src/main/java/util/MongoDB.java
+AM server-v2/src/main/java/util/Redis.java
+R  Server/src/main/java/util/RequestStats.java -> server-v2/src/main/java/util/RequestStats.java
+AM server-v2/src/main/java/util/ServerConfig.java
+AM server-v2/src/main/java/util/TimeMetric.java
+RM Server/web/WEB-INF/web.xml -> server-v2/web/WEB-INF/web.xml
+RM Server/web/index.jsp -> server-v2/web/index.jsp
+?? ....
+?? Archive.zip
+?? consumer-v3/dependency-reduced-pom.xml
+?? consumer-v3/src/main/java/CompactUuidSet.java
+?? consumer-v3/src/main/java/EventPayloadConflictException.java
+?? consumer-v3/src/main/java/OverloadRetryPolicy.java
+?? consumer-v3/src/main/java/util/SwipeBson.java
+?? consumer-v3/src/test/java/CompactSwipeCodecTest.java
+?? consumer-v3/src/test/java/CompactSwipeFixture.java
+?? consumer-v3/src/test/java/ConflictDeadLetterTest.java
+?? consumer-v3/src/test/java/EventConflictIsolationTest.java
+?? consumer-v3/src/test/java/MongoBatchWriterParallelTest.java
+?? database/tests/
+?? load-tests/deployment.zip
+?? load-tests/deployment/configure-resilience.sh
+?? load-tests/deployment/monitor-benchmark.sh
+?? load-tests/deployment/prepare-compact-db.sh
+?? load-tests/deployment/setup-mongodb-monitor.sh
+?? load-tests/deployment/ssh-all.sh
+?? load-tests/deployment/test/test-redis-preflight.py
+?? load-tests/monitoring/benchmark-results/
+?? "load-tests/monitoring/monitoring log /"
+?? load-tests/monitoring/redis-benchmark/
+?? load-tests/monitoring/redis-comparison/
+?? load-tests/monitoring/redis-distributed/
+?? load-tests/monitoring/redis-validation/
+?? load-tests/monitoring/resource-logs/
+?? load-tests/monitoring/snapshot-comparison/
+?? monitoring/
+?? out/
+?? resilience-read-test.log
+?? server-v2/src/main/java/DashboardServlet.java
+?? server-v2/src/main/java/DashboardSnapshots.java
+?? server-v2/src/main/java/QueueAdmission.java
+?? server-v2/src/main/java/QueuePressureMonitor.java
+?? server-v2/src/main/java/util/SwipeBson.java
+?? server-v2/src/test/

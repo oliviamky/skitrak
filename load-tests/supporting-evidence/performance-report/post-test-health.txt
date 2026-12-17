@@ -1,0 +1,35 @@
+EC1 52.26.157.210 exit=0
+active
+{"message":"GET request processed for health"}
+
+EC3 35.89.121.80 exit=0
+active
+{"message":"GET request processed for health"}
+
+EC8 35.91.3.173 exit=0
+active
+{"message":"GET request processed for health"}
+
+EC9 44.244.121.105 exit=0
+active
+{"message":"GET request processed for health"}
+
+EC2 35.89.162.106 exit=0
+active
+
+EC4 34.222.156.195 exit=0
+active
+queues=20 ready=0 unacked=0
+
+EC5 54.245.173.8 exit=0
+active
+/dev/nvme0n1p1    20893676 4564140  16329536      22% /
+
+EC6 34.219.186.33 exit=0
+PONG
+used_memory:71476624
+maxmemory:4294967296
+
+EC7 44.251.55.209 exit=0
+{"message":"GET request processed for health"}
+HTTP 200

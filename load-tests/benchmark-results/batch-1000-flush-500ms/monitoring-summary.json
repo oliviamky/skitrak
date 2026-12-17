@@ -1,0 +1,226 @@
+{
+  "mongodb": {
+    "version": "8.0.38",
+    "engine": "wiredTiger",
+    "samples": 20,
+    "locks": {
+      "MultiDocumentTransactionsBarrier.W": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "ReplicationStateTransition.w": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Global.W": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Global.r": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Global.w": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Database.R": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Database.W": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Database.r": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Database.w": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Collection.W": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Collection.r": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Collection.w": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "Mutex.r": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      },
+      "oplog.w": {
+        "observedIntervals": 0,
+        "waits": null,
+        "timedWaits": null,
+        "peakIntervalMeanMicros": null,
+        "averageWaitMicros": null
+      }
+    },
+    "wiredTigerCacheHitEstimate": 0.9999649163085558,
+    "cacheEstimateIntervals": 19,
+    "queryIntervals": 19,
+    "cacheCounterIntervals": 19,
+    "cacheRequests": 3562909,
+    "meanCacheUtilization": 0.029206406329707744,
+    "meanReadCommandsPerSec": 1.6009971310991007,
+    "meanWriteOperationsPerSec": 5372.989351757336,
+    "activeSamples": 20,
+    "meanActiveConnections": 8.75,
+    "meanQueriesPerSec": 1.6009971310991007,
+    "peaks": {
+      "current": 21.0,
+      "active": 15.0,
+      "queriesPerSec": 3.1702001188825046,
+      "readCommandsPerSec": 3.1702001188825046,
+      "writeOperationsPerSec": 12383.392928088995,
+      "cacheUtilization": 0.048096631813442356,
+      "wiredTigerCacheHitEstimate": 1.0
+    }
+  },
+  "resources": {
+    "storage": {
+      "dbPath": "/var/lib/mongo",
+      "pathSource": "getCmdLineOpts",
+      "filesystem": {
+        "source": "/dev/nvme0n1p1",
+        "target": "/",
+        "fstype": "xfs",
+        "maj:min": "259:1"
+      },
+      "disks": {
+        "nvme0n1": {
+          "serial": "vol018ff4dea4e6c63ad",
+          "volumeId": "vol-018ff4dea4e6c63ad"
+        }
+      }
+    },
+    "peaks": {
+      "mongodCpuPct": 199.543,
+      "hostCpuPct": 100.0,
+      "mongodRssKiB": 618504.0
+    },
+    "meanMongodCpuPct": 99.14442362664279,
+    "meanMongodRssKiB": 618352.2,
+    "diskSamples": {
+      "nvme0n1": 18
+    },
+    "minDiskFreeKiB": 16313556,
+    "diskMeans": {
+      "nvme0n1": {
+        "r/s": 0.0,
+        "rkB/s": 0.0,
+        "r_await": null,
+        "w/s": 38.699999999999996,
+        "wkB/s": 2069.777777777778,
+        "w_await": 1.3271604938271602,
+        "aqu-sz": 0.051111111111111114,
+        "%util": 2.266666666666667
+      }
+    },
+    "diskPeaks": {
+      "nvme0n1": {
+        "r/s": 0.0,
+        "rkB/s": 0.0,
+        "r_await": 0.0,
+        "w/s": 135.2,
+        "wkB/s": 7518.4,
+        "w_await": 2.06,
+        "aqu-sz": 0.15,
+        "%util": 5.6
+      }
+    }
+  },
+  "application": {
+    "writerPeaks": {
+      "persistedPerSec": 13958.125623130609,
+      "bufferUtilization": 0.1,
+      "batchQueueUtilization": 1.0
+    },
+    "meanPersistedPerSec": 4325.708551060663,
+    "maxSustainedAtLeast30s": {
+      "start": 28903068,
+      "end": 28933221,
+      "seconds": 30.153,
+      "persistedPerSec": 11550.857294464897
+    },
+    "consumerPoolCumulative": {
+      "ts": 28973342,
+      "checkedOut": 0,
+      "peakCheckedOut": 4,
+      "failures": 0,
+      "timeouts": 0,
+      "success_samples": 530,
+      "success_meanMs": 0.8998,
+      "success_p50Ms": 0.0466,
+      "success_p95Ms": 0.0932,
+      "success_p99Ms": 1.2288,
+      "failure_samples": 0,
+      "failure_meanMs": null,
+      "failure_p50Ms": null,
+      "failure_p95Ms": null,
+      "failure_p99Ms": null
+    },
+    "clientHeapPeaks": {
+      "usedBytes": 392670192.0,
+      "committedBytes": 536870912.0,
+      "maxBytes": 2147483648.0
+    }
+  },
+  "producers": {
+    "confirmedByHost": {
+      "52.26.157.210": 125027,
+      "35.89.121.80": 124944,
+      "35.91.3.173": 125007,
+      "44.244.121.105": 125022
+    },
+    "confirmed": 500000
+  },
+  "problems": []
+}

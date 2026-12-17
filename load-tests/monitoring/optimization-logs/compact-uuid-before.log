@@ -1,0 +1,53 @@
+===== JVM Flags =====
+22316:
+-XX:CICompilerCount=2 -XX:ConcGCThreads=1 -XX:G1ConcRefinementThreads=2 -XX:G1HeapRegionSize=1048576 -XX:GCDrainStackTargetSize=64 -XX:InitialHeapSize=536870912 -XX:MarkStackSize=4194304 -XX:MaxHeapSize=2147483648 -XX:MaxNewSize=1287651328 -XX:MinHeapDeltaBytes=1048576 -XX:NonNMethodCodeHeapSize=5825164 -XX:NonProfiledCodeHeapSize=122916538 -XX:ProfiledCodeHeapSize=122916538 -XX:ReservedCodeCacheSize=251658240 -XX:+SegmentedCodeCache -XX:-THPStackMitigation -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseFastUnorderedTimeStamps -XX:+UseG1GC 
+===== Heap Info =====
+22316:
+ garbage-first heap   total 2089984K, used 753266K [0x0000000080000000, 0x0000000100000000)
+  region size 1024K, 87 young (89088K), 7 survivors (7168K)
+ Metaspace       used 25768K, capacity 26656K, committed 26928K, reserved 1073152K
+  class space    used 2753K, capacity 3139K, committed 3200K, reserved 1048576K
+===== Process Memory =====
+    PID     ELAPSED %CPU %MEM   RSS
+  22316       28:46  8.6 25.0 2005656
+===== Live Object Histogram =====
+22316:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:       6001478      192047296  java.util.concurrent.ConcurrentHashMap$Node (java.base@11.0.33)
+   2:       5000000      160000000  java.util.UUID (java.base@11.0.33)
+   3:           104       42011488  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@11.0.33)
+   4:       1014043       32763760  [B (java.base@11.0.33)
+   5:       1012846       24308304  java.lang.String (java.base@11.0.33)
+   6:        985237       23645688  java.lang.Long (java.base@11.0.33)
+   7:          2017         634592  [I (java.base@11.0.33)
+   8:          9062         517968  [Ljava.lang.Object; (java.base@11.0.33)
+   9:          4357         517440  java.lang.Class (java.base@11.0.33)
+  10:            19         228232  [J (java.base@11.0.33)
+  11:          5870         187840  java.lang.invoke.LambdaForm$Name (java.base@11.0.33)
+  12:          5609         179488  java.util.HashMap$Node (java.base@11.0.33)
+  13:           944          83072  java.lang.reflect.Method (java.base@11.0.33)
+  14:           654          82432  [Ljava.util.HashMap$Node; (java.base@11.0.33)
+  15:          1703          81744  java.lang.invoke.MemberName (java.base@11.0.33)
+  16:          2180          65176  [Ljava.lang.Class; (java.base@11.0.33)
+  17:            30          62568  [C (java.base@11.0.33)
+  18:          3497          55952  java.lang.Object (java.base@11.0.33)
+  19:           599          49584  [Ljava.lang.invoke.LambdaForm$Name; (java.base@11.0.33)
+  20:          1152          46080  java.lang.invoke.MethodType (java.base@11.0.33)
+  21:          1020          40800  model.SkierNode
+  22:          1269          40608  java.lang.invoke.MethodType$ConcurrentWeakInternSet$WeakEntry (java.base@11.0.33)
+  23:           554          37672  [Ljava.lang.ref.SoftReference; (java.base@11.0.33)
+  24:           728          34944  java.util.HashMap (java.base@11.0.33)
+  25:          1342          32208  java.lang.invoke.ResolvedMethodName (java.base@11.0.33)
+  26:           594          28512  java.lang.invoke.LambdaForm (java.base@11.0.33)
+  27:           858          25840  [Ljava.lang.String; (java.base@11.0.33)
+  28:           410          22960  java.lang.invoke.LambdaFormEditor$Transform (java.base@11.0.33)
+  29:           704          22528  java.lang.invoke.LambdaForm$NamedFunction (java.base@11.0.33)
+  30:            20          20800  [Lorg.bson.codecs.Codec;
+  31:           495          19800  java.lang.ref.SoftReference (java.base@11.0.33)
+  32:           323          18088  java.lang.invoke.MethodTypeForm (java.base@11.0.33)
+  33:           223          17840  java.lang.reflect.Constructor (java.base@11.0.33)
+  34:           259          16576  java.lang.Class$ReflectionData (java.base@11.0.33)
+  35:           408          16320  java.math.BigInteger (java.base@11.0.33)
+  36:           475          15200  java.lang.invoke.DirectMethodHandle (java.base@11.0.33)
+  37:           581          13944  java.security.Provider$ServiceKey (java.base@11.0.33)

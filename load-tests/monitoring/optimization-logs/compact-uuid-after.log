@@ -1,0 +1,64 @@
+===== JVM Flags =====
+23879:
+-XX:CICompilerCount=2 -XX:ConcGCThreads=1 -XX:G1ConcRefinementThreads=2 -XX:G1HeapRegionSize=1048576 -XX:GCDrainStackTargetSize=64 -XX:InitialHeapSize=536870912 -XX:MarkStackSize=4194304 -XX:MaxHeapSize=2147483648 -XX:MaxNewSize=1287651328 -XX:MinHeapDeltaBytes=1048576 -XX:NonNMethodCodeHeapSize=5825164 -XX:NonProfiledCodeHeapSize=122916538 -XX:ProfiledCodeHeapSize=122916538 -XX:ReservedCodeCacheSize=251658240 -XX:+SegmentedCodeCache -XX:-THPStackMitigation -XX:+UseCompressedClassPointers -XX:+UseCompressedOops -XX:+UseFastUnorderedTimeStamps -XX:+UseG1GC 
+===== Live Object Histogram =====
+23879:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:           531      134454152  [J (java.base@11.0.33)
+   2:       1014043       41141416  [B (java.base@11.0.33)
+   3:       1001537       32049184  java.util.concurrent.ConcurrentHashMap$Node (java.base@11.0.33)
+   4:       1012590       24302160  java.lang.String (java.base@11.0.33)
+   5:        985237       23645688  java.lang.Long (java.base@11.0.33)
+   6:           104        8457120  [Ljava.util.concurrent.ConcurrentHashMap$Node; (java.base@11.0.33)
+   7:          1899         631592  [I (java.base@11.0.33)
+   8:          4340         515424  java.lang.Class (java.base@11.0.33)
+   9:          8974         512128  [Ljava.lang.Object; (java.base@11.0.33)
+  10:          5867         187744  java.lang.invoke.LambdaForm$Name (java.base@11.0.33)
+  11:          5526         176832  java.util.HashMap$Node (java.base@11.0.33)
+  12:           937          82456  java.lang.reflect.Method (java.base@11.0.33)
+  13:           653          81904  [Ljava.util.HashMap$Node; (java.base@11.0.33)
+  14:          1681          80688  java.lang.invoke.MemberName (java.base@11.0.33)
+  15:          2151          64496  [Ljava.lang.Class; (java.base@11.0.33)
+  16:            30          62568  [C (java.base@11.0.33)
+  17:          3475          55600  java.lang.Object (java.base@11.0.33)
+  18:           598          49544  [Ljava.lang.invoke.LambdaForm$Name; (java.base@11.0.33)
+  19:          1135          45400  java.lang.invoke.MethodType (java.base@11.0.33)
+  20:          1352          43264  java.lang.invoke.MethodType$ConcurrentWeakInternSet$WeakEntry (java.base@11.0.33)
+  21:          1020          40800  model.SkierNode
+  22:           554          37672  [Ljava.lang.ref.SoftReference; (java.base@11.0.33)
+  23:           727          34896  java.util.HashMap (java.base@11.0.33)
+  24:          1320          31680  java.lang.invoke.ResolvedMethodName (java.base@11.0.33)
+  25:           593          28464  java.lang.invoke.LambdaForm (java.base@11.0.33)
+  26:           858          25840  [Ljava.lang.String; (java.base@11.0.33)
+  27:           410          22960  java.lang.invoke.LambdaFormEditor$Transform (java.base@11.0.33)
+  28:           703          22496  java.lang.invoke.LambdaForm$NamedFunction (java.base@11.0.33)
+  29:            20          20800  [Lorg.bson.codecs.Codec;
+  30:           492          19680  java.lang.ref.SoftReference (java.base@11.0.33)
+  31:           323          18088  java.lang.invoke.MethodTypeForm (java.base@11.0.33)
+  32:           221          17680  java.lang.reflect.Constructor (java.base@11.0.33)
+  33:           257          16448  java.lang.Class$ReflectionData (java.base@11.0.33)
+  34:           408          16320  java.math.BigInteger (java.base@11.0.33)
+  35:           457          14624  java.lang.invoke.DirectMethodHandle (java.base@11.0.33)
+  36:           582          13968  java.security.Provider$ServiceKey (java.base@11.0.33)
+  37:           228          12768  java.security.Provider$Service (java.base@11.0.33)
+===== Heap Info =====
+23879:
+ garbage-first heap   total 817152K, used 263365K [0x0000000080000000, 0x0000000100000000)
+  region size 1024K, 3 young (3072K), 0 survivors (0K)
+ Metaspace       used 25148K, capacity 26009K, committed 26240K, reserved 1073152K
+  class space    used 2715K, capacity 3127K, committed 3200K, reserved 1048576K
+===== Process Memory =====
+    PID     ELAPSED %CPU %MEM   RSS
+  23879       08:03 17.3 12.1 972424
+===== Consumer Memory =====
+04:49:22 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.04 MB, heapMax=2048.00 MB, usage=26.08%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:27 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.04 MB, heapMax=2048.00 MB, usage=26.08%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:32 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.56 MB, heapMax=2048.00 MB, usage=26.10%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:37 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.56 MB, heapMax=2048.00 MB, usage=26.10%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:42 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.59 MB, heapMax=2048.00 MB, usage=26.10%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:47 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.59 MB, heapMax=2048.00 MB, usage=26.10%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:52 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=534.62 MB, heapMax=2048.00 MB, usage=26.10%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:49:57 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=536.55 MB, heapMax=2048.00 MB, usage=26.20%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:50:02 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=536.58 MB, heapMax=2048.00 MB, usage=26.20%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10
+04:50:07 ip-172-31-41-233.us-west-2.compute.internal java[23879]: [ConsumerMemory] heapUsed=536.58 MB, heapMax=2048.00 MB, usage=26.20%, processed=0, eventIds=5000000, skierKeys=993261, pendingBroadcastIds=0, leaderboards=10

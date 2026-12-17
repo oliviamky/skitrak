@@ -1,0 +1,37 @@
+========== PREFLIGHT ==========
+Consumer PID: 16158
+PASS: Queues drained; DLQ=0
+========== TEST 7A: DUPLICATE ==========
+Document count after duplicate submission: 1
+Original canonical document:
+{"_id":{"$binary":{"base64":"o3oXCisGQquDDkHo6GKqRw==","subType":"04"}},"dayID":1,"liftID":5,"resortID":1,"serverId":"server9","skierID":99011,"time":100,"timestamp":{"$date":"08:20:55.539Z"},"vertical":383,"_confirmedWrite":"7a465c31-e578-46b6-a688-3c182508086c"}
+PASS: Duplicate event did not create another document
+========== TEST 7B: CONFLICT ==========
+Submitting same UUID with different time...
+HTTP/1.1 201 
+Date: 08:24:36 GMT
+Content-Type: application/json;charset=UTF-8
+Content-Length: 197
+Connection: keep-alive
+Set-Cookie: AWSALB=lXGbHNOYI+Jl1o6ZnYS1vq+2ASu3Y3SS4yJE+BeMYTQ2fDhfxAfu55auOwJ64LS4jcOowfi29cpZh+ODpu4NK8PkReUdeCK2BkrEyA8b8j0omSCmPvK2L500FUwv; Expires=08:24:36 GMT; Path=/
+Set-Cookie: AWSALBCORS=lXGbHNOYI+Jl1o6ZnYS1vq+2ASu3Y3SS4yJE+BeMYTQ2fDhfxAfu55auOwJ64LS4jcOowfi29cpZh+ODpu4NK8PkReUdeCK2BkrEyA8b8j0omSCmPvK2L500FUwv; Expires=08:24:36 GMT; Path=/; SameSite=None
+
+{"eventId":"a37a170a-2b06-42ab-830e-41e8e862aa47","resortID":"1","dayID":"1","skierID":"99011","liftID":"5","vertical":383,"time":101,"timestamp":"08:24:36.329066Z","serverId":"server1"}
+========== TEST 7C: VALID SUCCESSOR ==========
+New Event ID: a3257372-5019-4fe6-9e63-b944c5849d7b
+HTTP/1.1 201 
+Date: 08:24:36 GMT
+Content-Type: application/json;charset=UTF-8
+Content-Length: 197
+Connection: keep-alive
+Set-Cookie: AWSALB=QeYv5hVrCzbVkJDXYVSwbpZzJaOYvQ5nN3ysgQiFcpkWHaBvOm26jWMqPYOAsH/q9o9shfPv0L1mp4Ue8aBZIj3fs2wWi9Zmr3KbojKRbEhJenkNbRONOgZ3/pkh; Expires=08:24:36 GMT; Path=/
+Set-Cookie: AWSALBCORS=QeYv5hVrCzbVkJDXYVSwbpZzJaOYvQ5nN3ysgQiFcpkWHaBvOm26jWMqPYOAsH/q9o9shfPv0L1mp4Ue8aBZIj3fs2wWi9Zmr3KbojKRbEhJenkNbRONOgZ3/pkh; Expires=08:24:36 GMT; Path=/; SameSite=None
+
+{"eventId":"a3257372-5019-4fe6-9e63-b944c5849d7b","resortID":"1","dayID":"1","skierID":"99012","liftID":"5","vertical":383,"time":100,"timestamp":"08:24:36.492842Z","serverId":"server1"}
+PASS: Queues drained; DLQ=1
+========== VERIFY MONGODB ==========
+Event A document count: 1
+Event B document count: 1
+Canonical document after conflict:
+{"_id":{"$binary":{"base64":"o3oXCisGQquDDkHo6GKqRw==","subType":"04"}},"dayID":1,"liftID":5,"resortID":1,"serverId":"server9","skierID":99011,"time":100,"timestamp":{"$date":"08:20:55.539Z"},"vertical":383,"_confirmedWrite":"971c6556-df0a-4820-867a-db44a9317b61"}
+ERROR: Test failed at line 159

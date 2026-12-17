@@ -1,0 +1,24 @@
+========== PREFLIGHT ==========
+Consumer PID: 16158
+PASS: Queues drained; DLQ=0
+Projection ready: true
+Event A: a37a170a-2b06-42ab-830e-41e8e862aa47
+Event B: 84248ac2-b0a9-4ccf-869b-540016a95dcc
+========== TEST 6: REDIS FAILURE ==========
+Redis network blocked
+bash: connect: No route to host
+bash: line 1: /dev/tcp/172.31.37.222/6379: No route to host
+POST: a37a170a-2b06-42ab-830e-41e8e862aa47 time=100 HTTP=201
+PASS: Persisted a37a170a-2b06-42ab-830e-41e8e862aa47
+PASS: Queues drained; DLQ=0
+Checking projection invalidation...
+Projection ready: false
+08:21:06 ip-172-31-41-233.us-west-2.compute.internal java[16158]: WARNING: REDIS_BUCKETS_INVALID; rebuild on consumer restart
+Consumer PID before: 16158
+Consumer PID after:  16158
+PASS: Redis failure isolated from MongoDB writes
+========== RESTORE REDIS NETWORK ==========
+Redis route restored
+PASS: Redis connectivity restored
+========== TEST 7A: DUPLICATE ==========
+POST: a37a170a-2b06-42ab-830e-41e8e862aa47 time=100 HTTP=503

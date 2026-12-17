@@ -1,0 +1,163 @@
+CLIENT_THREADS=256
+CONSUMER_THREADS=10
+PREFETCH_COUNT=1000
+CHANNEL_POOL_SIZE=128
+BATCH_ACK_SIZE=50
+DB_BATCH_SIZE=100
+DB_FLUSH_MS=100
+DB_WRITER_THREADS=4
+MONGO_MAX_POOL_SIZE=10
+DYNAMIC_SCALING=false
+TOTAL_SWIPES=500000
+TARGET_RPS=0
+POST_RATE_LIMIT=0
+OVERLOAD_ENABLED=true
+OVERLOAD_GLOBAL_RPS=20000
+OVERLOAD_POLL_SECONDS=2
+OVERLOAD_INGEST_COUNT=4
+OVERLOAD_METRICS_URL=http://172.31.47.231:15692/metrics/detailed?vhost=/&family=queue_coarse_metrics&family=queue_consumer_count&family=queue_delivery_metrics&family=queue_exchange_metrics
+TARGET_HOST=skitrak-alb-940618536.us-west-2.elb.amazonaws.com
+TARGET_PORT=80
+CLIENT_LOCATION=remote
+CLIENT_INSTANCE=44.251.55.209
+INGEST_COUNT=4
+INGEST_SERVERS=52.26.157.210 35.89.121.80 35.91.3.173 44.244.121.105
+RESET_DB=true
+REDIS_ENABLED=true
+DEPLOY_REDIS=false
+RUN_SNAPSHOT=false
+Synchronizing Mac clock with time.apple.com...
++0.176223 +/- 0.021074 time.apple.com 17.253.16.253
+Run ID: 183058
+Saving artifacts: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058
+Checking remote client...
+/usr/bin/java
+/usr/bin/mvn
+Remote client environment: PASS
+ALB health check: attempt 1/5
+{"message":"GET request processed for health"}
+Remote client preflight: PASS
+Checking RabbitMQ metrics from ingest servers...
+Metrics preflight passed: 52.26.157.210
+Metrics preflight passed: 35.89.121.80
+Metrics preflight passed: 35.91.3.173
+Metrics preflight passed: 44.244.121.105
+Checking MongoDB maintenance prerequisites...
+Stopping Consumer before database reset...
+DB reset: deleted 10600010 swipes, 10 leaderboards, 0 analytics snapshots
+Applying Consumer tuning parameters...
+Applying ingest server tuning parameters...
+Restarting Consumer for a fresh measurement baseline...
+Queue ready=0 unacked=0 dlq=0
+INFO: ConsumerPool started: channels=10, registrations=10, initialThreads=10, maxThreads=10, prefetch=1000, dynamicScaling=false, poolSize=10, batchAckSize=50
+Allowing pressure monitors to initialize...
+Queue ready=0 unacked=0 dlq=0
+Launching benchmark client...
+Queue ready=0 unacked=0 dlq=0
+Queue ready=0 unacked=2282 dlq=0
+Queue ready=0 unacked=231 dlq=0
+Queue ready=0 unacked=773 dlq=0
+Queue ready=0 unacked=905 dlq=0
+Queue ready=0 unacked=1508 dlq=0
+Queue ready=1167 unacked=9812 dlq=0
+Queue ready=24 unacked=9453 dlq=0
+Queue ready=0 unacked=0 dlq=0
+Client complete: logical=500000 201=500000 failed=0 attempts=500143
+Waiting for resort queues to drain (three consecutive zero samples by default)...
+Draining: ready=0 unacked=0 dlq=0
+Draining: ready=0 unacked=0 dlq=0
+Draining: ready=0 unacked=0 dlq=0
+Waiting for complete Consumer timing summary...
+INFO: CONSUMER_INCOMPLETE_STATS received=500000 consumed=500000 processed=500000 aggregationFailures=0
+SkiTrak Assignment 3 Benchmark Report
+Run ID: 183058
+Consumer Invocation ID: 5c14599d49aa406cae29ed9142629388
+Result: PASS_WITH_RETRIES
+Note: Final count checks passed after HTTP retries. Event-level no-loss remains unverified.
+Expected logical swipes (warmup + main): 500000
+Client HTTP 201: 500000
+Client HTTP failed: 0
+Client HTTP attempts: 500143
+HTTP 429 attempts: 143
+HTTP 503 attempts: 0
+Overload protection enabled: true
+Configured global admission RPS: 20000
+Client extra HTTP attempts: 143
+Consumer received deliveries: 500000
+Consumer acknowledged deliveries: 500000
+MongoDB day 1 documents: before=0 after=500000 delta=500000 scopedDocuments=500000
+INFO: DB_WRITE_METRICS persistedDeliveries=500000 writeThroughput=9861.71 events/s batches=5002 meanBatch=99.96 maxBatch=100 bufferDepth=0 batchQueueDepth=0 batchQueueCapacity=4 sampledPeakQueuedBatches=4
+INFO: CONSUMER_TIMING_DB_BATCH_WRITE samples=5002 mean=27.9856 ms p50=27.5251 ms p95=49.8074 ms p99=77.5946 ms
+Consumer ACK calls: 14895
+Consumer fallback channels: 0
+Multi-ACK calls: 14695; max ACK batch: 50
+ACK send failures: 0; NACK calls: 0; generation changes: 0; connection recoveries: 0
+ACK stale deliveries: 0; stale completions: 0
+ACK tracked at end: 0; peak tracked per channel: 1000
+Consumer unique processed events (JVM): 500000
+Aggregation failures: 0
+RabbitMQ final ready: 0
+RabbitMQ final unacked: 0
+RabbitMQ final DLQ: 0
+Sampled peak ready depth: 1167
+Sampled mean ready depth: 85.07
+Sampled peak (ready + unacked): 10979
+Sampled mean (ready + unacked): 1868.21
+Other producer idle check: NOT AVAILABLE (requires isolated benchmark environment or ingestion gate)
+Consumer lag: INFO: CONSUMER_LAG_SUMMARY samples=500000 mean=40.296 ms, max=414 ms, >=100ms=78806 (15.76%), invalid=0
+Queue depth CSV: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058/queue-depth.csv
+Client log: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058/client.log
+Consumer journal: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058/consumer-journal.log
+Consumer summary: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058/consumer-summary.log
+
+Saved: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058
+Waiting for final leaderboard refresh...
+Query results: /Users/oliviamiuki/IdeaProjects/AssignmentOne/monitoring/benchmark-results/183058
+metrics-buckets PASS
+Monitoring window includes client startup, load, drain and enabled Metrics API stages.
+Producer confirmed count: 500000
+
+Database metrics | MongoDB 8.0.38 | wiredTiger
+Mean and peak over the monitoring window. N/A = unavailable or undefined.
+dbPath=/var/lib/mongo (getCmdLineOpts) | filesystem=/dev/nvme0n1p1 mount=/ type=xfs
+Disk I/O covers whole backing disks, including other traffic on shared volumes.
+MongoDB server-side active connections [connections.active]  mean=8.7 peak=13 connections  (20/20 samples)
+Queries/sec [opcounters.query]  mean=1.58382 peak=3.15333 queries/s  (19 intervals)
+Read commands/sec [metrics.commands]  mean=1.58382 peak=3.15333 commands/s  (find + aggregate + count + distinct, may overlap Queries/sec)
+Write operations/sec [opcounters.insert + update + delete]  mean=5244.7 peak=12091.5 ops/s  (Server operations received, including failures)
+Persisted swipes/sec [Consumer persistedDeliveries]  mean=4141.34 peak=11992.2 swipes/s  (Successful deliveries over writer sampling window, including matched upserts)
+Database lock wait time [Collection.W]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Collection.r]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Collection.w]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Database.R]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Database.W]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Database.r]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Database.w]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Global.W]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Global.r]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Global.w]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [MultiDocumentTransactionsBarrier.W]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [Mutex.r]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [ReplicationStateTransition.w]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+Database lock wait time [oplog.w]  waits=N/A mean=N/A Peak Interval Mean=N/A us/wait  (No comparable acquireWaitCount)
+WiredTiger cache-hit estimate [wiredTiger.cache]  mean=99.998 peak=100 %  (19 valid intervals, weighted by page requests)
+MongoDB CPU [mongod]  mean=98.3336 peak=199.145 %  (100% per CPU core)
+MongoDB memory [mongod RSS]  mean=609.239 peak=657.031 MiB
+Disk I/O [nvme0n1 r/s]  mean=0 peak=0 IOPS  (vol-018ff4dea4e6c63ad, 19 samples)
+Disk I/O [nvme0n1 rkB/s]  mean=0 peak=0 KiB/s  (vol-018ff4dea4e6c63ad, 19 samples)
+Disk I/O [nvme0n1 r_await]  mean=N/A peak=0 ms  (vol-018ff4dea4e6c63ad, No operation-weighted latency available)
+Disk I/O [nvme0n1 w/s]  mean=165.316 peak=374 IOPS  (vol-018ff4dea4e6c63ad, 19 samples)
+Disk I/O [nvme0n1 wkB/s]  mean=2955.79 peak=9427.2 KiB/s  (vol-018ff4dea4e6c63ad, 19 samples)
+Disk I/O [nvme0n1 w_await]  mean=1.01962 peak=3.23 ms  (vol-018ff4dea4e6c63ad, 19 samples)
+Disk I/O [nvme0n1 aqu-sz]  mean=0.168421 peak=0.4 requests  (vol-018ff4dea4e6c63ad, 19 samples)
+Disk I/O [nvme0n1 %util]  mean=9.85263 peak=26.8 %  (vol-018ff4dea4e6c63ad, 19 samples)
+Additional server peaks | connections.current=21 cacheUtilization=0.0482746
+See database-metrics.csv for the table and mongodb-intervals.csv for the time series.
+
+Writer peaks: {'persistedPerSec': 11992.1875, 'bufferUtilization': 0.8947, 'batchQueueUtilization': 1.0}
+Maximum sustained persisted deliveries/s (>=30s): {'start': 0, 'end': 30368, 'seconds': 30.368, 'persistedPerSec': 11094.441517386724}
+See monitoring-summary.json and CSVs. Null or blank = unavailable.
+Collecting Consumer heap histogram...
+Restarting Consumer...
+Consumer JVM restarted. Aggregator state reset.
+Benchmark completed successfully.

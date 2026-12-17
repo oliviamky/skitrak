@@ -1,0 +1,4 @@
+52.26.157.210 accessRows=250084 accessBytes=31007625 freeRootBytes=1336836096
+35.89.121.80 accessRows=250083 accessBytes=31007542 freeRootBytes=1729900544
+35.91.3.173 accessRows=250084 accessBytes=31007141 freeRootBytes=1387388928
+44.244.121.105 accessRows=250084 accessBytes=31007487 freeRootBytes=1384378368

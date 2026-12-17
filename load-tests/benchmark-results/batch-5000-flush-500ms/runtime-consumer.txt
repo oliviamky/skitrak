@@ -1,0 +1,14 @@
+InvocationID=816c4e27c38141279d12988130f0a36e
+DropInPaths=/etc/systemd/system/skitrak-consumer.service.d/80-mongodb.conf /etc/systemd/system/skitrak-consumer.service.d/90-tuning.conf /etc/systemd/system/skitrak-consumer.service.d/95-jvm.conf /etc/systemd/system/skitrak-consumer.service.d/95-redis.conf /etc/systemd/system/skitrak-consumer.service.d/99-skitrak-resilience.conf
+CONSUMER_THREADS=10
+PREFETCH_COUNT=1000
+DYNAMIC_SCALING=false
+BATCH_ACK_SIZE=50
+DB_BATCH_SIZE=5000
+DB_FLUSH_MS=500
+DB_WRITER_THREADS=4
+EXPECTED_SWIPES=500000
+REDIS_BUCKETS_ENABLED=true
+REDIS_ENABLED=true
+MONGO_MAX_POOL_SIZE=10
+SHA256=6dc0e16a5313e889d3d1eee0af55d9f834e7397419d2926027d397506126a2dc /home/ec2-user/skitrak/ski-consumer-1.0-SNAPSHOT.jar

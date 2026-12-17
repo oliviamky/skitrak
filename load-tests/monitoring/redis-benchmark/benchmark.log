@@ -1,0 +1,20 @@
+Test Redis image: redis:7.2 (sha256:ea084dee91d4fa3b6cb8127f28d457a44cc22dbb024cf884484b127e1749825f)
+Read-only MongoDB benchmark; existing data and snapshots will NOT be modified.
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+PASS: exact analytics payload and generation matched for every request
+Generation: a7fa8747-e9a7-45c9-8110-fb80c90481e4
+Redis statuses (measured rounds): {hit=100}
+Analytics Mongo reads=11 / 100 snapshot baseline, reduction=89.00%, hit rate=100.00%
+Target (75% read reduction, 80% hits): MET
+Mode                       N      Mean ms       p50 ms       p95 ms       p99 ms
+raw_once                   1     4888.787     4888.787     4888.787     4888.787
+preaggregated            100       97.764       96.897      104.574      106.046
+snapshot                 100       18.114       17.507       21.112       30.099
+redis_hit                100        4.381        2.686       18.658       19.786
+redis_miss                 1      113.364      113.364      113.364      113.364
+redis_error_or_other: no samples
+Raw and cold-miss samples are not statistically robust unless repeated.
+This measures the six analytics queries from this Java process, not end-to-end HTTP latency.
+Test finished. Disposable services will be removed.

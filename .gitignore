@@ -1,0 +1,10 @@
+.DS_Store
+.idea/
+*.iml
+**/target/
+**/main_metrics.csv
+**/warmup_metric.csv
+*.pem
+
+/out/
+/load-tests/deployment/cluster.local.env

@@ -1,0 +1,3 @@
+used_memory:84259840
+used_memory_peak:1128441344
+maxmemory:4294967296

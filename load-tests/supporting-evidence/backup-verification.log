@@ -1,0 +1,8 @@
+Backup workspace: /home/ec2-user/skitrak-benchmark-backups/pre-reset-022847Z.0Ar7eBfE
+3527c0e7d19769f8c42aff70dfb6b43867e951e81babb8803fdf133d306aafcc  /home/ec2-user/skitrak-benchmark-backups/pre-reset-022847Z.0Ar7eBfE/skitrak.archive.gz
+270M	/home/ec2-user/skitrak-benchmark-backups/pre-reset-022847Z.0Ar7eBfE/skitrak.archive.gz
+02:28:47.469+0000	done dumping `skitrak.analytics_windows` (0 documents)
+02:28:47.470+0000	done dumping `skitrak.projection_state` (1 document)
+02:28:47.479+0000	done dumping `skitrak.resort_leaderboards` (12 documents)
+02:29:14.343+0000	done dumping `skitrak.swipes` (10600010 documents)
+Gzip integrity and mongorestore dry run passed.

@@ -1,0 +1,10 @@
+========== CONSUMER STATE ==========
+MainPID=16158
+NRestarts=0
+ActiveState=active
+SubState=running
+========== CONFLICT HANDLING ==========
+08:24:36 ip-172-31-41-233.us-west-2.compute.internal java[16158]: java.util.concurrent.CompletionException: EventPayloadConflictException: Conflicting payload for eventId=a37a170a-2b06-42ab-830e-41e8e862aa47, field=time
+08:24:36 ip-172-31-41-233.us-west-2.compute.internal java[16158]:         at java.base/java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:2094)
+08:24:36 ip-172-31-41-233.us-west-2.compute.internal java[16158]: Caused by: EventPayloadConflictException: Conflicting payload for eventId=a37a170a-2b06-42ab-830e-41e8e862aa47, field=time
+========== NETWORK ROUTES ==========
