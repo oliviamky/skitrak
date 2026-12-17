@@ -62,12 +62,9 @@
 | Median HTTP Latency (ms) | 10 | 6 | 4 |
 | P95 HTTP Latency (ms) | 34 | 29 | 17 |
 | P99 HTTP Latency (ms) | 85 | 62 | 35 |
-| Mean Consumer Lag (ms) | 1,170.53 | 1,051.35 | 841.60 |
 | Mean DB Batch Write Latency (ms) | 228.93 | 290.20 | 355.39 |
 | P95 DB Batch Write Latency (ms) | 402.65 | 465.57 | 553.65 |
 | P99 DB Batch Write Latency (ms) | 457.18 | 545.26 | 671.09 |
-| Mean WebSocket Push Latency (ms) | 1,453.04 | 1,113.99 | 119.69 |
-| P95 WebSocket Push Latency (ms) | 3,022 | 3,485 | 881 |
 
 HTTP throughput and latency are measured during the main ingestion phase. 
 
