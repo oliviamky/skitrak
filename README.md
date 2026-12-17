@@ -62,13 +62,8 @@
 | Median HTTP Latency (ms) | 10 | 6 | 4 |
 | P95 HTTP Latency (ms) | 34 | 29 | 17 |
 | P99 HTTP Latency (ms) | 85 | 62 | 35 |
-| Mean DB Batch Write Latency (ms) | 228.93 | 290.20 | 355.39 |
-| P95 DB Batch Write Latency (ms) | 402.65 | 465.57 | 553.65 |
-| P99 DB Batch Write Latency (ms) | 457.18 | 545.26 | 671.09 |
 
 HTTP throughput and latency are measured during the main ingestion phase. 
-
-Database write throughput is measured independently by the consumer-side persistence pipeline.
 
 The baseline and stress tests use unpaced traffic, while the endurance test applies a configured HTTP attempt-rate cap of 10,000 requests per second.
 
