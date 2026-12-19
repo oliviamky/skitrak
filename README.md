@@ -24,7 +24,7 @@
 | Role | Instance | Type |
 | --- | --- | --- |
 | Ingest | EC1 | t2.micro |
-| Ingest | EC3, EC8, EC9 | t3.micro each |
+| Ingest | EC3, EC8, EC9 | t3.micro quantity optional, current support up to 3 |
 | Consumer | EC2 | t3.large |
 | RabbitMQ | EC4 | c7a.large |
 | MongoDB | EC5 | t3.large |
