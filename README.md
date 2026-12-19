@@ -223,7 +223,7 @@ ssh -i "$SSH_KEY" "$RABBIT_HOST" \
 
 ## 4. Load tests and historical configurations
 
-**Reset warning:** `RESET_DB=true` resets day-1 benchmark swipe data, day-1 leaderboard snapshots, analytics windows and projection readiness (and can recreate the swipe collection when appropriate). 
+**Reset warning:** `RESET_DB` defaults to `true` for this disposable benchmark environment. It resets day-1 benchmark swipe data, day-1 leaderboard snapshots, analytics windows and projection readiness (and can recreate the swipe collection when appropriate). Explicitly set `RESET_DB=false` to preserve existing data.
 ### 4.1 Shared settings
 
 ```bash

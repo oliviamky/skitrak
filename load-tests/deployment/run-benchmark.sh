@@ -37,7 +37,8 @@ POST_RATE_LIMIT="${POST_RATE_LIMIT:-0}"
 OVERLOAD_ENABLED="${OVERLOAD_ENABLED:-true}"
 OVERLOAD_GLOBAL_RPS="${OVERLOAD_GLOBAL_RPS:-10727}"
 OVERLOAD_POLL_SECONDS="${OVERLOAD_POLL_SECONDS:-2}"
-: "${RESET_DB:?Set RESET_DB=false for a non-destructive benchmark or true for an authorized reset}"
+# This deployment is a disposable benchmark environment. Override with RESET_DB=false to preserve data.
+RESET_DB="${RESET_DB:-true}"
 DEPLOY_REDIS="${DEPLOY_REDIS:-$REDIS_ENABLED}"
 RUN_SNAPSHOT="${RUN_SNAPSHOT:-false}"
 
@@ -87,8 +88,11 @@ DEPLOY_REDIS=$DEPLOY_REDIS
 RUN_SNAPSHOT=$RUN_SNAPSHOT
 EOF
 
-printf 'Benchmark target %s:%s | swipes=%s | client threads=%s\n' \
-  "$TARGET_HOST" "$TARGET_PORT" "$TOTAL_SWIPES" "$CLIENT_THREADS"
+printf 'Benchmark target %s:%s | swipes=%s | client threads=%s | client location=%s | reset DB=%s\n' \
+  "$TARGET_HOST" "$TARGET_PORT" "$TOTAL_SWIPES" "$CLIENT_THREADS" "$CLIENT_LOCATION" "$RESET_DB"
+if [[ "$RESET_DB" == true ]]; then
+  printf 'WARNING: Benchmark data will be reset before load. Use RESET_DB=false to preserve existing data.\n' >&2
+fi
 CLIENT_LOG="$RESULT_DIR/client.log"
 QUEUE_CSV="$RESULT_DIR/queue-depth.csv"
 REPORT="$RESULT_DIR/report.txt"
