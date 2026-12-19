@@ -1,0 +1,1741 @@
+Metrics API HTTP 200
+{
+  "scope": {
+    "skierID": "1",
+    "resortID": "1",
+    "dayID": "1",
+    "topN": 100,
+    "startTime": "2026-12-19T12:09:11Z",
+    "endTime": "2026-12-19T12:11:36Z"
+  },
+  "coreQueries": {
+    "skierStats": {
+      "skierID": "1",
+      "stats": [
+        {
+          "totalRuns": 1,
+          "totalVertical": 273,
+          "resortID": "1",
+          "dayID": "1",
+          "favoriteLift": "4"
+        },
+        {
+          "totalRuns": 1,
+          "totalVertical": 204,
+          "resortID": "10",
+          "dayID": "1",
+          "favoriteLift": "11"
+        },
+        {
+          "totalRuns": 1,
+          "totalVertical": 296,
+          "resortID": "2",
+          "dayID": "1",
+          "favoriteLift": "37"
+        },
+        {
+          "totalRuns": 1,
+          "totalVertical": 88,
+          "resortID": "3",
+          "dayID": "1",
+          "favoriteLift": "8"
+        },
+        {
+          "totalRuns": 1,
+          "totalVertical": 104,
+          "resortID": "4",
+          "dayID": "1",
+          "favoriteLift": "7"
+        },
+        {
+          "totalRuns": 1,
+          "totalVertical": 125,
+          "resortID": "5",
+          "dayID": "1",
+          "favoriteLift": "34"
+        },
+        {
+          "totalRuns": 1,
+          "totalVertical": 213,
+          "resortID": "8",
+          "dayID": "1",
+          "favoriteLift": "17"
+        }
+      ]
+    },
+    "resortLeaderboard": [
+      {
+        "skierID": "24543",
+        "totalVertical": 1406
+      },
+      {
+        "skierID": "61432",
+        "totalVertical": 1363
+      },
+      {
+        "skierID": "6835",
+        "totalVertical": 1346
+      },
+      {
+        "skierID": "49966",
+        "totalVertical": 1331
+      },
+      {
+        "skierID": "96523",
+        "totalVertical": 1322
+      },
+      {
+        "skierID": "57506",
+        "totalVertical": 1286
+      },
+      {
+        "skierID": "71166",
+        "totalVertical": 1284
+      },
+      {
+        "skierID": "78604",
+        "totalVertical": 1271
+      },
+      {
+        "skierID": "8570",
+        "totalVertical": 1261
+      },
+      {
+        "skierID": "98159",
+        "totalVertical": 1254
+      },
+      {
+        "skierID": "90684",
+        "totalVertical": 1238
+      },
+      {
+        "skierID": "54031",
+        "totalVertical": 1220
+      },
+      {
+        "skierID": "26988",
+        "totalVertical": 1210
+      },
+      {
+        "skierID": "42911",
+        "totalVertical": 1208
+      },
+      {
+        "skierID": "42331",
+        "totalVertical": 1181
+      },
+      {
+        "skierID": "22471",
+        "totalVertical": 1176
+      },
+      {
+        "skierID": "4821",
+        "totalVertical": 1176
+      },
+      {
+        "skierID": "31939",
+        "totalVertical": 1164
+      },
+      {
+        "skierID": "45148",
+        "totalVertical": 1160
+      },
+      {
+        "skierID": "81248",
+        "totalVertical": 1160
+      },
+      {
+        "skierID": "92416",
+        "totalVertical": 1149
+      },
+      {
+        "skierID": "53763",
+        "totalVertical": 1137
+      },
+      {
+        "skierID": "58974",
+        "totalVertical": 1128
+      },
+      {
+        "skierID": "82012",
+        "totalVertical": 1126
+      },
+      {
+        "skierID": "88821",
+        "totalVertical": 1126
+      },
+      {
+        "skierID": "57296",
+        "totalVertical": 1125
+      },
+      {
+        "skierID": "18292",
+        "totalVertical": 1124
+      },
+      {
+        "skierID": "85083",
+        "totalVertical": 1124
+      },
+      {
+        "skierID": "12620",
+        "totalVertical": 1114
+      },
+      {
+        "skierID": "62098",
+        "totalVertical": 1114
+      },
+      {
+        "skierID": "73567",
+        "totalVertical": 1112
+      },
+      {
+        "skierID": "24530",
+        "totalVertical": 1109
+      },
+      {
+        "skierID": "45639",
+        "totalVertical": 1109
+      },
+      {
+        "skierID": "60253",
+        "totalVertical": 1106
+      },
+      {
+        "skierID": "58634",
+        "totalVertical": 1105
+      },
+      {
+        "skierID": "72912",
+        "totalVertical": 1098
+      },
+      {
+        "skierID": "30553",
+        "totalVertical": 1097
+      },
+      {
+        "skierID": "41440",
+        "totalVertical": 1097
+      },
+      {
+        "skierID": "687",
+        "totalVertical": 1090
+      },
+      {
+        "skierID": "39655",
+        "totalVertical": 1088
+      },
+      {
+        "skierID": "52666",
+        "totalVertical": 1086
+      },
+      {
+        "skierID": "30403",
+        "totalVertical": 1085
+      },
+      {
+        "skierID": "74067",
+        "totalVertical": 1084
+      },
+      {
+        "skierID": "55633",
+        "totalVertical": 1083
+      },
+      {
+        "skierID": "23139",
+        "totalVertical": 1082
+      },
+      {
+        "skierID": "65715",
+        "totalVertical": 1076
+      },
+      {
+        "skierID": "72233",
+        "totalVertical": 1073
+      },
+      {
+        "skierID": "72295",
+        "totalVertical": 1073
+      },
+      {
+        "skierID": "90511",
+        "totalVertical": 1068
+      },
+      {
+        "skierID": "72047",
+        "totalVertical": 1065
+      },
+      {
+        "skierID": "7370",
+        "totalVertical": 1063
+      },
+      {
+        "skierID": "56856",
+        "totalVertical": 1056
+      },
+      {
+        "skierID": "59713",
+        "totalVertical": 1054
+      },
+      {
+        "skierID": "32152",
+        "totalVertical": 1053
+      },
+      {
+        "skierID": "60079",
+        "totalVertical": 1053
+      },
+      {
+        "skierID": "1202",
+        "totalVertical": 1052
+      },
+      {
+        "skierID": "42923",
+        "totalVertical": 1051
+      },
+      {
+        "skierID": "76815",
+        "totalVertical": 1047
+      },
+      {
+        "skierID": "96628",
+        "totalVertical": 1047
+      },
+      {
+        "skierID": "77176",
+        "totalVertical": 1046
+      },
+      {
+        "skierID": "47118",
+        "totalVertical": 1040
+      },
+      {
+        "skierID": "65789",
+        "totalVertical": 1037
+      },
+      {
+        "skierID": "12680",
+        "totalVertical": 1036
+      },
+      {
+        "skierID": "14610",
+        "totalVertical": 1034
+      },
+      {
+        "skierID": "3302",
+        "totalVertical": 1032
+      },
+      {
+        "skierID": "56955",
+        "totalVertical": 1030
+      },
+      {
+        "skierID": "7242",
+        "totalVertical": 1030
+      },
+      {
+        "skierID": "93418",
+        "totalVertical": 1029
+      },
+      {
+        "skierID": "54345",
+        "totalVertical": 1028
+      },
+      {
+        "skierID": "87862",
+        "totalVertical": 1027
+      },
+      {
+        "skierID": "44774",
+        "totalVertical": 1026
+      },
+      {
+        "skierID": "59603",
+        "totalVertical": 1019
+      },
+      {
+        "skierID": "63983",
+        "totalVertical": 1019
+      },
+      {
+        "skierID": "98826",
+        "totalVertical": 1018
+      },
+      {
+        "skierID": "36119",
+        "totalVertical": 1016
+      },
+      {
+        "skierID": "41095",
+        "totalVertical": 1016
+      },
+      {
+        "skierID": "18229",
+        "totalVertical": 1013
+      },
+      {
+        "skierID": "12585",
+        "totalVertical": 1011
+      },
+      {
+        "skierID": "57726",
+        "totalVertical": 1011
+      },
+      {
+        "skierID": "57501",
+        "totalVertical": 1006
+      },
+      {
+        "skierID": "6600",
+        "totalVertical": 1005
+      },
+      {
+        "skierID": "91818",
+        "totalVertical": 1005
+      },
+      {
+        "skierID": "31532",
+        "totalVertical": 1003
+      },
+      {
+        "skierID": "61516",
+        "totalVertical": 1000
+      },
+      {
+        "skierID": "88913",
+        "totalVertical": 1000
+      },
+      {
+        "skierID": "46086",
+        "totalVertical": 996
+      },
+      {
+        "skierID": "91291",
+        "totalVertical": 996
+      },
+      {
+        "skierID": "23311",
+        "totalVertical": 995
+      },
+      {
+        "skierID": "73392",
+        "totalVertical": 992
+      },
+      {
+        "skierID": "69849",
+        "totalVertical": 991
+      },
+      {
+        "skierID": "58465",
+        "totalVertical": 990
+      },
+      {
+        "skierID": "89721",
+        "totalVertical": 990
+      },
+      {
+        "skierID": "46157",
+        "totalVertical": 989
+      },
+      {
+        "skierID": "69760",
+        "totalVertical": 989
+      },
+      {
+        "skierID": "62016",
+        "totalVertical": 987
+      },
+      {
+        "skierID": "67584",
+        "totalVertical": 986
+      },
+      {
+        "skierID": "2527",
+        "totalVertical": 985
+      },
+      {
+        "skierID": "26096",
+        "totalVertical": 985
+      },
+      {
+        "skierID": "30082",
+        "totalVertical": 984
+      },
+      {
+        "skierID": "40410",
+        "totalVertical": 984
+      }
+    ],
+    "resortsVisited": [
+      {
+        "resortID": "8",
+        "lastActivity": "2026-12-19T12:10:31.127Z"
+      },
+      {
+        "resortID": "3",
+        "lastActivity": "2026-12-19T12:10:24.051Z"
+      },
+      {
+        "resortID": "10",
+        "lastActivity": "2026-12-19T12:10:16.806Z"
+      },
+      {
+        "resortID": "5",
+        "lastActivity": "2026-12-19T12:10:16.448Z"
+      },
+      {
+        "resortID": "1",
+        "lastActivity": "2026-12-19T12:09:59.749Z"
+      },
+      {
+        "resortID": "2",
+        "lastActivity": "2026-12-19T12:09:45.354Z"
+      },
+      {
+        "resortID": "4",
+        "lastActivity": "2026-12-19T12:09:40.103Z"
+      }
+    ],
+    "activeSkiers": 99352
+  },
+  "analyticsQueries": {
+    "swipesPerSecond": [
+      {
+        "bucket": "2026-12-19T12:09:20.000Z",
+        "swipes": 50
+      },
+      {
+        "bucket": "2026-12-19T12:09:21.000Z",
+        "swipes": 989
+      },
+      {
+        "bucket": "2026-12-19T12:09:22.000Z",
+        "swipes": 1383
+      },
+      {
+        "bucket": "2026-12-19T12:09:23.000Z",
+        "swipes": 1648
+      },
+      {
+        "bucket": "2026-12-19T12:09:24.000Z",
+        "swipes": 2194
+      },
+      {
+        "bucket": "2026-12-19T12:09:25.000Z",
+        "swipes": 2757
+      },
+      {
+        "bucket": "2026-12-19T12:09:26.000Z",
+        "swipes": 3006
+      },
+      {
+        "bucket": "2026-12-19T12:09:27.000Z",
+        "swipes": 2968
+      },
+      {
+        "bucket": "2026-12-19T12:09:28.000Z",
+        "swipes": 3247
+      },
+      {
+        "bucket": "2026-12-19T12:09:29.000Z",
+        "swipes": 3580
+      },
+      {
+        "bucket": "2026-12-19T12:09:30.000Z",
+        "swipes": 3738
+      },
+      {
+        "bucket": "2026-12-19T12:09:31.000Z",
+        "swipes": 3793
+      },
+      {
+        "bucket": "2026-12-19T12:09:32.000Z",
+        "swipes": 2647
+      },
+      {
+        "bucket": "2026-12-19T12:09:33.000Z",
+        "swipes": 4180
+      },
+      {
+        "bucket": "2026-12-19T12:09:34.000Z",
+        "swipes": 6435
+      },
+      {
+        "bucket": "2026-12-19T12:09:35.000Z",
+        "swipes": 5682
+      },
+      {
+        "bucket": "2026-12-19T12:09:36.000Z",
+        "swipes": 6664
+      },
+      {
+        "bucket": "2026-12-19T12:09:37.000Z",
+        "swipes": 6468
+      },
+      {
+        "bucket": "2026-12-19T12:09:38.000Z",
+        "swipes": 6710
+      },
+      {
+        "bucket": "2026-12-19T12:09:39.000Z",
+        "swipes": 5033
+      },
+      {
+        "bucket": "2026-12-19T12:09:40.000Z",
+        "swipes": 5907
+      },
+      {
+        "bucket": "2026-12-19T12:09:41.000Z",
+        "swipes": 6836
+      },
+      {
+        "bucket": "2026-12-19T12:09:42.000Z",
+        "swipes": 7122
+      },
+      {
+        "bucket": "2026-12-19T12:09:43.000Z",
+        "swipes": 7423
+      },
+      {
+        "bucket": "2026-12-19T12:09:44.000Z",
+        "swipes": 6945
+      },
+      {
+        "bucket": "2026-12-19T12:09:45.000Z",
+        "swipes": 7102
+      },
+      {
+        "bucket": "2026-12-19T12:09:46.000Z",
+        "swipes": 7190
+      },
+      {
+        "bucket": "2026-12-19T12:09:47.000Z",
+        "swipes": 7060
+      },
+      {
+        "bucket": "2026-12-19T12:09:48.000Z",
+        "swipes": 7251
+      },
+      {
+        "bucket": "2026-12-19T12:09:49.000Z",
+        "swipes": 7286
+      },
+      {
+        "bucket": "2026-12-19T12:09:50.000Z",
+        "swipes": 7062
+      },
+      {
+        "bucket": "2026-12-19T12:09:51.000Z",
+        "swipes": 7164
+      },
+      {
+        "bucket": "2026-12-19T12:09:52.000Z",
+        "swipes": 7300
+      },
+      {
+        "bucket": "2026-12-19T12:09:53.000Z",
+        "swipes": 7295
+      },
+      {
+        "bucket": "2026-12-19T12:09:54.000Z",
+        "swipes": 6429
+      },
+      {
+        "bucket": "2026-12-19T12:09:55.000Z",
+        "swipes": 8085
+      },
+      {
+        "bucket": "2026-12-19T12:09:56.000Z",
+        "swipes": 7947
+      },
+      {
+        "bucket": "2026-12-19T12:09:57.000Z",
+        "swipes": 8183
+      },
+      {
+        "bucket": "2026-12-19T12:09:58.000Z",
+        "swipes": 8253
+      },
+      {
+        "bucket": "2026-12-19T12:09:59.000Z",
+        "swipes": 8227
+      },
+      {
+        "bucket": "2026-12-19T12:10:00.000Z",
+        "swipes": 5246
+      },
+      {
+        "bucket": "2026-12-19T12:10:01.000Z",
+        "swipes": 3083
+      },
+      {
+        "bucket": "2026-12-19T12:10:02.000Z",
+        "swipes": 2950
+      },
+      {
+        "bucket": "2026-12-19T12:10:03.000Z",
+        "swipes": 5944
+      },
+      {
+        "bucket": "2026-12-19T12:10:04.000Z",
+        "swipes": 7458
+      },
+      {
+        "bucket": "2026-12-19T12:10:05.000Z",
+        "swipes": 5995
+      },
+      {
+        "bucket": "2026-12-19T12:10:06.000Z",
+        "swipes": 6075
+      },
+      {
+        "bucket": "2026-12-19T12:10:07.000Z",
+        "swipes": 7675
+      },
+      {
+        "bucket": "2026-12-19T12:10:08.000Z",
+        "swipes": 7778
+      },
+      {
+        "bucket": "2026-12-19T12:10:09.000Z",
+        "swipes": 8315
+      },
+      {
+        "bucket": "2026-12-19T12:10:10.000Z",
+        "swipes": 7521
+      },
+      {
+        "bucket": "2026-12-19T12:10:11.000Z",
+        "swipes": 6977
+      },
+      {
+        "bucket": "2026-12-19T12:10:12.000Z",
+        "swipes": 7665
+      },
+      {
+        "bucket": "2026-12-19T12:10:13.000Z",
+        "swipes": 7531
+      },
+      {
+        "bucket": "2026-12-19T12:10:14.000Z",
+        "swipes": 7859
+      },
+      {
+        "bucket": "2026-12-19T12:10:15.000Z",
+        "swipes": 7965
+      },
+      {
+        "bucket": "2026-12-19T12:10:16.000Z",
+        "swipes": 8214
+      },
+      {
+        "bucket": "2026-12-19T12:10:17.000Z",
+        "swipes": 7408
+      },
+      {
+        "bucket": "2026-12-19T12:10:18.000Z",
+        "swipes": 7893
+      },
+      {
+        "bucket": "2026-12-19T12:10:19.000Z",
+        "swipes": 8225
+      },
+      {
+        "bucket": "2026-12-19T12:10:20.000Z",
+        "swipes": 8210
+      },
+      {
+        "bucket": "2026-12-19T12:10:21.000Z",
+        "swipes": 8208
+      },
+      {
+        "bucket": "2026-12-19T12:10:22.000Z",
+        "swipes": 7898
+      },
+      {
+        "bucket": "2026-12-19T12:10:23.000Z",
+        "swipes": 7736
+      },
+      {
+        "bucket": "2026-12-19T12:10:24.000Z",
+        "swipes": 8432
+      },
+      {
+        "bucket": "2026-12-19T12:10:25.000Z",
+        "swipes": 8251
+      },
+      {
+        "bucket": "2026-12-19T12:10:26.000Z",
+        "swipes": 8098
+      },
+      {
+        "bucket": "2026-12-19T12:10:27.000Z",
+        "swipes": 7715
+      },
+      {
+        "bucket": "2026-12-19T12:10:28.000Z",
+        "swipes": 6896
+      },
+      {
+        "bucket": "2026-12-19T12:10:29.000Z",
+        "swipes": 6418
+      },
+      {
+        "bucket": "2026-12-19T12:10:30.000Z",
+        "swipes": 8071
+      },
+      {
+        "bucket": "2026-12-19T12:10:31.000Z",
+        "swipes": 7591
+      },
+      {
+        "bucket": "2026-12-19T12:10:32.000Z",
+        "swipes": 8265
+      },
+      {
+        "bucket": "2026-12-19T12:10:33.000Z",
+        "swipes": 7515
+      },
+      {
+        "bucket": "2026-12-19T12:10:34.000Z",
+        "swipes": 8046
+      },
+      {
+        "bucket": "2026-12-19T12:10:35.000Z",
+        "swipes": 7798
+      },
+      {
+        "bucket": "2026-12-19T12:10:36.000Z",
+        "swipes": 7993
+      },
+      {
+        "bucket": "2026-12-19T12:10:37.000Z",
+        "swipes": 7706
+      },
+      {
+        "bucket": "2026-12-19T12:10:38.000Z",
+        "swipes": 2137
+      }
+    ],
+    "swipesPerMinute": [
+      {
+        "bucket": "2026-12-19T12:09:00.000Z",
+        "swipes": 219239
+      },
+      {
+        "bucket": "2026-12-19T12:10:00.000Z",
+        "swipes": 280761
+      }
+    ],
+    "mostActiveSkiers": [
+      {
+        "skierID": "26741",
+        "totalVertical": 4254
+      },
+      {
+        "skierID": "71508",
+        "totalVertical": 3936
+      },
+      {
+        "skierID": "21996",
+        "totalVertical": 3863
+      },
+      {
+        "skierID": "39196",
+        "totalVertical": 3863
+      },
+      {
+        "skierID": "18728",
+        "totalVertical": 3837
+      },
+      {
+        "skierID": "85529",
+        "totalVertical": 3833
+      },
+      {
+        "skierID": "93474",
+        "totalVertical": 3833
+      },
+      {
+        "skierID": "93866",
+        "totalVertical": 3809
+      },
+      {
+        "skierID": "53804",
+        "totalVertical": 3769
+      },
+      {
+        "skierID": "36878",
+        "totalVertical": 3747
+      },
+      {
+        "skierID": "11524",
+        "totalVertical": 3739
+      },
+      {
+        "skierID": "1983",
+        "totalVertical": 3720
+      },
+      {
+        "skierID": "58161",
+        "totalVertical": 3645
+      },
+      {
+        "skierID": "36460",
+        "totalVertical": 3636
+      },
+      {
+        "skierID": "3794",
+        "totalVertical": 3636
+      },
+      {
+        "skierID": "83118",
+        "totalVertical": 3628
+      },
+      {
+        "skierID": "50771",
+        "totalVertical": 3622
+      },
+      {
+        "skierID": "79089",
+        "totalVertical": 3622
+      },
+      {
+        "skierID": "42613",
+        "totalVertical": 3610
+      },
+      {
+        "skierID": "43548",
+        "totalVertical": 3601
+      },
+      {
+        "skierID": "2557",
+        "totalVertical": 3598
+      },
+      {
+        "skierID": "30564",
+        "totalVertical": 3598
+      },
+      {
+        "skierID": "81460",
+        "totalVertical": 3598
+      },
+      {
+        "skierID": "56717",
+        "totalVertical": 3576
+      },
+      {
+        "skierID": "53737",
+        "totalVertical": 3573
+      },
+      {
+        "skierID": "10450",
+        "totalVertical": 3559
+      },
+      {
+        "skierID": "32230",
+        "totalVertical": 3556
+      },
+      {
+        "skierID": "97530",
+        "totalVertical": 3543
+      },
+      {
+        "skierID": "43794",
+        "totalVertical": 3537
+      },
+      {
+        "skierID": "809",
+        "totalVertical": 3534
+      },
+      {
+        "skierID": "41984",
+        "totalVertical": 3532
+      },
+      {
+        "skierID": "62906",
+        "totalVertical": 3526
+      },
+      {
+        "skierID": "10094",
+        "totalVertical": 3521
+      },
+      {
+        "skierID": "73420",
+        "totalVertical": 3515
+      },
+      {
+        "skierID": "2844",
+        "totalVertical": 3511
+      },
+      {
+        "skierID": "36591",
+        "totalVertical": 3502
+      },
+      {
+        "skierID": "47078",
+        "totalVertical": 3502
+      },
+      {
+        "skierID": "69548",
+        "totalVertical": 3481
+      },
+      {
+        "skierID": "59308",
+        "totalVertical": 3465
+      },
+      {
+        "skierID": "19172",
+        "totalVertical": 3460
+      },
+      {
+        "skierID": "45011",
+        "totalVertical": 3448
+      },
+      {
+        "skierID": "61052",
+        "totalVertical": 3422
+      },
+      {
+        "skierID": "61259",
+        "totalVertical": 3417
+      },
+      {
+        "skierID": "72649",
+        "totalVertical": 3410
+      },
+      {
+        "skierID": "46332",
+        "totalVertical": 3408
+      },
+      {
+        "skierID": "55366",
+        "totalVertical": 3402
+      },
+      {
+        "skierID": "60263",
+        "totalVertical": 3401
+      },
+      {
+        "skierID": "12931",
+        "totalVertical": 3395
+      },
+      {
+        "skierID": "74726",
+        "totalVertical": 3366
+      },
+      {
+        "skierID": "55140",
+        "totalVertical": 3359
+      },
+      {
+        "skierID": "28101",
+        "totalVertical": 3349
+      },
+      {
+        "skierID": "99593",
+        "totalVertical": 3338
+      },
+      {
+        "skierID": "1040",
+        "totalVertical": 3335
+      },
+      {
+        "skierID": "88828",
+        "totalVertical": 3328
+      },
+      {
+        "skierID": "21512",
+        "totalVertical": 3326
+      },
+      {
+        "skierID": "71876",
+        "totalVertical": 3320
+      },
+      {
+        "skierID": "91501",
+        "totalVertical": 3318
+      },
+      {
+        "skierID": "27538",
+        "totalVertical": 3298
+      },
+      {
+        "skierID": "61021",
+        "totalVertical": 3295
+      },
+      {
+        "skierID": "85481",
+        "totalVertical": 3287
+      },
+      {
+        "skierID": "84898",
+        "totalVertical": 3285
+      },
+      {
+        "skierID": "16765",
+        "totalVertical": 3281
+      },
+      {
+        "skierID": "63479",
+        "totalVertical": 3275
+      },
+      {
+        "skierID": "94433",
+        "totalVertical": 3262
+      },
+      {
+        "skierID": "38632",
+        "totalVertical": 3261
+      },
+      {
+        "skierID": "80521",
+        "totalVertical": 3260
+      },
+      {
+        "skierID": "25926",
+        "totalVertical": 3258
+      },
+      {
+        "skierID": "23669",
+        "totalVertical": 3253
+      },
+      {
+        "skierID": "6873",
+        "totalVertical": 3251
+      },
+      {
+        "skierID": "40967",
+        "totalVertical": 3243
+      },
+      {
+        "skierID": "4867",
+        "totalVertical": 3239
+      },
+      {
+        "skierID": "50676",
+        "totalVertical": 3237
+      },
+      {
+        "skierID": "61516",
+        "totalVertical": 3234
+      },
+      {
+        "skierID": "91748",
+        "totalVertical": 3230
+      },
+      {
+        "skierID": "75799",
+        "totalVertical": 3229
+      },
+      {
+        "skierID": "26723",
+        "totalVertical": 3225
+      },
+      {
+        "skierID": "65754",
+        "totalVertical": 3225
+      },
+      {
+        "skierID": "21888",
+        "totalVertical": 3213
+      },
+      {
+        "skierID": "87986",
+        "totalVertical": 3212
+      },
+      {
+        "skierID": "48770",
+        "totalVertical": 3209
+      },
+      {
+        "skierID": "21926",
+        "totalVertical": 3208
+      },
+      {
+        "skierID": "5922",
+        "totalVertical": 3208
+      },
+      {
+        "skierID": "31496",
+        "totalVertical": 3207
+      },
+      {
+        "skierID": "1475",
+        "totalVertical": 3190
+      },
+      {
+        "skierID": "53747",
+        "totalVertical": 3189
+      },
+      {
+        "skierID": "17066",
+        "totalVertical": 3183
+      },
+      {
+        "skierID": "67410",
+        "totalVertical": 3181
+      },
+      {
+        "skierID": "62697",
+        "totalVertical": 3179
+      },
+      {
+        "skierID": "3302",
+        "totalVertical": 3175
+      },
+      {
+        "skierID": "39983",
+        "totalVertical": 3175
+      },
+      {
+        "skierID": "65926",
+        "totalVertical": 3175
+      },
+      {
+        "skierID": "687",
+        "totalVertical": 3169
+      },
+      {
+        "skierID": "18532",
+        "totalVertical": 3166
+      },
+      {
+        "skierID": "69212",
+        "totalVertical": 3166
+      },
+      {
+        "skierID": "92347",
+        "totalVertical": 3163
+      },
+      {
+        "skierID": "4123",
+        "totalVertical": 3162
+      },
+      {
+        "skierID": "70557",
+        "totalVertical": 3162
+      },
+      {
+        "skierID": "56010",
+        "totalVertical": 3156
+      },
+      {
+        "skierID": "69475",
+        "totalVertical": 3156
+      },
+      {
+        "skierID": "28405",
+        "totalVertical": 3154
+      }
+    ],
+    "mostActiveResorts": [
+      {
+        "resortID": "7",
+        "totalSwipes": 50228
+      },
+      {
+        "resortID": "5",
+        "totalSwipes": 50164
+      },
+      {
+        "resortID": "1",
+        "totalSwipes": 50130
+      },
+      {
+        "resortID": "6",
+        "totalSwipes": 50042
+      },
+      {
+        "resortID": "10",
+        "totalSwipes": 50031
+      },
+      {
+        "resortID": "4",
+        "totalSwipes": 49983
+      },
+      {
+        "resortID": "3",
+        "totalSwipes": 49967
+      },
+      {
+        "resortID": "8",
+        "totalSwipes": 49938
+      },
+      {
+        "resortID": "9",
+        "totalSwipes": 49804
+      },
+      {
+        "resortID": "2",
+        "totalSwipes": 49713
+      }
+    ],
+    "participationPatterns": [
+      {
+        "resortID": "1",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7909,
+        "totalSwipes": 8213
+      },
+      {
+        "resortID": "1",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 8057,
+        "totalSwipes": 8411
+      },
+      {
+        "resortID": "1",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 8000,
+        "totalSwipes": 8333
+      },
+      {
+        "resortID": "1",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 8064,
+        "totalSwipes": 8395
+      },
+      {
+        "resortID": "1",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8114,
+        "totalSwipes": 8453
+      },
+      {
+        "resortID": "1",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8018,
+        "totalSwipes": 8325
+      },
+      {
+        "resortID": "10",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7881,
+        "totalSwipes": 8214
+      },
+      {
+        "resortID": "10",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 8029,
+        "totalSwipes": 8367
+      },
+      {
+        "resortID": "10",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 7986,
+        "totalSwipes": 8312
+      },
+      {
+        "resortID": "10",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 8053,
+        "totalSwipes": 8383
+      },
+      {
+        "resortID": "10",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8062,
+        "totalSwipes": 8390
+      },
+      {
+        "resortID": "10",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8013,
+        "totalSwipes": 8365
+      },
+      {
+        "resortID": "2",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7894,
+        "totalSwipes": 8213
+      },
+      {
+        "resortID": "2",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 7881,
+        "totalSwipes": 8218
+      },
+      {
+        "resortID": "2",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 7970,
+        "totalSwipes": 8305
+      },
+      {
+        "resortID": "2",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 8006,
+        "totalSwipes": 8345
+      },
+      {
+        "resortID": "2",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8049,
+        "totalSwipes": 8334
+      },
+      {
+        "resortID": "2",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 7954,
+        "totalSwipes": 8298
+      },
+      {
+        "resortID": "3",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7962,
+        "totalSwipes": 8317
+      },
+      {
+        "resortID": "3",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 8064,
+        "totalSwipes": 8388
+      },
+      {
+        "resortID": "3",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 7864,
+        "totalSwipes": 8214
+      },
+      {
+        "resortID": "3",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 7963,
+        "totalSwipes": 8245
+      },
+      {
+        "resortID": "3",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8058,
+        "totalSwipes": 8421
+      },
+      {
+        "resortID": "3",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8029,
+        "totalSwipes": 8382
+      },
+      {
+        "resortID": "4",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7910,
+        "totalSwipes": 8260
+      },
+      {
+        "resortID": "4",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 7960,
+        "totalSwipes": 8310
+      },
+      {
+        "resortID": "4",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 7994,
+        "totalSwipes": 8312
+      },
+      {
+        "resortID": "4",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 8090,
+        "totalSwipes": 8417
+      },
+      {
+        "resortID": "4",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 7961,
+        "totalSwipes": 8302
+      },
+      {
+        "resortID": "4",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8006,
+        "totalSwipes": 8382
+      },
+      {
+        "resortID": "5",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7968,
+        "totalSwipes": 8298
+      },
+      {
+        "resortID": "5",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 7981,
+        "totalSwipes": 8289
+      },
+      {
+        "resortID": "5",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 8033,
+        "totalSwipes": 8351
+      },
+      {
+        "resortID": "5",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 7981,
+        "totalSwipes": 8351
+      },
+      {
+        "resortID": "5",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8160,
+        "totalSwipes": 8520
+      },
+      {
+        "resortID": "5",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8024,
+        "totalSwipes": 8355
+      },
+      {
+        "resortID": "6",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7963,
+        "totalSwipes": 8295
+      },
+      {
+        "resortID": "6",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 7948,
+        "totalSwipes": 8295
+      },
+      {
+        "resortID": "6",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 7987,
+        "totalSwipes": 8319
+      },
+      {
+        "resortID": "6",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 8000,
+        "totalSwipes": 8323
+      },
+      {
+        "resortID": "6",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8092,
+        "totalSwipes": 8400
+      },
+      {
+        "resortID": "6",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8090,
+        "totalSwipes": 8410
+      },
+      {
+        "resortID": "7",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 8022,
+        "totalSwipes": 8358
+      },
+      {
+        "resortID": "7",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 8003,
+        "totalSwipes": 8302
+      },
+      {
+        "resortID": "7",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 8049,
+        "totalSwipes": 8368
+      },
+      {
+        "resortID": "7",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 8011,
+        "totalSwipes": 8379
+      },
+      {
+        "resortID": "7",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8056,
+        "totalSwipes": 8385
+      },
+      {
+        "resortID": "7",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8078,
+        "totalSwipes": 8436
+      },
+      {
+        "resortID": "8",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 8021,
+        "totalSwipes": 8358
+      },
+      {
+        "resortID": "8",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 8069,
+        "totalSwipes": 8402
+      },
+      {
+        "resortID": "8",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 7935,
+        "totalSwipes": 8240
+      },
+      {
+        "resortID": "8",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 7994,
+        "totalSwipes": 8309
+      },
+      {
+        "resortID": "8",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 7920,
+        "totalSwipes": 8239
+      },
+      {
+        "resortID": "8",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8063,
+        "totalSwipes": 8390
+      },
+      {
+        "resortID": "9",
+        "dayID": "1",
+        "hour": 0,
+        "uniqueSkiers": 7896,
+        "totalSwipes": 8214
+      },
+      {
+        "resortID": "9",
+        "dayID": "1",
+        "hour": 1,
+        "uniqueSkiers": 7870,
+        "totalSwipes": 8226
+      },
+      {
+        "resortID": "9",
+        "dayID": "1",
+        "hour": 2,
+        "uniqueSkiers": 8066,
+        "totalSwipes": 8376
+      },
+      {
+        "resortID": "9",
+        "dayID": "1",
+        "hour": 3,
+        "uniqueSkiers": 7890,
+        "totalSwipes": 8215
+      },
+      {
+        "resortID": "9",
+        "dayID": "1",
+        "hour": 4,
+        "uniqueSkiers": 8022,
+        "totalSwipes": 8381
+      },
+      {
+        "resortID": "9",
+        "dayID": "1",
+        "hour": 5,
+        "uniqueSkiers": 8038,
+        "totalSwipes": 8392
+      }
+    ]
+  },
+  "queryLatencyMs": {
+    "skierStats": 74.283525,
+    "resortLeaderboard": 19.730032,
+    "resortsVisited": 8.114087,
+    "activeSkiers": 83.552429,
+    "swipesPerSecond": 0.024412,
+    "swipesPerMinute": 0.018441,
+    "mostActiveSkiers": 0.008495,
+    "mostActiveResorts": 0.008121,
+    "participationPatterns": 0.00842
+  },
+  "analyticsMode": "buckets",
+  "cacheStatus": "bucket_hit",
+  "analyticsQuerySources": {
+    "activeSkiers": {
+      "source": "redis_buckets",
+      "generation": "f7f4eb59-cdd7-4cc1-aecc-38a09ff3718b"
+    },
+    "swipesPerSecond": {
+      "source": "redis_buckets",
+      "generation": "f7f4eb59-cdd7-4cc1-aecc-38a09ff3718b"
+    },
+    "swipesPerMinute": {
+      "source": "redis_buckets",
+      "generation": "f7f4eb59-cdd7-4cc1-aecc-38a09ff3718b"
+    },
+    "mostActiveSkiers": {
+      "source": "redis_buckets",
+      "generation": "f7f4eb59-cdd7-4cc1-aecc-38a09ff3718b"
+    },
+    "mostActiveResorts": {
+      "source": "redis_buckets",
+      "generation": "f7f4eb59-cdd7-4cc1-aecc-38a09ff3718b"
+    },
+    "participationPatterns": {
+      "source": "redis_buckets",
+      "generation": "f7f4eb59-cdd7-4cc1-aecc-38a09ff3718b"
+    }
+  },
+  "cacheReadStats": {
+    "snapshotMetadataReads": 0,
+    "snapshotDocumentReads": 0,
+    "redisGetAttempts": 0,
+    "redisPutAttempts": 0
+  }
+}

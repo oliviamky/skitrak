@@ -393,7 +393,7 @@ def database_report(root, db, host, app):
         db["meanWriteOperationsPerSec"], peak["writeOperationsPerSec"], "Server operations received, including failures")
     add("Persisted swipes/sec", "Consumer persistedDeliveries", "swipes/s",
         app["meanPersistedPerSec"], app["writerPeaks"]["persistedPerSec"],
-        "Successful deliveries over writer sampling window, including matched upserts")
+        "Successful deliveries over writer sampling window, including duplicate-key (already persisted) deliveries")
 
     if not db["locks"]:
         add("Database lock wait time", "serverStatus.locks", "us/wait", None, None, "No lock intervals")

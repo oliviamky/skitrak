@@ -1,0 +1,111 @@
+SkiTrak Assignment 3 Benchmark Report
+Run ID: 20261219_040226
+Consumer Invocation ID: 39fd8953ab2545f290d1fe3b33095453
+Result: PASS_BASELINE
+Note: Isolated no-retry baseline counts passed. See monitoring summary for publisher confirmations.
+Expected logical swipes (warmup + main): 500000
+Client HTTP 201: 500000
+Client HTTP failed: 0
+Client HTTP attempts: 500000
+HTTP 429 attempts: 0
+HTTP 503 attempts: 0
+Overload protection enabled: false
+Configured global admission RPS: 10727
+Client extra HTTP attempts: 0
+Consumer received deliveries: 500000
+Consumer acknowledged deliveries: 500000
+MongoDB day 1 documents: before=0 after=500000 delta=500000 scopedDocuments=500000
+INFO: DB_WRITE_METRICS persistedDeliveries=500000 writeThroughput=6566.84 events/s batches=504 meanBatch=992.06 maxBatch=1000 bufferDepth=0 batchQueueDepth=0 batchQueueCapacity=4 sampledPeakQueuedBatches=1
+INFO: CONSUMER_TIMING_DB_BATCH_WRITE samples=504 mean=24.9892 ms p50=19.1365 ms p95=44.0402 ms p99=130.0234 ms
+Consumer ACK calls: 13830
+Consumer fallback channels: 0
+Multi-ACK calls: 13624; max ACK batch: 50
+ACK send failures: 0; NACK calls: 0; generation changes: 0; connection recoveries: 0
+ACK stale deliveries: 0; stale completions: 0
+ACK tracked at end: 0; peak tracked per channel: 777
+Consumer unique processed events (JVM): 500000
+Aggregation failures: 0
+RabbitMQ final ready: 0
+RabbitMQ final unacked: 0
+RabbitMQ final DLQ: 0
+Sampled peak ready depth: 0
+Sampled mean ready depth: 0.00
+Sampled peak (ready + unacked): 1207
+Sampled mean (ready + unacked): 399.00
+Other producer idle check: NOT AVAILABLE (requires isolated benchmark environment or ingestion gate)
+Consumer lag: INFO: CONSUMER_LAG_SUMMARY samples=500000 mean=23.608 ms, max=685 ms, >=100ms=11549 (2.31%), invalid=0
+Queue depth CSV: /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_040226/queue-depth.csv
+Client log: /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_040226/client.log
+Consumer journal: /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_040226/consumer-journal.log
+Consumer summary: /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_040226/consumer-summary.log
+metrics-buckets PASS
+metrics SKIP legacy-comparison-disabled
+analytics-refresh SKIP legacy-comparison-disabled
+metrics-snapshot SKIP legacy-comparison-disabled
+metrics-redis SKIP legacy-comparison-disabled
+Monitoring window includes client startup, load, drain and enabled Metrics API stages.
+Producer confirmed count: 500000
+
+Database metrics | MongoDB 8.0.40 | wiredTiger
+Mean and peak over the monitoring window. N/A = unavailable or undefined.
+Lock sampling | 32/32 rows with locks, 31/31 continuous intervals, PIDs=[5745], lock counter decreases at sample rows=[].
+Lock peak interval wait is the largest interval delta of cumulative wait time (us).
+dbPath=/var/lib/mongo (getCmdLineOpts) | filesystem=/dev/nvme0n1p1 mount=/ type=xfs
+Disk I/O covers whole backing disks, including other traffic on shared volumes.
+MongoDB server-side active connections [connections.active]  mean=3.96875 peak=4 connections  (32/32 samples)
+Queries/sec [opcounters.query]  mean=0.0450077 peak=1.03842 queries/s  (31 intervals)
+Read commands/sec [metrics.commands]  mean=0.0450077 peak=1.03842 commands/s  (find + aggregate + count + distinct, may overlap Queries/sec)
+Write operations/sec [opcounters.insert + update + delete]  mean=3215.18 peak=8125.47 ops/s  (Server operations received, including failures)
+Persisted swipes/sec [Consumer persistedDeliveries]  mean=2747.69 peak=8344.65 swipes/s  (Successful deliveries over writer sampling window, including duplicate-key (already persisted) deliveries)
+Database lock wait time [Collection.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Collection.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Collection.r]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Collection.w]  acquisitions=1062 waits=0 totalWaitUs=0 contentionPct=0 us/acquisition=0 us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No waits; per-contended-acquisition average undefined)
+Database lock wait time [Database.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Database.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Database.r]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Database.w]  acquisitions=1062 waits=0 totalWaitUs=0 contentionPct=0 us/acquisition=0 us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No waits; per-contended-acquisition average undefined)
+Database lock wait time [Global.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Global.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Global.r]  acquisitions=370 waits=0 totalWaitUs=0 contentionPct=0 us/acquisition=0 us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No waits; per-contended-acquisition average undefined)
+Database lock wait time [Global.w]  acquisitions=1218 waits=0 totalWaitUs=0 contentionPct=0 us/acquisition=0 us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No waits; per-contended-acquisition average undefined)
+Database lock wait time [MultiDocumentTransactionsBarrier.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [MultiDocumentTransactionsBarrier.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [MultiDocumentTransactionsBarrier.r]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [MultiDocumentTransactionsBarrier.w]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Mutex.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Mutex.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Mutex.r]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [Mutex.w]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [ReplicationStateTransition.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [ReplicationStateTransition.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [ReplicationStateTransition.r]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [ReplicationStateTransition.w]  acquisitions=1218 waits=0 totalWaitUs=0 contentionPct=0 us/acquisition=0 us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No waits; per-contended-acquisition average undefined)
+Database lock wait time [oplog.R]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [oplog.W]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [oplog.r]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+Database lock wait time [oplog.w]  acquisitions=0 waits=0 totalWaitUs=0 contentionPct=N/A us/acquisition=N/A us/contendedAcquisition=N/A peakIntervalWaitUs=0  (No acquisitions or waits; rates and averages undefined)
+WiredTiger internal lock wait time [wiredTiger.lock]  total=N/A peakInterval=N/A us  (No internal lock wait timers in raw samples)
+WiredTiger cache-hit estimate [wiredTiger.cache]  mean=100 peak=100 %  (22 valid intervals, weighted by page requests)
+MongoDB CPU [mongod]  mean=6.94891 peak=20.195 %  (100% per CPU core)
+MongoDB memory [mongod RSS]  mean=287.409 peak=289.617 MiB
+Disk I/O [nvme0n1 r/s]  mean=29.3355 peak=447.6 IOPS  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 rkB/s]  mean=776.206 peak=10622.4 KiB/s  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 r_await]  mean=0.718087 peak=1 ms  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 w/s]  mean=25.3871 peak=98.8 IOPS  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 wkB/s]  mean=715.948 peak=4829.6 KiB/s  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 w_await]  mean=1.10899 peak=1.76 ms  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 aqu-sz]  mean=0.0487097 peak=0.36 requests  (vol-0648ba23622dabd25, 31 samples)
+Disk I/O [nvme0n1 %util]  mean=2.18065 peak=15.8 %  (vol-0648ba23622dabd25, 31 samples)
+Additional server peaks | connections.current=12 cacheUtilization=0.465153
+See database-metrics.csv for the table and mongodb-intervals.csv for the time series.
+
+Writer peaks: {'persistedPerSec': 8344.65359984475, 'bufferUtilization': 0.0, 'batchQueueUtilization': 0.0}
+Maximum sustained persisted deliveries/s (>=30s): {'start': 1797681867157, 'end': 1797681897967, 'seconds': 30.81, 'persistedPerSec': 7912.560856864655}
+
+Service resources | mean and peak in monitoring-summary.json and *-resources.csv
+Ingest 13.185.96.32: 38 samples; peaks cpuPct=183.34, gcCollectionsPerSec=7.98244, gcMillisPerSec=69.8724, rssBytes=2.82644e+08, heapUsedBytes=8.18218e+07, heapCommittedBytes=1.12931e+08, heapMaxBytes=2.33177e+08, tomcatBusyThreads=118, tomcatActiveConnections=267
+Consumer: 36 samples; peaks cpuPct=134.964, gcCollectionsPerSec=14.7987, gcMillisPerSec=114.764, hostCpuPct=70.16, rssBytes=2.56696e+08, heapUsedBytes=1.21572e+08, heapMaxBytes=2.33182e+08
+RabbitMQ: 30 samples; peaks cpuPct=197.064, readIops=4.09836, writeIops=74.5944, readKiBPerSec=35.7675, writeKiBPerSec=3687.4, publishPerSec=8309, consumePerSec=8370.54, rssBytes=2.22708e+08, uptimeSeconds=17739.6
+Client: 17 samples; peaks cpuPct=126.8, gcCollectionsPerSec=2.0957, gcMillisPerSec=33.2332, heapUsedBytes=2.17208e+08, heapCommittedBytes=5.19111e+08, heapMaxBytes=2.07592e+09, httpPoolLeased=256, httpPoolAvailable=169, httpPoolPending=0, httpPoolMax=256, httpPoolUtilizationPct=100
+See monitoring-summary.json and CSVs. Null or blank = unavailable.

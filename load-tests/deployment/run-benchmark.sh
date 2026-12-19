@@ -13,6 +13,7 @@ BATCH_ACK_SIZE="${BATCH_ACK_SIZE:-50}"
 DB_BATCH_SIZE="${DB_BATCH_SIZE:-1000}"
 DB_FLUSH_MS="${DB_FLUSH_MS:-500}"
 DB_WRITER_THREADS="${DB_WRITER_THREADS:-4}"
+REDIS_PROJECTION_THREADS="${REDIS_PROJECTION_THREADS:-2}"
 MONGO_MAX_POOL_SIZE="${MONGO_MAX_POOL_SIZE:-10}"
 DYNAMIC_SCALING="${DYNAMIC_SCALING:-false}"
 TOTAL_SWIPES="${TOTAL_SWIPES:-500000}"
@@ -66,6 +67,7 @@ BATCH_ACK_SIZE=$BATCH_ACK_SIZE
 DB_BATCH_SIZE=$DB_BATCH_SIZE
 DB_FLUSH_MS=$DB_FLUSH_MS
 DB_WRITER_THREADS=$DB_WRITER_THREADS
+REDIS_PROJECTION_THREADS=$REDIS_PROJECTION_THREADS
 MONGO_MAX_POOL_SIZE=$MONGO_MAX_POOL_SIZE
 DYNAMIC_SCALING=$DYNAMIC_SCALING
 TOTAL_SWIPES=$TOTAL_SWIPES
@@ -123,7 +125,6 @@ apply_tuning() {
   shift 2
 
   local dir="/etc/systemd/system/$service.d"
-  printf '%s\n' "$@" > "$RESULT_DIR/expected-$host.txt"
 
   {
     printf '[Service]\n'
@@ -387,6 +388,8 @@ fi
 [[ "$RESET_DB" == true || "$RESET_DB" == false ]] || exit 2
 
 [[ "$REDIS_ENABLED" == true || "$REDIS_ENABLED" == false ]] || exit 2
+[[ "$REDIS_PROJECTION_THREADS" =~ ^[0-9]+$ ]] && (( REDIS_PROJECTION_THREADS >= 1 && REDIS_PROJECTION_THREADS <= 16 )) || {
+    echo "ERROR: REDIS_PROJECTION_THREADS must be 1-16" >&2; exit 2; }
 [[ "$DEPLOY_REDIS" == true || "$DEPLOY_REDIS" == false ]] || exit 2
 
 if [[ "$DEPLOY_REDIS" == true && "$REDIS_ENABLED" == false ]]; then
@@ -400,7 +403,7 @@ fi
 (( CLIENT_THREADS <= TOTAL_SWIPES - 32000 )) || exit 2
 
 if (( BATCH_ACK_SIZE > PREFETCH_COUNT || DB_BATCH_SIZE > 5000 || DB_BATCH_SIZE > 10 * PREFETCH_COUNT ||
-      DB_FLUSH_MS > 1000 || DB_WRITER_THREADS > 4 || DB_WRITER_THREADS > MONGO_MAX_POOL_SIZE )); then
+      DB_FLUSH_MS > 1000 || DB_WRITER_THREADS > 16 || DB_WRITER_THREADS > MONGO_MAX_POOL_SIZE )); then
   echo "Invalid A3 batch/prefetch settings." >&2
   exit 2
 fi
@@ -592,18 +595,24 @@ configure_benchmark_db
 # Stage the files and drop-ins that systemd will use at the next start.
 echo "Applying Consumer tuning parameters..."
 
-apply_tuning "$CONSUMER_HOST" "$SERVICE" "CONSUMER_THREADS=$CONSUMER_THREADS" "PREFETCH_COUNT=$PREFETCH_COUNT" \
-  "DYNAMIC_SCALING=$DYNAMIC_SCALING" "BATCH_ACK_SIZE=$BATCH_ACK_SIZE" "DB_BATCH_SIZE=$DB_BATCH_SIZE" \
-  "DB_FLUSH_MS=$DB_FLUSH_MS" "DB_WRITER_THREADS=$DB_WRITER_THREADS" "EXPECTED_SWIPES=$EXPECTED" "REDIS_BUCKETS_ENABLED=$REDIS_ENABLED"
+consumer_tuning=(
+  "CONSUMER_THREADS=$CONSUMER_THREADS" "PREFETCH_COUNT=$PREFETCH_COUNT"
+  "DYNAMIC_SCALING=$DYNAMIC_SCALING" "BATCH_ACK_SIZE=$BATCH_ACK_SIZE" "DB_BATCH_SIZE=$DB_BATCH_SIZE"
+  "DB_FLUSH_MS=$DB_FLUSH_MS" "DB_WRITER_THREADS=$DB_WRITER_THREADS" "EXPECTED_SWIPES=$EXPECTED"
+  "REDIS_BUCKETS_ENABLED=$REDIS_ENABLED" "REDIS_PROJECTION_THREADS=$REDIS_PROJECTION_THREADS"
+)
+apply_tuning "$CONSUMER_HOST" "$SERVICE" "${consumer_tuning[@]}"
 
 echo "Applying ingest server tuning parameters..."
 
+ingest_tuning=(
+  "OVERLOAD_ENABLED=$OVERLOAD_ENABLED" "OVERLOAD_GLOBAL_RPS=$OVERLOAD_GLOBAL_RPS"
+  "OVERLOAD_POLL_SECONDS=$OVERLOAD_POLL_SECONDS" "OVERLOAD_INGEST_COUNT=${#SERVERS[@]}"
+  "OVERLOAD_METRICS_URL=${OVERLOAD_METRICS_URL:-}"
+  "CHANNEL_POOL_SIZE=$CHANNEL_POOL_SIZE" "POST_RATE_LIMIT=$POST_RATE_LIMIT" "REDIS_BUCKETS_ENABLED=$REDIS_ENABLED"
+)
 for IP in "${SERVERS[@]}"; do
-  apply_tuning "${SSH_USER}@${IP}" "skitrak-tomcat.service" \
-      "OVERLOAD_ENABLED=$OVERLOAD_ENABLED" "OVERLOAD_GLOBAL_RPS=$OVERLOAD_GLOBAL_RPS" \
-      "OVERLOAD_POLL_SECONDS=$OVERLOAD_POLL_SECONDS" "OVERLOAD_INGEST_COUNT=${#SERVERS[@]}" \
-      "OVERLOAD_METRICS_URL=${OVERLOAD_METRICS_URL:-}" \
-      "CHANNEL_POOL_SIZE=$CHANNEL_POOL_SIZE" "POST_RATE_LIMIT=$POST_RATE_LIMIT" "REDIS_BUCKETS_ENABLED=$REDIS_ENABLED"
+  apply_tuning "$SSH_USER@$IP" "$INGEST_UNIT" "${ingest_tuning[@]}"
 
   ssh "${SSH_OPTS[@]}" "${SSH_USER}@${IP}" "sudo -n systemctl restart skitrak-tomcat.service"
 
@@ -616,7 +625,7 @@ for IP in "${SERVERS[@]}"; do
     sleep 2
   done
 
-  verify_tuning "$SSH_USER@$IP" "$INGEST_UNIT" "$IP" /opt/tomcat9/webapps/ski-servlet.war
+  verify_tuning "$SSH_USER@$IP" "$INGEST_UNIT" "$IP" /opt/tomcat9/webapps/ski-servlet.war "${ingest_tuning[@]}"
   [[ "$healthy" == true ]] || {
     echo "ERROR: Server $IP is not healthy" >&2
     exit 1
@@ -679,9 +688,14 @@ if ! grep -Fq "DB_WRITER_CONFIG batchSize=$DB_BATCH_SIZE flushMs=$DB_FLUSH_MS wr
   echo 'ERROR: DB writer tuning parameters do not match.' >&2
   exit 1
 fi
+if [[ "$REDIS_ENABLED" == true ]] && ! grep -Fq "REDIS_PROJECTION_CONFIG threads=$REDIS_PROJECTION_THREADS" <<< "$startup_logs"; then
+  echo 'ERROR: Redis projection thread count does not match.' >&2
+  exit 1
+fi
 RESTART_NEEDED=0
 
-verify_tuning "$CONSUMER_HOST" "$SERVICE" consumer /home/ec2-user/skitrak/ski-consumer-1.0-SNAPSHOT.jar
+verify_tuning "$CONSUMER_HOST" "$SERVICE" consumer /home/ec2-user/skitrak/ski-consumer-1.0-SNAPSHOT.jar \
+  "${consumer_tuning[@]}"
 grep -Fq "DB_WRITER_SAMPLE " <<< "$startup_logs" || fail_run "Consumer missing DB sampler"
 mongo_before=$(count_day_one)
 [[ "$mongo_before" =~ ^[0-9]+$ ]] || fail_run 'Invalid initial MongoDB count'

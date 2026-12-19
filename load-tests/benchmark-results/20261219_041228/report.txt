@@ -1,0 +1,1 @@
+Overall result: FAIL (exit 1): Cannot acquire cluster benchmark lock

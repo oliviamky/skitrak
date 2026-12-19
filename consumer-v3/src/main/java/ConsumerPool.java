@@ -167,14 +167,17 @@ public class ConsumerPool implements AutoCloseable {
                     redisBuckets = RedisBuckets.openOptional();
                 }
                 if (redisBuckets != null) {
-                    // Bounded analytics stage. Backpressure reaches DB writers if Redis falls behind.
-                    redisProjectionPool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.MILLISECONDS,
-                            new ArrayBlockingQueue<>(2 * dbWriterThreads), r -> new Thread(r, "redis-projection"),
+                    int projectionThreads = Math.max(1, Integer.parseInt(System.getenv().getOrDefault("REDIS_PROJECTION_THREADS", "2")));
+                    java.util.concurrent.atomic.AtomicInteger projectionThreadId = new java.util.concurrent.atomic.AtomicInteger();
+                    redisProjectionPool = new ThreadPoolExecutor(projectionThreads, projectionThreads, 0, TimeUnit.MILLISECONDS,
+                            new ArrayBlockingQueue<>(2 * dbWriterThreads),
+                            r -> new Thread(r, "redis-projection-" + projectionThreadId.incrementAndGet()),
                             (task, executor) -> {
                                 if (executor.isShutdown()) throw new RejectedExecutionException("Redis projection stopped");
                                 try { executor.getQueue().put(task); }
                                 catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new RejectedExecutionException(e); }
                             });
+                    logger.info("REDIS_PROJECTION_CONFIG threads=" + projectionThreads);
                 }
                 restoreFromMongo();
                 refreshLeaderboards(); // initial committed snapshot, before registering any callback

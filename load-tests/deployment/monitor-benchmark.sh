@@ -49,8 +49,6 @@ record_mongodb_storage() {
 
 monitor_preflight() {
     local limit
-    git -C "$PROJECT_ROOT" rev-parse HEAD > "$RESULT_DIR/git-sha.txt"
-    git -C "$PROJECT_ROOT" status --short --untracked-files=normal > "$RESULT_DIR/git-status.txt"
     ssh_broker 'sudo -n rabbitmqctl -q list_queues -p / name effective_policy_definition arguments --formatter=json' \
         > "$RESULT_DIR/queue-policies.json"
     limit=$(python3 - "$RESULT_DIR/queue-policies.json" <<'PY'
@@ -228,14 +226,15 @@ start_monitoring() {
 
 verify_tuning() {
     local host=$1 service=$2 name=$3 artifact=$4 setting
+    shift 4
     # Compare only the expected keys with the actual running process, after all drop-ins.
     ssh "${SSH_OPTS[@]}" "$host" "sudo -n python3 - '$service' '$artifact'" \
         < "$MONITOR_DIR/verify-runtime.py" > "$RESULT_DIR/runtime-$name.txt" ||
         fail_run "Runtime verification failed for $name"
-    while IFS= read -r setting; do
+    for setting in "$@"; do
         grep -Fxq "$setting" "$RESULT_DIR/runtime-$name.txt" ||
             fail_run "Effective $name setting differs: ${setting%%=*}"
-    done < "$RESULT_DIR/expected-$host.txt"
+    done
     grep -Fxq "MONGO_MAX_POOL_SIZE=$MONGO_MAX_POOL_SIZE" "$RESULT_DIR/runtime-$name.txt" ||
         fail_run "MongoDB pool limit differs on $name"
 }
@@ -271,7 +270,7 @@ producer_snapshot() {
 }
 
 finish_monitoring() {
-    local failed=0 ip invocation file inode bytes
+    local failed=0 ip invocation stage inode bytes
     [[ $MONITOR_FINISHED == false ]] || return 0
     if [[ -n $RABBIT_MONITOR_PID ]]; then
         (printf 'stop\n' >&7) 2>/dev/null || :
@@ -324,14 +323,14 @@ finish_monitoring() {
             fi
         done
         read_journal > "$CONSUMER_JOURNAL.tmp" && mv "$CONSUMER_JOURNAL.tmp" "$CONSUMER_JOURNAL" || failed=1
-        for file in metrics-buckets metrics metrics-snapshot redis-warm redis-response metrics-redis; do
-            if [[ -s $RESULT_DIR/$file.log ]]; then
-                printf '\n--- %s.log ---\n' "$file" >> "$CLIENT_LOG"
-                cat "$RESULT_DIR/$file.log" >> "$CLIENT_LOG" || failed=1
-            fi
-        done
-        if [[ -f "$RESULT_DIR/query-status.txt" ]] && grep -Eq '^metrics(-[a-z]+)? PASS$' "$RESULT_DIR/query-status.txt"; then
-            java -Djava.awt.headless=true "$MONITOR_DIR/ClientLogCapture.java" "$CLIENT_LOG" || failed=1
+        if [[ -f "$RESULT_DIR/query-status.txt" ]]; then
+            for stage in metrics-buckets metrics metrics-snapshot metrics-redis; do
+                if grep -Fxq "$stage PASS" "$RESULT_DIR/query-status.txt"; then
+                    java -Djava.awt.headless=true "$MONITOR_DIR/ClientLogCapture.java" \
+                        "$RESULT_DIR/$stage.log" || failed=1
+                    break
+                fi
+            done
         fi
         python3 "$MONITOR_DIR/summarize-benchmark.py" "$RESULT_DIR" >> "$REPORT" || failed=1
     fi

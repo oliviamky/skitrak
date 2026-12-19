@@ -1,0 +1,118 @@
+Picked up JAVA_TOOL_OPTIONS: -Drabbitmq.host=172.31.47.20
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Dec 19, 2026 12:13:50 PM ConsumerPool start
+INFO: REDIS_PROJECTION_CONFIG threads=2
+Dec 19, 2026 12:13:50 PM RedisBuckets sampleRebuild
+INFO: REDIS_REBUILD_VERIFICATION namespace=skitrak:buckets:v1:da35ad26-6e91-4f78-8b31-413ce13e3dda: mongoDocuments=0 seen=0 expectedMinusSeen=0 usedMemoryBytes=67831672 valid=true
+Dec 19, 2026 12:13:50 PM ConsumerPool restoreFromMongo
+INFO: REDIS_REBUILD_COMPLETED mongoDocuments=0 seen=0
+Dec 19, 2026 12:13:50 PM ConsumerPool restoreFromMongo
+INFO: AGGREGATOR_RECOVERED persistedUniqueEvents=0
+Dec 19, 2026 12:13:50 PM ConsumerPool publishCheckpoint
+INFO: LEADERBOARD_REFRESH_COMPLETED version=0
+Dec 19, 2026 12:13:50 PM ConsumerPool start
+INFO: REDIS_STARTUP_READY namespace=skitrak:buckets:v1:da35ad26-6e91-4f78-8b31-413ce13e3dda:
+Dec 19, 2026 12:13:50 PM MongoBatchWriter <init>
+INFO: DB_PIPELINE_CONFIG collectorThreads=1 writerThreads=4 batchQueueCapacity=4
+Dec 19, 2026 12:13:50 PM ConsumerPool start
+INFO: DB_WRITER_CONFIG batchSize=1000 flushMs=100 writerThreads=4
+Dec 19, 2026 12:13:51 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682431043 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:13:51 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682431045 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:13:51 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:13:51 PM ConsumerPool start
+INFO: ConsumerPool started: channels=10, registrations=10, initialThreads=10, maxThreads=10, prefetch=1000, dynamicScaling=false, poolSize=10, batchAckSize=50
+Dec 19, 2026 12:13:55 PM AsyncLeaderboardChannelPool logMetrics
+INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+Dec 19, 2026 12:13:56 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682436063 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:13:56 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682436064 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:13:56 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:13:56 PM AutoScale checkAndScale
+INFO: CPU=0.00%, QueueReady=0, HeapUsed=8.97 MB, HeapMax=222.38 MB, ReceivedTotal=0, ConsumedTotal=0, ConsumeRate=0.00 msg/s, CoreThreads=10, PoolSize=10, ActiveThreads=0, AvgActiveWorkers=0.00, WorkerUtilization=0.00%, QueuedTasks=0, CompletedTasks=10, LargestPoolSize=10 RESOURCE_TS=1797682436078 rssBytes=86724608 processCpuNanos=2600000000 gcCount=7 gcTimeMs=29
+[ConsumerMemory] heapUsed=5.45 MB, heapMax=222.38 MB, usage=2.45%, processed=0, eventIds=0, skierKeys=0, pendingBroadcastIds=0, leaderboards=0
+Dec 19, 2026 12:13:56 PM ConsumerPool logQueueStats
+INFO: REDIS_PROJECTION queueDepth=0 active=0 completedBatches=0 | CONSUMER_TIMING_REDIS_QUEUE_WAIT samples=0 | CONSUMER_TIMING_REDIS_BATCH samples=0
+Dec 19, 2026 12:13:56 PM ConsumerPool logQueueStats
+INFO: EXECUTOR_QUEUES callback=0 callbackCapacity=10000 aggregationTotal=0 aggregationMax=0 aggregationCapacityPerResort=1000 callbackRejected=0 aggregationRejected=0
+Dec 19, 2026 12:14:00 PM AsyncLeaderboardChannelPool logMetrics
+INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+Dec 19, 2026 12:14:01 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682441136 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:14:01 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682441139 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:14:01 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:14:01 PM AutoScale checkAndScale
+INFO: CPU=7.19%, QueueReady=0, HeapUsed=6.46 MB, HeapMax=222.38 MB, ReceivedTotal=0, ConsumedTotal=0, ConsumeRate=0.00 msg/s, CoreThreads=10, PoolSize=10, ActiveThreads=0, AvgActiveWorkers=0.00, WorkerUtilization=0.00%, QueuedTasks=0, CompletedTasks=10, LargestPoolSize=10 RESOURCE_TS=1797682441152 rssBytes=87756800 processCpuNanos=2770000000 gcCount=8 gcTimeMs=29
+[ConsumerMemory] heapUsed=6.51 MB, heapMax=222.38 MB, usage=2.93%, processed=0, eventIds=0, skierKeys=0, pendingBroadcastIds=0, leaderboards=0
+Dec 19, 2026 12:14:01 PM ConsumerPool logQueueStats
+INFO: REDIS_PROJECTION queueDepth=0 active=0 completedBatches=0 | CONSUMER_TIMING_REDIS_QUEUE_WAIT samples=0 | CONSUMER_TIMING_REDIS_BATCH samples=0
+Dec 19, 2026 12:14:01 PM ConsumerPool logQueueStats
+INFO: EXECUTOR_QUEUES callback=0 callbackCapacity=10000 aggregationTotal=0 aggregationMax=0 aggregationCapacityPerResort=1000 callbackRejected=0 aggregationRejected=0
+Dec 19, 2026 12:14:05 PM AsyncLeaderboardChannelPool logMetrics
+INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+Dec 19, 2026 12:14:06 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682446163 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:14:06 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682446164 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:14:06 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:14:06 PM AutoScale checkAndScale
+INFO: CPU=0.61%, QueueReady=0, HeapUsed=6.71 MB, HeapMax=222.38 MB, ReceivedTotal=0, ConsumedTotal=0, ConsumeRate=0.00 msg/s, CoreThreads=10, PoolSize=10, ActiveThreads=0, AvgActiveWorkers=0.00, WorkerUtilization=0.00%, QueuedTasks=0, CompletedTasks=10, LargestPoolSize=10 RESOURCE_TS=1797682446174 rssBytes=87896064 processCpuNanos=2850000000 gcCount=8 gcTimeMs=29
+[ConsumerMemory] heapUsed=6.77 MB, heapMax=222.38 MB, usage=3.04%, processed=0, eventIds=0, skierKeys=0, pendingBroadcastIds=0, leaderboards=0
+Dec 19, 2026 12:14:06 PM ConsumerPool logQueueStats
+INFO: REDIS_PROJECTION queueDepth=0 active=0 completedBatches=0 | CONSUMER_TIMING_REDIS_QUEUE_WAIT samples=0 | CONSUMER_TIMING_REDIS_BATCH samples=0
+Dec 19, 2026 12:14:06 PM ConsumerPool logQueueStats
+INFO: EXECUTOR_QUEUES callback=0 callbackCapacity=10000 aggregationTotal=0 aggregationMax=0 aggregationCapacityPerResort=1000 callbackRejected=0 aggregationRejected=0
+Dec 19, 2026 12:14:10 PM AsyncLeaderboardChannelPool logMetrics
+INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+Dec 19, 2026 12:14:11 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682451182 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:14:11 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682451183 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:14:11 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:14:11 PM AutoScale checkAndScale
+INFO: CPU=2.59%, QueueReady=0, HeapUsed=7.03 MB, HeapMax=222.38 MB, ReceivedTotal=0, ConsumedTotal=0, ConsumeRate=0.00 msg/s, CoreThreads=10, PoolSize=10, ActiveThreads=0, AvgActiveWorkers=0.00, WorkerUtilization=0.00%, QueuedTasks=0, CompletedTasks=10, LargestPoolSize=10 RESOURCE_TS=1797682451191 rssBytes=88109056 processCpuNanos=2930000000 gcCount=8 gcTimeMs=29
+[ConsumerMemory] heapUsed=7.09 MB, heapMax=222.38 MB, usage=3.19%, processed=0, eventIds=0, skierKeys=0, pendingBroadcastIds=0, leaderboards=0
+Dec 19, 2026 12:14:11 PM ConsumerPool logQueueStats
+INFO: REDIS_PROJECTION queueDepth=0 active=0 completedBatches=0 | CONSUMER_TIMING_REDIS_QUEUE_WAIT samples=0 | CONSUMER_TIMING_REDIS_BATCH samples=0
+Dec 19, 2026 12:14:11 PM ConsumerPool logQueueStats
+INFO: EXECUTOR_QUEUES callback=0 callbackCapacity=10000 aggregationTotal=0 aggregationMax=0 aggregationCapacityPerResort=1000 callbackRejected=0 aggregationRejected=0
+Dec 19, 2026 12:14:15 PM AsyncLeaderboardChannelPool logMetrics
+INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+Dec 19, 2026 12:14:16 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682456196 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:14:16 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682456197 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:14:16 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:14:16 PM AutoScale checkAndScale
+INFO: CPU=0.50%, QueueReady=0, HeapUsed=7.27 MB, HeapMax=222.38 MB, ReceivedTotal=0, ConsumedTotal=0, ConsumeRate=0.00 msg/s, CoreThreads=10, PoolSize=10, ActiveThreads=0, AvgActiveWorkers=0.00, WorkerUtilization=0.00%, QueuedTasks=0, CompletedTasks=10, LargestPoolSize=10 RESOURCE_TS=1797682456205 rssBytes=88174592 processCpuNanos=2980000000 gcCount=8 gcTimeMs=29
+[ConsumerMemory] heapUsed=7.33 MB, heapMax=222.38 MB, usage=3.30%, processed=0, eventIds=0, skierKeys=0, pendingBroadcastIds=0, leaderboards=0
+Dec 19, 2026 12:14:16 PM ConsumerPool logQueueStats
+INFO: REDIS_PROJECTION queueDepth=0 active=0 completedBatches=0 | CONSUMER_TIMING_REDIS_QUEUE_WAIT samples=0 | CONSUMER_TIMING_REDIS_BATCH samples=0
+Dec 19, 2026 12:14:16 PM ConsumerPool logQueueStats
+INFO: EXECUTOR_QUEUES callback=0 callbackCapacity=10000 aggregationTotal=0 aggregationMax=0 aggregationCapacityPerResort=1000 callbackRejected=0 aggregationRejected=0
+Dec 19, 2026 12:14:20 PM AsyncLeaderboardChannelPool logMetrics
+INFO: PUBLISHER_METRICS inFlight=0 peak=0 peakPerChannel=0 capacity=160 acked=0 failed=0 timeouts=0 backpressure=0 avgConfirmMs=0.000 maxConfirmMs=0
+Dec 19, 2026 12:14:21 PM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797682461209 persistedDeliveries=0 batches=0 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 12:14:21 PM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797682461211 checkedOut=0 peakCheckedOut=1 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=5 mean=51.3858 ms p50=0.0788 ms p95=256.6213 ms p99=256.6213 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 12:14:21 PM util.MongoDB logPoolStats
+INFO: DB_POOL size=1 checkedOut=0 max=20
+Dec 19, 2026 12:14:21 PM AutoScale checkAndScale
+INFO: CPU=8.29%, QueueReady=0, HeapUsed=7.54 MB, HeapMax=222.38 MB, ReceivedTotal=0, ConsumedTotal=0, ConsumeRate=0.00 msg/s, CoreThreads=10, PoolSize=10, ActiveThreads=0, AvgActiveWorkers=0.00, WorkerUtilization=0.00%, QueuedTasks=0, CompletedTasks=10, LargestPoolSize=10 RESOURCE_TS=1797682461221 rssBytes=88281088 processCpuNanos=3050000000 gcCount=8 gcTimeMs=29
+[ConsumerMemory] heapUsed=7.60 MB, heapMax=222.38 MB, usage=3.42%, processed=0, eventIds=0, skierKeys=0, pendingBroadcastIds=0, leaderboards=0
+Dec 19, 2026 12:14:21 PM ConsumerPool logQueueStats
+INFO: REDIS_PROJECTION queueDepth=0 active=0 completedBatches=0 | CONSUMER_TIMING_REDIS_QUEUE_WAIT samples=0 | CONSUMER_TIMING_REDIS_BATCH samples=0
+Dec 19, 2026 12:14:21 PM ConsumerPool logQueueStats
+INFO: EXECUTOR_QUEUES callback=0 callbackCapacity=10000 aggregationTotal=0 aggregationMax=0 aggregationCapacityPerResort=1000 callbackRejected=0 aggregationRejected=0

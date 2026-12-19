@@ -6,7 +6,6 @@ import redis.clients.jedis.resps.ScanResult;
 import java.util.*;
 import java.util.logging.Logger;
 
-/** Rebuildable projection of journal-confirmed raw documents; not a source of truth. */
 final class RedisBuckets implements AutoCloseable {
     static final String PREFIX = "skitrak:buckets:v1:";
     private static final Logger LOG = Logger.getLogger(RedisBuckets.class.getName());
@@ -87,9 +86,10 @@ final class RedisBuckets implements AutoCloseable {
     final String runId;
     final long evictedKeys;
     private volatile boolean valid = true;
-    private volatile long earliest = Long.MAX_VALUE, latest = Long.MIN_VALUE;
-    long earliest() { return earliest; }
-    long latest() { return latest; }
+    private final java.util.concurrent.atomic.AtomicLong earliest = new java.util.concurrent.atomic.AtomicLong(Long.MAX_VALUE);
+    private final java.util.concurrent.atomic.AtomicLong latest = new java.util.concurrent.atomic.AtomicLong(Long.MIN_VALUE);
+    long earliest() { return earliest.get(); }
+    long latest() { return latest.get(); }
 
     RedisBuckets() {
         DefaultJedisClientConfig.Builder config = DefaultJedisClientConfig.builder()
@@ -103,8 +103,6 @@ final class RedisBuckets implements AutoCloseable {
                 throw new IllegalStateException("Redis bucket projection requires noeviction");
             runId = runId(j);
             evictedKeys = evictedKeys(j);
-            // Startup owns this namespace exclusively; Mongo readiness has already been invalidated.
-            // Only remove this application's old projection keys, never FLUSHDB.
             String cursor = "0";
             do {
                 ScanResult<String> scan = j.scan(cursor, new ScanParams().match(PREFIX + "*").count(1000));
@@ -217,8 +215,8 @@ final class RedisBuckets implements AutoCloseable {
                         throw new IllegalStateException("Unexpected Redis batch result");
                     }
                 }
-                earliest = Math.min(earliest, min);
-                latest = Math.max(latest, max);
+                earliest.accumulateAndGet(min, Math::min);
+                latest.accumulateAndGet(max, Math::max);
             }
         } catch (RuntimeException e) {
             valid = false;

@@ -1,0 +1,6 @@
+2026-12-19T12:08:54Z mongo_free_KiB=5835800 ready=0 unacked=0 dlq=0 largest_resort_ready=0
+2026-12-19T12:09:15Z mongo_free_KiB=5835808 ready=0 unacked=0 dlq=0 largest_resort_ready=0
+2026-12-19T12:09:30Z mongo_free_KiB=5835712 ready=0 unacked=472 dlq=0 largest_resort_ready=0
+2026-12-19T12:09:56Z mongo_free_KiB=5816284 ready=0 unacked=1162 dlq=0 largest_resort_ready=0
+2026-12-19T12:10:19Z mongo_free_KiB=5799980 ready=0 unacked=1104 dlq=0 largest_resort_ready=0
+2026-12-19T12:10:40Z mongo_free_KiB=5771384 ready=0 unacked=65 dlq=0 largest_resort_ready=0

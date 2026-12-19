@@ -1,0 +1,4 @@
+sudo: a password is required
+Clock sync unavailable, checking offset only
+mkdir: cannot create directory ‘/tmp/skitrak-benchmark.lock’: File exists
+ERROR: Cannot acquire cluster benchmark lock

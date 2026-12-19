@@ -1,7 +1,11 @@
 # Distributed System Project : Skitrak 
-## Persistence, Stats, and Analytics
+### Persistence, Stats, and Analytics
 
-## 1. Architecture and repository
+## Dec, 19, 2026 Optimization
+Converting MongoDB from upsert to insertMany on one server t3.small
+![upsert-vs-insertmany.png](upsert-vs-insertmany.png)
+
+## Architecture and repository
 
 
 ![SkiTrak system architecture](architecture.png)
@@ -378,14 +382,14 @@ mongorestore --host 127.0.0.1 --port 27017 --authenticationDatabase skitrak \
 
 | File | Interpretation |
 | --- | --- |
-| `config.txt`, `runtime-consumer.txt`, `git-sha.txt`, `git-status.txt` | Requested/effective settings and version provenance |
+| `config.txt`, `runtime-consumer.txt` | Requested and effective settings and the deployed artifact SHA-256 |
 | `client.log`, `report.txt`, `throughput_10s.csv` | Load results, retries, latency and counts |
 | `queue-depth.csv`, `queue-policies.json`, `producer-snapshots.txt` | Queue behavior and publisher evidence |
 | `db-writes.csv`, `consumer-pool.csv`, `consumer-summary.log` | Persisted delivery rates, driver pool and consumer metrics |
 | `database-metrics.csv`, `monitoring-summary.json` | Aggregated database and resource metrics |
 | `mongodb-status.jsonl`, `mongodb-intervals.csv`, `mongodb-locks.csv` | Raw server counters, interval rates and lock waits |
 | `mongodb-resources.csv`, `mongodb-disk-io.csv`, `mongodb-filesystem.json`, `mongodb-device-chain.log`, `mongodb-lsblk.log` | Resource trends and actual backing disk identification |
-| `metrics-buckets.log`, `metrics-client.png`, `query-status.txt` | Post-load query response, rendered client-log evidence and query-stage status |
+| `metrics-buckets.log`, `metrics-client.png`, `query-status.txt` | Post-load query response, rendered response excerpt and query-stage status |
 
 To try the summarizer offline, copy the archived endurance run to a scratch directory before running it:
 

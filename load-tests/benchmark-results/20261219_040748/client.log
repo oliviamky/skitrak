@@ -1,0 +1,159 @@
+Running as unit: skitrak-client-20261219_040748.service
+Picked up JAVA_TOOL_OPTIONS: -Xms512m -Xmx2g
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for cs6650.lab2:ski-consumer:jar:1.0-SNAPSHOT
+[WARNING] 'build.plugins.plugin.(groupId:artifactId)' must be unique but found duplicate declaration of plugin org.apache.maven.plugins:maven-war-plugin @ line 90, column 21
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] 
+[INFO] ----------------------< cs6650.lab2:ski-consumer >----------------------
+[INFO] Building ski-consumer 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ ski-consumer ---
+[INFO] skip non existing resourceDirectory /tmp/skitrak-client.KJd01spC/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ ski-consumer ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 28 source files with javac [debug target 11] to target/classes
+[WARNING] system modules path not set in conjunction with -source 11
+[INFO] /tmp/skitrak-client.KJd01spC/src/main/java/AutoScale.java: /tmp/skitrak-client.KJd01spC/src/main/java/AutoScale.java uses or overrides a deprecated API.
+[INFO] /tmp/skitrak-client.KJd01spC/src/main/java/AutoScale.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- exec:3.1.0:java (default-cli) @ ski-consumer ---
+
+Swipe Generation time: 55ms
+Generated events count is 32000
+Producer-Consumer overlap observed: true
+Successful HTTP throughput: 2682.09 req/s
+Concurrent ingest phase throughput: 2682.09 req/s
+HTTP Ingest Latency: Sample size: 32000, Mean: 11.7825 ms, Median: 9.0000 ms, p95: 24 ms, p99: 56 ms, Min: 3 ms, Max: 146 ms
+
+
+Throughput per Resort:
+Resort 1: 3160 swipes, 264.86 req/s 
+Resort 2: 3140 swipes, 263.18 req/s 
+Resort 3: 3247 swipes, 272.15 req/s 
+Resort 4: 3157 swipes, 264.60 req/s 
+Resort 5: 3246 swipes, 272.06 req/s 
+Resort 6: 3171 swipes, 265.78 req/s 
+Resort 7: 3304 swipes, 276.93 req/s 
+Resort 8: 3282 swipes, 275.08 req/s 
+Resort 9: 3142 swipes, 263.35 req/s 
+Resort 10: 3151 swipes, 264.10 req/s 
+
+
+32000 post across 32 threads in 11931 ms (2682 msg/s)
+
+HTTP attempts recorded 32000 posts.
+For 32 threads, successfully sent out 32000 SWIPE posts, number of failed SWIPE posts is 0. Waited for 2990
+
+HTTP Reliability Summary:
+Total logical requests: 32000. Actual HTTP attempts: 32000. Connection resets: 0. Timeout errors: 0. Other IO errors: 0. Retried logical requests: 0
+Final successful requests: 32000, Final failed requests: 0
+
+OVERLOAD_CLIENT_METRICS rateLimited429=0 unavailable503=0
+
+Swipe Generation time: 115ms
+Generated events count is 468000
+Producer-Consumer overlap observed: true
+Successful HTTP throughput: 7154.54 req/s
+Concurrent ingest phase throughput: 7154.54 req/s
+HTTP Ingest Latency: Sample size: 468000, Mean: 35.3971 ms, Median: 32.0000 ms, p95: 61 ms, p99: 109 ms, Min: 3 ms, Max: 599 ms
+
+
+Throughput per Resort:
+Resort 1: 46970 swipes, 718.05 req/s 
+Resort 2: 46573 swipes, 711.98 req/s 
+Resort 3: 46720 swipes, 714.23 req/s 
+Resort 4: 46826 swipes, 715.85 req/s 
+Resort 5: 46918 swipes, 717.26 req/s 
+Resort 6: 46871 swipes, 716.54 req/s 
+Resort 7: 46924 swipes, 717.35 req/s 
+Resort 8: 46656 swipes, 713.25 req/s 
+Resort 9: 46662 swipes, 713.34 req/s 
+Resort 10: 46880 swipes, 716.68 req/s 
+
+
+468000 post across 256 threads in 65413 ms (7154 msg/s)
+
+HTTP attempts recorded 468000 posts.
+For 256 threads, successfully sent out 468000 SWIPE posts, number of failed SWIPE posts is 0. Waited for 0
+
+HTTP Reliability Summary:
+Total logical requests: 468000. Actual HTTP attempts: 468000. Connection resets: 0. Timeout errors: 0. Other IO errors: 0. Retried logical requests: 0
+Final successful requests: 468000, Final failed requests: 0
+
+OVERLOAD_CLIENT_METRICS rateLimited429=0 unavailable503=0
+Resort 1 got 400 leaderboard updates, connected: 1, reconnected: 0, time for connection is 375 ms
+WebSocket Push Latency: Sample size: 400, Mean: 4935.2625 ms, Median: 5947.5000 ms, p95: 6501 ms, p99: 6775 ms, Min: 104 ms, Max: 6853 ms
+
+Resort 2 got 42 leaderboard updates, connected: 1, reconnected: 0, time for connection is 12 ms
+WebSocket Push Latency: Sample size: 42, Mean: 1116.2381 ms, Median: 1090.0000 ms, p95: 1957 ms, p99: 1963 ms, Min: 99 ms, Max: 1963 ms
+
+Resort 3 got 13 leaderboard updates, connected: 1, reconnected: 0, time for connection is 8 ms
+WebSocket Push Latency: Sample size: 13, Mean: 419.3846 ms, Median: 424.0000 ms, p95: 739 ms, p99: 739 ms, Min: 109 ms, Max: 739 ms
+
+Resort 4 got 365 leaderboard updates, connected: 1, reconnected: 0, time for connection is 10 ms
+WebSocket Push Latency: Sample size: 365, Mean: 4796.1808 ms, Median: 5500.0000 ms, p95: 6395 ms, p99: 6470 ms, Min: 102 ms, Max: 6513 ms
+
+Resort 5 got 1112 leaderboard updates, connected: 1, reconnected: 0, time for connection is 9 ms
+WebSocket Push Latency: Sample size: 1112, Mean: 10196.5647 ms, Median: 9278.0000 ms, p95: 17703 ms, p99: 18165 ms, Min: 103 ms, Max: 18497 ms
+
+Resort 6 got 362 leaderboard updates, connected: 1, reconnected: 0, time for connection is 8 ms
+WebSocket Push Latency: Sample size: 362, Mean: 4749.4972 ms, Median: 5332.5000 ms, p95: 6404 ms, p99: 6491 ms, Min: 111 ms, Max: 6520 ms
+
+Resort 7 got 115 leaderboard updates, connected: 1, reconnected: 0, time for connection is 7 ms
+WebSocket Push Latency: Sample size: 115, Mean: 2747.7652 ms, Median: 2845.0000 ms, p95: 4524 ms, p99: 4546 ms, Min: 111 ms, Max: 4546 ms
+
+Resort 8 got 728 leaderboard updates, connected: 1, reconnected: 0, time for connection is 8 ms
+WebSocket Push Latency: Sample size: 728, Mean: 8286.4066 ms, Median: 6371.5000 ms, p95: 17507 ms, p99: 18178 ms, Min: 98 ms, Max: 18352 ms
+
+Resort 9 got 21 leaderboard updates, connected: 1, reconnected: 0, time for connection is 8 ms
+WebSocket Push Latency: Sample size: 21, Mean: 608.2857 ms, Median: 607.0000 ms, p95: 996 ms, p99: 1055 ms, Min: 97 ms, Max: 1055 ms
+
+Resort 10 got 15 leaderboard updates, connected: 1, reconnected: 0, time for connection is 9 ms
+WebSocket Push Latency: Sample size: 15, Mean: 466.9333 ms, Median: 473.0000 ms, p95: 757 ms, p99: 757 ms, Min: 100 ms, Max: 757 ms
+
+Overall WebSocket Push Latency:
+WebSocket Push Latency: Sample size: 3173, Mean: 7312.7066 ms, Median: 6175.0000 ms, p95: 17529 ms, p99: 17952 ms, Min: 97 ms, Max: 18497 ms
+
+For the HTTP ingest Swipe POST:
+The WarmUp runtime is 12180 ms.
+Total wall-clock runtime is 78511 ms.
+For WebSocket subscribe:
+Leaderboard received 3173 updates in total, the total number of connected is 10, total number of reconnected is 0.
+And total time for connection establish is 454 ms.
+
+CLIENT_HEAP ts=1797682160307 usedBytes=150513896 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=13640000000 gcCount=1 gcTimeMs=88 httpPoolLeased=0 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682165306 usedBytes=151495832 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=19650000000 gcCount=4 gcTimeMs=238 httpPoolLeased=32 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682170306 usedBytes=37151712 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=23730000000 gcCount=7 gcTimeMs=264 httpPoolLeased=32 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682175306 usedBytes=80556800 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=27060000000 gcCount=10 gcTimeMs=352 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682180306 usedBytes=202833576 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=29640000000 gcCount=12 gcTimeMs=375 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682185306 usedBytes=81676016 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=32560000000 gcCount=16 gcTimeMs=427 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682190306 usedBytes=121347824 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=35730000000 gcCount=19 gcTimeMs=463 httpPoolLeased=255 httpPoolAvailable=1 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682195306 usedBytes=149543104 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=38790000000 gcCount=22 gcTimeMs=517 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682200315 usedBytes=87224344 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=42160000000 gcCount=26 gcTimeMs=656 httpPoolLeased=235 httpPoolAvailable=20 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682205306 usedBytes=144073984 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=44950000000 gcCount=28 gcTimeMs=750 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682210306 usedBytes=176566464 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=48360000000 gcCount=31 gcTimeMs=828 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682215318 usedBytes=89652048 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=51790000000 gcCount=35 gcTimeMs=895 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682220306 usedBytes=169710904 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=54940000000 gcCount=38 gcTimeMs=938 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682225306 usedBytes=120206216 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=58170000000 gcCount=42 gcTimeMs=997 httpPoolLeased=255 httpPoolAvailable=1 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682230306 usedBytes=168269712 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=61160000000 gcCount=45 gcTimeMs=1037 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682235306 usedBytes=103102384 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=64280000000 gcCount=49 gcTimeMs=1091 httpPoolLeased=256 httpPoolAvailable=0 httpPoolPending=0 httpPoolMax=256
+CLIENT_HEAP ts=1797682239377 usedBytes=212710584 committedBytes=519110656 maxBytes=2075918336 processCpuNanos=67510000000 gcCount=55 gcTimeMs=1135 httpPoolLeased=0 httpPoolAvailable=169 httpPoolPending=0 httpPoolMax=256
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:24 min
+[INFO] Finished at: 2026-12-19T12:10:39Z
+[INFO] ------------------------------------------------------------------------
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1min 26.143s
+CPU time consumed: 1min 7.656s

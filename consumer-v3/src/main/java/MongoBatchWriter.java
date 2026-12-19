@@ -2,7 +2,6 @@ import com.mongodb.MongoException;
 import com.mongodb.WriteConcern;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.bulk.BulkWriteResult;
-import com.mongodb.bulk.BulkWriteUpsert;
 import java.util.function.Function;
 import com.mongodb.client.model.*;
 import model.QueueMessage;
@@ -21,7 +20,6 @@ import java.util.logging.Logger;
 final class MongoBatchWriter {
 
     private static final Logger logger = Logger.getLogger(MongoBatchWriter.class.getName());
-    private static final boolean INSERT_MODE = "insert".equalsIgnoreCase(System.getProperty("skitrak.writeMode", "upsert"));
     private final MongoCollection<Document> collection;
     private final java.util.function.Consumer<Throwable> databaseUnavailable;
     private final int batchSize, flushMs;
@@ -58,8 +56,7 @@ final class MongoBatchWriter {
                     .append("time", s.getTime()).append("timestamp", timestamp).append("serverId", s.getServerID());
 
             document = d;
-            operation = INSERT_MODE ? new InsertOneModel<>(d) : new UpdateOneModel<>(Filters.eq("_id", d.get("_id")),
-                    new Document("$setOnInsert", d), new UpdateOptions().upsert(true));
+            operation = new InsertOneModel<>(d);
         }
     }
 
@@ -251,19 +248,16 @@ final class MongoBatchWriter {
         for (int attempt = 0; ; attempt++) {
             try {
                 Set<Integer> inserted = new HashSet<>();
-                if (INSERT_MODE) {
-                    for (int i = 0; i < batch.size(); i++) inserted.add(i);
-                    try {
-                        collection.bulkWrite(ops, new BulkWriteOptions().ordered(false));
-                    } catch (MongoBulkWriteException e) {
-                        for (BulkWriteError err : e.getWriteErrors()) {
-                            if (err.getCode() != 11000) throw e;
-                            inserted.remove(err.getIndex());
-                        }
+                // insertMany(ordered=false): _id is the eventId, so a duplicate key (11000) means the event
+                // was already persisted (retry or redelivery) and is validated against the stored document.
+                for (int i = 0; i < batch.size(); i++) inserted.add(i);
+                try {
+                    collection.bulkWrite(ops, new BulkWriteOptions().ordered(false));
+                } catch (MongoBulkWriteException e) {
+                    for (BulkWriteError err : e.getWriteErrors()) {
+                        if (err.getCode() != 11000) throw e;
+                        inserted.remove(err.getIndex());
                     }
-                } else {
-                    BulkWriteResult result = collection.bulkWrite(ops, new BulkWriteOptions().ordered(false));
-                    for (BulkWriteUpsert u : result.getUpserts()) inserted.add(u.getIndex());
                 }
                 List<Pending> valid = new ArrayList<>(batch.size());
                 List<Document> documents = canonicalDocuments(batch, inserted, valid);

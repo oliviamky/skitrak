@@ -12,8 +12,8 @@ import javax.imageio.ImageIO;
 /** Render verbatim excerpts of the client's successful response without desktop access. */
 class ClientLogCapture {
     public static void main(String[] args) throws Exception {
-        Path log = Path.of(args[0]);
-        String stage = null;
+        Path log = Path.of(args[0]).toAbsolutePath();
+        String stage = log.getFileName().toString();
         List<String> rows = new ArrayList<>();
         int remaining = 0;
         boolean skipped = false;
@@ -24,7 +24,6 @@ class ClientLogCapture {
                     stage = line.split(" ")[1];
                     continue;
                 }
-                if (stage == null) continue;
                 if (line.equals("Metrics API HTTP 200")) remaining = 10;
                 if (rows.isEmpty() && remaining == 0) continue;
                 if (line.startsWith("  \"coreQueries\"")) remaining = 10;
@@ -48,11 +47,11 @@ class ClientLogCapture {
                 }
             }
         }
-        throw new IllegalStateException("No complete Metrics API response in client.log");
+        throw new IllegalStateException("No complete Metrics API response in " + log.getFileName());
     }
 
     private static void render(Path log, String stage, List<String> rows) throws Exception {
-        String title = log.getParent().getFileName() + "   /   client.log   /   " + stage + "   /   excerpt";
+        String title = log.getParent().getFileName() + "   /   " + stage + "   /   excerpt";
         int columns = Math.max(title.length(), rows.stream().mapToInt(String::length).max().orElse(0));
         BufferedImage image = new BufferedImage(64 + 13 * columns, 104 + 28 * rows.size(), BufferedImage.TYPE_INT_RGB);
         Graphics2D g = image.createGraphics();
