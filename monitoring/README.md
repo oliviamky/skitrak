@@ -36,3 +36,16 @@ Do not add these rates together. [MongoDB operation counters](https://www.mongod
 - db-writes.csv measures persisted deliveries (including matched idempotent upserts) per elapsed second. The maximum sustained value uses the shortest trailing sampled window of at least 30 seconds at each sample. Short runs have no sustained value. Buffer and batch queue utilization are instantaneous fractions. Java sampling runs every five seconds independently of SAMPLE_SEC.
 - consumer-pool.csv records cumulative successful and failed checkout latency distributions in ms and timeout counts (a subset of failures). These cover the Consumer JVM including startup. client-heap.csv samples the load JVM, including Maven. Producer confirmations are after minus before per unchanged JVM. They count confirmed publishes, including retries, and cannot establish unique delivery alone.
 - client.log appends enabled Metrics API responses. metrics-client.png is a headless rendering of selected lines from the first successful response. Ellipses indicate omitted lines. Keep the complete client log for the full JSON.
+
+## Service resource samples
+
+The benchmark saves service CSVs and adds their means, peaks and sample counts to `monitoring-summary.json`. `report.txt` includes a short peak summary. Use the current WAR and Consumer JAR for JVM samples. The remote client uses the source copied by the benchmark runner. A blank means the metric was unavailable for that sample.
+
+| CSV | Measurements |
+| --- | --- |
+| `ingest-resources-<host>.csv` | Process CPU and RSS, heap used/committed/max, cumulative GC counts and time, HTTP(S) connector busy threads and open connections. Open connections include keep-alive and WebSocket connections. |
+| `consumer-resources.csv` | Process CPU and RSS, existing host CPU and heap used/max, cumulative GC counts and time. |
+| `rabbitmq-resources.csv` | RabbitMQ process CPU and RSS, data-volume read/write IOPS and KiB per second, publishes and pushed deliveries per second. Broker totals include leaderboard traffic and redeliveries. |
+| `client-resources.csv` | JVM CPU, heap and GC, HTTP pool leased, idle, pending and maximum connections. Utilization is leased divided by maximum. The client appends the timestamped samples after load. |
+
+CPU uses 100% per CPU core. GC time is the sum reported by the JVM's collectors. RabbitMQ disk metrics cover its backing filesystem device and can include other traffic on the same device. The selected device is recorded in `rabbitmq-resources.log`. The sampler uses the existing Prometheus endpoint at `RABBIT_METRICS_HOST` (default `127.0.0.1`) on the RabbitMQ host. No additional monitoring listener is required.

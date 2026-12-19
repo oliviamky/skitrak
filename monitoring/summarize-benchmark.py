@@ -25,6 +25,12 @@ def present(value):
     return value not in (None, "")
 
 
+def fmt(value):
+    if value is None:
+        return "N/A"
+    return str(value) if isinstance(value, int) else f"{value:.6g}"
+
+
 def save(path, rows, fields=None):
     if rows or fields:
         with path.open("w", newline="") as out:
@@ -453,11 +459,6 @@ def database_report(root, db, host, app):
             add("Disk I/O", device + " " + key, unit, avg, maximum, label + ", " + note)
     save(root / "database-metrics.csv", rows)
 
-    def fmt(value):
-        if value is None:
-            return "N/A"
-        return str(value) if isinstance(value, int) else f"{value:.6g}"
-
     print("\nDatabase metrics | MongoDB", db["version"] or "unknown", "|", db["engine"] or "unknown engine")
     print("Mean and peak over the monitoring window. N/A = unavailable or undefined.")
     audit = db["lockSampling"]
@@ -493,7 +494,7 @@ def database_report(root, db, host, app):
 
 def values(line):
     return {key:float(value) if "." in value else int(value)
-            for key, value in re.findall(r"(\w+)=(\d+(?:\.\d+)?)", line)}
+            for key, value in re.findall(r"(\w+)=(-?\d+(?:\.\d+)?)", line)}
 
 
 def application(root, problems):
@@ -535,13 +536,120 @@ def application(root, problems):
             heap.append(values(line))
     save(root / "db-writes.csv", writes)
     save(root / "consumer-pool.csv", pool)
-    save(root / "client-heap.csv", heap)
+    if heap:
+        fields = ("ts", "usedBytes", "committedBytes", "maxBytes")
+        save(root / "client-heap.csv", [{key: row.get(key) for key in fields} for row in heap], fields)
     if len(writes) < 2 or not pool or not heap:
         problems.add("Missing DB writer, checkout or client heap samples")
     return dict(writerPeaks=peaks(writes, ["persistedPerSec","bufferUtilization","batchQueueUtilization"]),
                 meanPersistedPerSec=mean(writes, "persistedPerSec", "seconds"),
                 maxSustainedAtLeast30s=best, consumerPoolCumulative=pool[-1] if pool else None,
                 clientHeapPeaks=peaks(heap, ["usedBytes","committedBytes","maxBytes"]))
+
+
+JVM_RATES = {"processCpuNanos": ("cpuPct", 1e-7), "gcCount": ("gcCollectionsPerSec", 1),
+             "gcTimeMs": ("gcMillisPerSec", 1)}
+RABBIT_RATES = {"cpuSeconds": ("cpuPct", 100), "readOps": ("readIops", 1),
+                "writeOps": ("writeIops", 1), "readBytes": ("readKiBPerSec", 1 / 1024),
+                "writeBytes": ("writeKiBPerSec", 1 / 1024), "published": ("publishPerSec", 1),
+                "delivered": ("consumePerSec", 1)}
+
+
+def service_table(root, name, rows, rates, gauges, host=None):
+    # The WAR may send the same sample to the journal and catalina.out.
+    ordered = sorted({row["ts"]: row for row in rows if "ts" in row}.values(), key=lambda row: row["ts"])
+    if not ordered:
+        return dict(samples=0)
+    for row in ordered:
+        for key, val in row.items():
+            if val < 0:
+                row[key] = None
+    previous = None
+    scope = ("host",) if host is not None else ()
+    fields = ("ts",) + scope + ("seconds",) + tuple(rates) + tuple(gauges) + tuple(value[0] for value in rates.values())
+    output = []
+    for row in ordered:
+        seconds = (row["ts"] - previous["ts"]) / 1000 if previous else None
+        if previous and "uptimeSeconds" in row and delta(previous.get("uptimeSeconds"), row["uptimeSeconds"]) is None:
+            seconds = None
+        sample = {key: row.get(key) for key in fields}
+        sample["seconds"] = seconds
+        if host is not None:
+            sample["host"] = host
+        for key, (rate, scale) in rates.items():
+            change = delta(previous.get(key), row.get(key)) if seconds else None
+            sample[rate] = ratio(change * scale if change is not None else None, seconds)
+        output.append(sample)
+        previous = row
+    save(root / name, output, fields)
+    rate_names = [value[0] for value in rates.values()]
+    return dict(samples=len(output), mean={key: mean(output, key, "seconds" if key in rate_names else None)
+                for key in [*rate_names, *gauges]}, peak=peaks(output, [*rate_names, *gauges]))
+
+
+def service_resources(root, config):
+    heap = ("heapUsedBytes", "heapCommittedBytes", "heapMaxBytes")
+    ingest = {}
+    for host in config.get("INGEST_SERVERS", "").split():
+        files = (root / f"ingest-{host}.log", root / f"ingest-catalina-{host}.log")
+        rows = [values(line.split("INGEST_RESOURCES ", 1)[1]) for file in files for line in lines(file)
+                if "INGEST_RESOURCES " in line]
+        ingest[host] = service_table(root, f"ingest-resources-{host}.csv", rows, JVM_RATES,
+                                    ("rssBytes", *heap, "tomcatBusyThreads", "tomcatActiveConnections"), host)
+
+    consumer = []
+    for line in lines(root / "consumer-journal.log"):
+        if "RESOURCE_TS=" in line and "HeapUsed=" in line:
+            sample = values(line)
+            sample["ts"] = sample.pop("RESOURCE_TS")
+            for source, column in (("HeapUsed", "heapUsedBytes"), ("HeapMax", "heapMaxBytes")):
+                if source in sample:
+                    sample[column] = int(sample[source] * 1024 * 1024)
+            sample["hostCpuPct"] = sample.get("CPU", -1)
+            consumer.append(sample)
+
+    client = []
+    for line in lines(root / "client.log"):
+        if "CLIENT_HEAP " in line:
+            sample = values(line.split("CLIENT_HEAP ", 1)[1])
+            for source, column in zip(("usedBytes", "committedBytes", "maxBytes"), heap):
+                if source in sample:
+                    sample[column] = sample[source]
+            usage = ratio(sample.get("httpPoolLeased"), sample.get("httpPoolMax"))
+            if usage is not None:
+                sample["httpPoolUtilizationPct"] = 100 * usage
+            client.append(sample)
+
+    rabbit = []
+    for line in lines(root / "rabbitmq-resources.log"):
+        if "RABBITMQ_RESOURCES " in line:
+            sample = values(line.split("RABBITMQ_RESOURCES ", 1)[1])
+            if "deliveredManual" in sample and "deliveredAuto" in sample:
+                sample["delivered"] = sample["deliveredManual"] + sample["deliveredAuto"]
+            rabbit.append(sample)
+
+    return dict(ingest=ingest,
+                consumer=service_table(root, "consumer-resources.csv", consumer, JVM_RATES,
+                                       ("hostCpuPct", "rssBytes", "heapUsedBytes", "heapMaxBytes")),
+                client=service_table(root, "client-resources.csv", client, JVM_RATES,
+                                     (*heap, "httpPoolLeased", "httpPoolAvailable", "httpPoolPending",
+                                      "httpPoolMax", "httpPoolUtilizationPct")),
+                rabbitmq=service_table(root, "rabbitmq-resources.csv", rabbit, RABBIT_RATES,
+                                       ("rssBytes", "uptimeSeconds")))
+
+
+def service_report(services):
+    rows = [(f"Ingest {host}", service) for host, service in services["ingest"].items()]
+    rows.extend((name, services[name.lower()]) for name in ("Consumer", "RabbitMQ", "Client"))
+    if not any(service["samples"] for _, service in rows):
+        return
+    print("\nService resources | mean and peak in monitoring-summary.json and *-resources.csv")
+    for name, service in rows:
+        if not service["samples"]:
+            print(f"{name}: no resource samples")
+            continue
+        metrics = ", ".join(f"{key}={fmt(value)}" for key, value in service["peak"].items())
+        print(f'{name}: {service["samples"]} samples; peaks {metrics}')
 
 
 def publishers(root, problems):
@@ -568,9 +676,10 @@ def publishers(root, problems):
 
 def main(root):
     problems = set()
+    config = dict(line.strip().split("=", 1) for line in lines(root / "config.txt") if "=" in line)
     summary = dict(mongodb=database(root, problems), resources=resources(root, problems),
                    application=application(root, problems), producers=publishers(root, problems),
-                   problems=sorted(problems))
+                   serviceResources=service_resources(root, config), problems=sorted(problems))
     with (root / "monitoring-summary.json").open("w") as out:
         json.dump(summary, out, indent=2, allow_nan=False)
         out.write("\n")
@@ -579,6 +688,7 @@ def main(root):
     database_report(root, summary["mongodb"], summary["resources"], summary["application"])
     print("Writer peaks:", summary["application"]["writerPeaks"])
     print("Maximum sustained persisted deliveries/s (>=30s):", summary["application"]["maxSustainedAtLeast30s"])
+    service_report(summary["serviceResources"])
     print("See monitoring-summary.json and CSVs. Null or blank = unavailable.")
     for problem in sorted(problems):
         print("INCOMPLETE:", problem)

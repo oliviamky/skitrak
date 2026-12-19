@@ -1,6 +1,7 @@
 
 import com.rabbitmq.client.Channel;
 import com.sun.management.OperatingSystemMXBean;
+import util.JvmResources;
 
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
@@ -85,12 +86,13 @@ public class AutoScale implements AutoCloseable {
                             + "ReceivedTotal=%d, ConsumedTotal=%d, " + "ConsumeRate=%.2f msg/s, "
                             + "CoreThreads=%d, PoolSize=%d, ActiveThreads=%d, "
                             + "AvgActiveWorkers=%.2f, WorkerUtilization=%.2f%%, "
-                            + "QueuedTasks=%d, CompletedTasks=%d, LargestPoolSize=%d",
+                            + "QueuedTasks=%d, CompletedTasks=%d, LargestPoolSize=%d RESOURCE_TS=%d rssBytes=%d",
                     cpuUsage, queueDepth, heapUsedMB, heapMaxMB, consumerPool.getReceivedTotal(),
                     consumerPool.getConsumedTotal(), consumeRate, current, consumerPool.getPoolSize(),
                     consumerPool.getActiveThreads(),
                     avgActiveWorkers, workerUtilization, consumerPool.getQueuedTasks(), consumerPool.getCompletedTasks(),
-                    consumerPool.getLargestPoolSize()));
+                    consumerPool.getLargestPoolSize(), System.currentTimeMillis(), JvmResources.rssBytes())
+                    + JvmResources.counters());
             Aggregator.printMemoryStats();
             consumerPool.logQueueStats();
             long received = consumerPool.getReceivedTotal();

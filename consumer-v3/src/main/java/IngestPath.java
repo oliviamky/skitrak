@@ -8,6 +8,7 @@ import org.apache.http.impl.client.HttpClients;
 import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
 import org.apache.http.util.EntityUtils;
 import util.ClientConfig;
+import util.JvmResources;
 import util.RequestMetric;
 import util.RequestPacer;
 import util.Stats;
@@ -42,37 +43,42 @@ public class IngestPath {
         }
     }
 
-    public static void main(String[] args) throws Exception {
+    private static void runWithMonitoring(CloseableHttpClient client, PoolingHttpClientConnectionManager pool,
+                                          ClientConfig config) throws Exception {
         List<String> heapSamples = new ArrayList<>();
         var monitor = Executors.newSingleThreadScheduledExecutor();
         try {
             monitor.scheduleAtFixedRate(() -> {
                 synchronized (heapSamples) {
                     if (!monitor.isShutdown()) {
-                        heapSamples.add(captureHeapSample());
+                        heapSamples.add(captureHeapSample(pool));
                     }
                 }
             }, 0, 5, TimeUnit.SECONDS);
-            runClient(args);
+            runClient(client, config);
         } finally {
             monitor.shutdownNow();
             // Keep the sample timestamps for the report without writing to stdout during the load.
             synchronized (heapSamples) {
-                heapSamples.add(captureHeapSample());
+                heapSamples.add(captureHeapSample(pool));
                 heapSamples.forEach(System.out::println);
             }
         }
     }
 
-    private static String captureHeapSample() {
+    private static String captureHeapSample(PoolingHttpClientConnectionManager pool) {
         Runtime vm = Runtime.getRuntime();
         long committedBytes = vm.totalMemory();
+        var connections = pool.getTotalStats();
         return "CLIENT_HEAP ts=" + System.currentTimeMillis()
                 + " usedBytes=" + (committedBytes - vm.freeMemory())
-                + " committedBytes=" + committedBytes + " maxBytes=" + vm.maxMemory();
+                + " committedBytes=" + committedBytes + " maxBytes=" + vm.maxMemory()
+                + JvmResources.counters()
+                + " httpPoolLeased=" + connections.getLeased() + " httpPoolAvailable=" + connections.getAvailable()
+                + " httpPoolPending=" + connections.getPending() + " httpPoolMax=" + connections.getMax();
     }
 
-    private static void runClient(String[] args) throws Exception {
+    public static void main(String[] args) throws Exception {
         ClientConfig config;
         try{
             config = ClientConfig.fromArgs(args);
@@ -88,53 +94,57 @@ public class IngestPath {
                 .setSocketTimeout(MAX_TIMEOUT_TIME).setConnectionRequestTimeout(MAX_TIMEOUT_TIME).build();
         try (CloseableHttpClient client = HttpClients.custom().setConnectionManager(pool)
                 .setDefaultRequestConfig(requestConfig).disableAutomaticRetries().disableCookieManagement().build()) {
-            LeaderboardSubscriber[] subscriber = new LeaderboardSubscriber[RESORT_SIZE];
-            long warmUpTime, totalTime;
-            try {
-                for (int i = 0; i < RESORT_SIZE; i++) {
-                    subscriber[i] = new LeaderboardSubscriber();
-                    subscriber[i].connect(config.WS_BASE_URL,i + 1);
-                }
-                long start = System.currentTimeMillis();
-                run(client, WARMUP_THREADS, WARMUP_POSTS, 0, "warmup_metric.csv", config.HTTP_BASE_URL);
-                warmUpTime = System.currentTimeMillis() - start;
-                run(client, config.MAIN_THREADS, config.MAIN_POSTS, config.MAIN_REMAINDER, "main_metrics.csv", config.HTTP_BASE_URL);
-                totalTime = System.currentTimeMillis() - start;
-            } finally {
-                for (LeaderboardSubscriber s : subscriber) {
-                    if (s != null) {
-                        s.disconnect();
-                    }
-                }
-            }
-            int totalUpdates = 0, connectionCount = 0, reconnCount = 0;
-            long time = 0;
-            List<Long> allPushLatencies = new ArrayList<>();
-            for (int i = 0; i < RESORT_SIZE; i++) {
-                LeaderboardSubscriber s = subscriber[i];
-                int count = s.getMessageCount(), conn = s.getConnectionCount(), reconn = s.getReconnectionCount();
-                long currTime = s.getTime();
-                connectionCount += conn;
-                reconnCount += reconn;
-                System.out.println("Resort " + (i + 1) + " got " + count + " leaderboard updates, " + "connected: "
-                        + conn + ", reconnected: " + reconn + ", time for connection is " + currTime + " ms");
-                List<Long> resortLatencies = s.getLatencies();
-                Stats.printPushLatency(resortLatencies);
-                allPushLatencies.addAll(resortLatencies);
-                totalUpdates += count;
-                time += currTime;
-            }
-            System.out.println("Overall WebSocket Push Latency:");
-            Stats.printPushLatency(allPushLatencies);
-            System.out.println("For the HTTP ingest Swipe POST:");
-            System.out.println("The WarmUp runtime is " + warmUpTime + " ms.");
-            System.out.println("Total wall-clock runtime is " + totalTime + " ms.");
-            System.out.println("For WebSocket subscribe:");
-            System.out.println("Leaderboard received " + totalUpdates + " updates in total, "
-                    + "the total number of connected is " + connectionCount + ", total number of reconnected is "
-                    + reconnCount + ".");
-            System.out.println("And total time for connection establish is " + time + " ms.\n");
+            runWithMonitoring(client, pool, config);
         }
+    }
+
+    private static void runClient(CloseableHttpClient client, ClientConfig config) throws Exception {
+        LeaderboardSubscriber[] subscriber = new LeaderboardSubscriber[RESORT_SIZE];
+        long warmUpTime, totalTime;
+        try {
+            for (int i = 0; i < RESORT_SIZE; i++) {
+                subscriber[i] = new LeaderboardSubscriber();
+                subscriber[i].connect(config.WS_BASE_URL,i + 1);
+            }
+            long start = System.currentTimeMillis();
+            run(client, WARMUP_THREADS, WARMUP_POSTS, 0, "warmup_metric.csv", config.HTTP_BASE_URL);
+            warmUpTime = System.currentTimeMillis() - start;
+            run(client, config.MAIN_THREADS, config.MAIN_POSTS, config.MAIN_REMAINDER, "main_metrics.csv", config.HTTP_BASE_URL);
+            totalTime = System.currentTimeMillis() - start;
+        } finally {
+            for (LeaderboardSubscriber s : subscriber) {
+                if (s != null) {
+                    s.disconnect();
+                }
+            }
+        }
+        int totalUpdates = 0, connectionCount = 0, reconnCount = 0;
+        long time = 0;
+        List<Long> allPushLatencies = new ArrayList<>();
+        for (int i = 0; i < RESORT_SIZE; i++) {
+            LeaderboardSubscriber s = subscriber[i];
+            int count = s.getMessageCount(), conn = s.getConnectionCount(), reconn = s.getReconnectionCount();
+            long currTime = s.getTime();
+            connectionCount += conn;
+            reconnCount += reconn;
+            System.out.println("Resort " + (i + 1) + " got " + count + " leaderboard updates, " + "connected: "
+                    + conn + ", reconnected: " + reconn + ", time for connection is " + currTime + " ms");
+            List<Long> resortLatencies = s.getLatencies();
+            Stats.printPushLatency(resortLatencies);
+            allPushLatencies.addAll(resortLatencies);
+            totalUpdates += count;
+            time += currTime;
+        }
+        System.out.println("Overall WebSocket Push Latency:");
+        Stats.printPushLatency(allPushLatencies);
+        System.out.println("For the HTTP ingest Swipe POST:");
+        System.out.println("The WarmUp runtime is " + warmUpTime + " ms.");
+        System.out.println("Total wall-clock runtime is " + totalTime + " ms.");
+        System.out.println("For WebSocket subscribe:");
+        System.out.println("Leaderboard received " + totalUpdates + " updates in total, "
+                + "the total number of connected is " + connectionCount + ", total number of reconnected is "
+                + reconnCount + ".");
+        System.out.println("And total time for connection establish is " + time + " ms.\n");
     }
 
     private static void run(CloseableHttpClient client, int numThreads, int numPosts, int remainder, String fileName,

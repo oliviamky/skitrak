@@ -4,6 +4,7 @@ MONITOR_DIR="$PROJECT_ROOT/monitoring"
 MONITOR_REMOTE=''
 MONITOR_PID=''
 REDIS_MONITOR_PID=''
+RABBIT_MONITOR_PID=''
 MONITOR_STARTED=false
 MONITOR_FINISHED=false
 INGEST_UNIT=skitrak-tomcat.service
@@ -138,6 +139,63 @@ start_redis_monitor() {
     fail_run "Redis sampler did not produce a complete sample"
 }
 
+# Run on the broker. The global delivery counters include pushed messages and redeliveries.
+rabbit_samples() {
+    set -o pipefail
+    local host=$1 interval=$2 status metrics pid stat cpu disk
+    local clock_ticks data_dir=/var/lib/rabbitmq device
+    clock_ticks=$(getconf CLK_TCK)
+    if sudo -n test -d /var/lib/docker/volumes/skitrak-rabbit-data/_data; then
+        data_dir=/var/lib/docker/volumes/skitrak-rabbit-data/_data
+    fi
+    device=$(sudo -n findmnt -nro MAJ:MIN --target "$data_dir" 2>/dev/null) || device=''
+    while :; do
+        cpu=''
+        pid=$(pgrep -xo beam.smp) || pid=''
+        if [[ -n "$pid" ]] && read -r stat < "/proc/$pid/stat"; then
+            cpu=$(awk -v ticks="$clock_ticks" '{printf "%.6f", ($12+$13)/ticks}' <<< "${stat##*) }")
+        fi
+        disk=$(awk -v device="$device" '$1 ":" $2 == device {
+            printf "diskDevice=%s readOps=%s writeOps=%s readBytes=%.0f writeBytes=%.0f", $3,$4,$8,$6*512,$10*512
+        }' /proc/diskstats)
+        if metrics=$(curl -fsS --max-time 3 "http://$host:15692/metrics"); then
+            awk -v ts="$(date +%s%3N)" -v cpu="$cpu" -v disk="$disk" '
+                BEGIN {
+                    names["rabbitmq_erlang_uptime_seconds"]="uptimeSeconds"
+                    names["rabbitmq_process_resident_memory_bytes"]="rssBytes"
+                    names["rabbitmq_global_messages_received_total"]="published"
+                    names["rabbitmq_global_messages_delivered_consume_manual_ack_total"]="deliveredManual"
+                    names["rabbitmq_global_messages_delivered_consume_auto_ack_total"]="deliveredAuto"
+                }
+                {
+                    metric=$1; sub(/\{.*/, "", metric)
+                    if (metric in names) values[names[metric]]+=$2
+                }
+                END {
+                    if (length(values) == 0) exit
+                    printf "RABBITMQ_RESOURCES ts=%s", ts
+                    if (cpu != "") printf " cpuSeconds=%s", cpu
+                    if (disk != "") printf " %s", disk
+                    for (key in values) printf " %s=%.9f", key, values[key]
+                    printf "\n"
+                }' <<< "$metrics"
+        fi
+        if read -r -t "$interval"; then break; else status=$?; fi
+        (( status > 128 )) || break
+    done
+}
+
+start_rabbit_monitor() {
+    local fifo="$RESULT_DIR/.rabbit-monitor-control"
+    mkfifo "$fifo"
+    ssh "${SSH_OPTS[@]}" "$RABBIT_HOST" "bash -c $(printf '%q' "$(declare -f rabbit_samples)
+        rabbit_samples $(printf '%q' "${RABBIT_METRICS_HOST:-127.0.0.1}") '$SAMPLE_SEC'")" \
+        < "$fifo" > "$RESULT_DIR/rabbitmq-resources.log" &
+    RABBIT_MONITOR_PID=$!
+    exec 7>"$fifo"
+    unlink "$fifo"
+}
+
 start_monitoring() {
     local fifo="$RESULT_DIR/.monitor-control" attempt
     mkfifo "$fifo"
@@ -151,6 +209,7 @@ start_monitoring() {
     unlink "$fifo"
     monitor_credentials >&9
     if [[ $REDIS_ENABLED == true ]]; then start_redis_monitor; fi
+    start_rabbit_monitor
     for ((attempt=0; attempt<SAMPLE_SEC+30; attempt++)); do
         kill -0 "$MONITOR_PID" 2>/dev/null || break
         # A header or one initial counter snapshot cannot establish a rate.
@@ -214,6 +273,12 @@ producer_snapshot() {
 finish_monitoring() {
     local failed=0 ip invocation file inode bytes
     [[ $MONITOR_FINISHED == false ]] || return 0
+    if [[ -n $RABBIT_MONITOR_PID ]]; then
+        (printf 'stop\n' >&7) 2>/dev/null || :
+        exec 7>&-
+        wait "$RABBIT_MONITOR_PID" || echo 'RabbitMQ resource sampler exited early.' >> "$REPORT"
+        RABBIT_MONITOR_PID=''
+    fi
     if [[ -n $REDIS_MONITOR_PID ]]; then
         (printf 'stop\n' >&8) 2>/dev/null || failed=1
         exec 8>&-
