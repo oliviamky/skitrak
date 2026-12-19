@@ -1,3 +1,0 @@
-sudo: a password is required
-Clock sync unavailable, checking offset only
-curl: (7) Failed to connect to 13.185.96.32 port 8080 after 67 ms: Couldn't connect to server

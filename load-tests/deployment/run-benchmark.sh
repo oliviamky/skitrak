@@ -1100,8 +1100,16 @@ if ! ssh_consumer '
     fi
 
     OWNER=$(ps -o user:32= -p "$PID" | xargs)
+    JAVA_EXE=$(sudo -n readlink -f "/proc/$PID/exe")
+    JCMD="${JAVA_EXE%/*}/jcmd"
+    if [[ ! -x "$JCMD" ]]; then
+        JCMD=$(command -v jcmd) || {
+            echo "jcmd is unavailable. Install java-17-amazon-corretto-devel on the Consumer host." >&2
+            exit 1
+        }
+    fi
 
-    sudo -n -u "$OWNER" jcmd "$PID" GC.class_histogram
+    sudo -n -u "$OWNER" "$JCMD" "$PID" GC.class_histogram
 
 ' > "$RESULT_DIR/heap-histogram.txt" 2>&1; then
 

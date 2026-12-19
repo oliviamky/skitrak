@@ -1,1 +1,0 @@
-sudo: jcmd: command not found
