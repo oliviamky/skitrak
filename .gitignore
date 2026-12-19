@@ -8,3 +8,7 @@
 
 /out/
 /load-tests/deployment/cluster.local.env
+
+# Benchmark raw collector output (kept locally in raw/, not committed)
+load-tests/benchmark-results/*/raw/
+load-tests/benchmark-results/*/*.png
