@@ -2,7 +2,7 @@
 ### Persistence, Stats, and Analytics
 
 ## Dec, 19, 2026 Optimization
-Converting MongoDB from upsert to insertMany on one server t3.small
+Converting MongoDB from upsert to insertMany on one server t3.micro
 ![upsert-vs-insertmany.png](upsert-vs-insertmany.png)
 
 ## Architecture and repository
