@@ -10,7 +10,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
-/** Exact [start,end) window at a clean committed checkpoint; otherwise caller uses Mongo raw. */
+
 final class RedisWindow implements AutoCloseable {
     private static final long MINUTE = 60_000L, FIVE = 300_000L;
     private final JedisPool pool;
@@ -62,10 +62,7 @@ final class RedisWindow implements AutoCloseable {
         final String token;
         final Analytics analytics;
 
-        Result(long active,
-               List<Document> rankings,
-               String token,
-               Analytics analytics) {
+        Result(long active, List<Document> rankings, String token, Analytics analytics) {
             this.active = active;
             this.rankings = rankings;
             this.token = token;
@@ -79,10 +76,7 @@ final class RedisWindow implements AutoCloseable {
         final List<Document> resorts;
         final List<Document> participation;
 
-        Analytics(List<Document> seconds,
-                  List<Document> minutes,
-                  List<Document> resorts,
-                  List<Document> participation) {
+        Analytics(List<Document> seconds, List<Document> minutes, List<Document> resorts, List<Document> participation) {
             this.seconds = seconds;
             this.minutes = minutes;
             this.resorts = resorts;
@@ -107,8 +101,6 @@ final class RedisWindow implements AutoCloseable {
         if (meta == null || meta.getString("token") == null || meta.getString("namespace") == null) return null;
         String ns = meta.getString("namespace");
         if (!ns.startsWith("skitrak:buckets:v1:")) return null;
-        // Full-history query can directly read a single ZSET; common after a clean benchmark reset.
-        // Never use it if any persisted timestamp falls outside the requested window.
         long startMs = start.toEpochMilli(), endMs = end.toEpochMilli();
         Object first = meta.get("earliestMs"), last = meta.get("latestMs");
         boolean coversAll = first instanceof Number && last instanceof Number
@@ -185,13 +177,8 @@ final class RedisWindow implements AutoCloseable {
             "redis.call('DEL', dest)",
             "return count");
 
-    private static final DateTimeFormatter ISO =
-            DateTimeFormatter
-                    .ofPattern(
-                            "uuuu-MM-dd'T'HH:mm:ss.SSS'Z'",
-                            Locale.ROOT
-                    )
-                    .withZone(ZoneOffset.UTC);
+    private static final DateTimeFormatter ISO = DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ss.SSS'Z'",
+                            Locale.ROOT).withZone(ZoneOffset.UTC);
 
     static final class Parts {
         final List<Long> full = new ArrayList<>();
@@ -200,18 +187,13 @@ final class RedisWindow implements AutoCloseable {
 
     static Parts split(long start, long end, long unit) {
         Parts p = new Parts();
-
         if (start >= end) return p;
 
         long t = start;
         long remainder = Math.floorMod(t, unit);
 
         if (remainder != 0) {
-            long next = t + Math.min(
-                    end - t,
-                    unit - remainder
-            );
-
+            long next = t + Math.min(end - t, unit - remainder);
             p.edges.add(new long[]{t, next});
             t = next;
         }
@@ -228,115 +210,53 @@ final class RedisWindow implements AutoCloseable {
         return p;
     }
 
-    private static void mergeHash(
-            Map<String, Long> out,
-            Map<String, String> hash) {
+    private static void mergeHash(Map<String, Long> out, Map<String, String> hash) {
 
         for (Map.Entry<String, String> e : hash.entrySet()) {
-            out.merge(
-                    e.getKey(),
-                    Long.parseLong(e.getValue()),
-                    Math::addExact
-            );
+            out.merge(e.getKey(), Long.parseLong(e.getValue()), Math::addExact);
         }
     }
 
-    private static void mergeSeconds(
-            Map<Long, Long> counts,
-            List<Document> rows) {
-
+    private static void mergeSeconds(Map<Long, Long> counts, List<Document> rows) {
         for (Document row : rows) {
-            long sec = Instant.parse(
-                    row.getString("bucket")
-            ).getEpochSecond();
-
-            counts.merge(
-                    sec,
-                    ((Number) row.get("swipes")).longValue(),
-                    Math::addExact
-            );
+            long sec = Instant.parse(row.getString("bucket")).getEpochSecond();
+            counts.merge(sec, ((Number) row.get("swipes")).longValue(), Math::addExact);
         }
     }
 
-    private static List<Document> rateRows(
-            Map<Long, Long> counts,
-            long width) {
-
+    private static List<Document> rateRows(Map<Long, Long> counts, long width) {
         List<Document> out = new ArrayList<>();
-
-        for (Map.Entry<Long, Long> e :
-                new TreeMap<>(counts).entrySet()) {
-
+        for (Map.Entry<Long, Long> e : new TreeMap<>(counts).entrySet()) {
             if (e.getValue() != 0) {
-                out.add(new Document(
-                        "bucket",
-                        ISO.format(
-                                Instant.ofEpochSecond(
-                                        Math.multiplyExact(
-                                                e.getKey(), width
-                                        )
-                                )
-                        )
-                ).append("swipes", e.getValue()));
+                out.add(new Document("bucket", ISO.format(Instant.ofEpochSecond(Math.multiplyExact(e.getKey(), width))))
+                        .append("swipes", e.getValue()));
             }
         }
 
         return out;
     }
 
-    private static List<Document> resortRows(
-            Map<String, Long> counts,
-            int topN) {
-
-        List<Map.Entry<String, Long>> rows =
-                new ArrayList<>(counts.entrySet());
-
-        rows.sort(
-                Comparator
-                        .<Map.Entry<String, Long>, Long>comparing(
-                                Map.Entry::getValue
-                        )
-                        .reversed()
-                        .thenComparing(Map.Entry::getKey)
-        );
-
+    private static List<Document> resortRows(Map<String, Long> counts, int topN) {
+        List<Map.Entry<String, Long>> rows = new ArrayList<>(counts.entrySet());
+        rows.sort(Comparator.<Map.Entry<String, Long>, Long>comparing(Map.Entry::getValue).reversed().thenComparing(Map.Entry::getKey));
         List<Document> out = new ArrayList<>();
-
-        for (Map.Entry<String, Long> e :
-                rows.subList(
-                        0, Math.min(topN, rows.size())
-                )) {
-
-            out.add(new Document("resortID", e.getKey())
-                    .append("totalSwipes", e.getValue()));
+        for (Map.Entry<String, Long> e : rows.subList(0, Math.min(topN, rows.size()))) {
+            out.add(new Document("resortID", e.getKey()).append("totalSwipes", e.getValue()));
         }
 
         return out;
     }
 
-    private static Document participationRow(
-            String group,
-            long count,
-            long unique) {
-
+    private static Document participationRow(String group, long count, long unique) {
         int first = group.indexOf(':');
         int last = group.lastIndexOf(':');
 
         if (first < 0 || last <= first) {
-            throw new IllegalStateException(
-                    "Invalid participation key"
-            );
+            throw new IllegalStateException("Invalid participation key");
         }
 
-        return new Document(
-                "resortID", group.substring(0, first))
-                .append(
-                        "dayID",
-                        group.substring(first + 1, last))
-                .append(
-                        "hour",
-                        Integer.parseInt(
-                                group.substring(last + 1)))
+        return new Document("resortID", group.substring(0, first)).append("dayID", group.substring(first + 1, last))
+                .append("hour", Integer.parseInt(group.substring(last + 1)))
                 .append("uniqueSkiers", unique)
                 .append("totalSwipes", count);
     }
@@ -344,12 +264,7 @@ final class RedisWindow implements AutoCloseable {
     private static Integer offset(String skier) {
         try {
             int n = Integer.parseInt(skier);
-
-            return n >= 1
-                    && n <= 100000
-                    && Integer.toString(n).equals(skier)
-                    ? n : null;
-
+            return n >= 1 && n <= 100000 && Integer.toString(n).equals(skier) ? n : null;
         } catch (NumberFormatException e) {
             return null;
         }
@@ -522,61 +437,27 @@ final class RedisWindow implements AutoCloseable {
 
             // 5. Partial-minute boundaries
             for (long[] edge : minuteParts.edges) {
-
-                Instant a = Instant.ofEpochMilli(edge[0]);
-                Instant b = Instant.ofEpochMilli(edge[1]);
-
+                Instant a = Instant.ofEpochMilli(edge[0]), b = Instant.ofEpochMilli(edge[1]);
                 if (participationOK) {
+                    for (Document row : raw.participationEdgeRows(a, b)) {
+                        String resort = row.getString("resortID");
+                        long n = ((Number) row.get("swipes")).longValue();
+                        resorts.merge(resort, n, Math::addExact);
+                        String group = resort + ":" + row.getString("dayID") + ":" + ((Number) row.get("hour")).intValue();
 
-                    for (Document row :
-                            raw.participationEdgeRows(a, b)) {
-
-                        String resort =
-                                row.getString("resortID");
-
-                        long n =
-                                ((Number) row.get("swipes"))
-                                        .longValue();
-
-                        resorts.merge(
-                                resort, n, Math::addExact
-                        );
-
-                        String group =
-                                resort + ":"
-                                        + row.getString("dayID")
-                                        + ":"
-                                        + ((Number) row.get("hour"))
-                                                .intValue();
-
-                        counts.merge(
-                                group, n, Math::addExact
-                        );
-
-                        Integer id =
-                                offset(row.getString("skierID"));
-
+                        counts.merge(group, n, Math::addExact);
+                        Integer id = offset(row.getString("skierID"));
                         if (id == null) {
                             participationOK = false;
                         } else {
-                            edgeOffsets.computeIfAbsent(
-                                    group,
-                                    g -> new HashSet<>()
-                            ).add(id.toString());
+                            edgeOffsets.computeIfAbsent(group, g -> new HashSet<>()).add(id.toString());
                         }
                     }
 
                 } else {
-
-                    for (Document row :
-                            raw.mostActiveResorts(a, b, 10)) {
-
-                        resorts.merge(
-                                row.getString("resortID"),
-                                ((Number) row.get("totalSwipes"))
-                                        .longValue(),
-                                Math::addExact
-                        );
+                    for (Document row : raw.mostActiveResorts(a, b, 10)) {
+                        resorts.merge(row.getString("resortID"), ((Number) row.get("totalSwipes")).longValue(),
+                                Math::addExact);
                     }
                 }
             }
@@ -584,102 +465,44 @@ final class RedisWindow implements AutoCloseable {
 
         // 6. Derive minute counts from second counts
         for (Map.Entry<Long, Long> e : seconds.entrySet()) {
-            minutes.merge(
-                    Math.floorDiv(e.getKey(), 60L),
-                    e.getValue(),
-                    Math::addExact
-            );
+            minutes.merge(Math.floorDiv(e.getKey(), 60L), e.getValue(), Math::addExact);
         }
 
         // 7. Compute unique participation counts
-        List<Document> participation =
-                participationOK ? new ArrayList<>() : null;
+        List<Document> participation = participationOK ? new ArrayList<>() : null;
 
         if (participationOK) {
-
             if (coversAll) {
-
-                List<String> groups =
-                        new ArrayList<>(counts.keySet());
-
-                for (int from = 0;
-                     from < groups.size();
-                     from += 64) {
-
+                List<String> groups = new ArrayList<>(counts.keySet());
+                for (int from = 0; from < groups.size(); from += 64) {
                     int to = Math.min(groups.size(), from + 64);
-
                     try (Pipeline p = j.pipelined()) {
-
-                        List<Response<Long>> replies =
-                                new ArrayList<>();
-
+                        List<Response<Long>> replies = new ArrayList<>();
                         for (int i = from; i < to; i++) {
-                            replies.add(
-                                    p.bitcount(
-                                            ns + "participation:all:b:"
-                                                    + groups.get(i)
-                                    )
-                            );
+                            replies.add(p.bitcount(ns + "participation:all:b:" + groups.get(i)));
                         }
 
                         p.sync();
-
                         for (int i = from; i < to; i++) {
-
                             String group = groups.get(i);
-
-                            participation.add(
-                                    participationRow(
-                                            group,
-                                            counts.get(group),
-                                            replies.get(i - from).get()
-                                    )
-                            );
+                            participation.add(participationRow(group, counts.get(group), replies.get(i - from).get()));
                         }
                     }
                 }
 
             } else {
-
                 for (String group : counts.keySet()) {
-
                     List<String> keys = new ArrayList<>();
-
-                    String temp =
-                            ns + "query:bitmap:"
-                                    + UUID.randomUUID();
-
+                    String temp = ns + "query:bitmap:" + UUID.randomUUID();
                     keys.add(temp);
-
-                    keys.addAll(
-                            bitmapKeys.getOrDefault(
-                                    group,
-                                    Collections.emptyList()
-                            )
-                    );
-
-                    List<String> offsets =
-                            new ArrayList<>(
-                                    edgeOffsets.getOrDefault(
-                                            group,
-                                            Collections.emptySet()
-                                    )
-                            );
+                    keys.addAll(bitmapKeys.getOrDefault(group, Collections.emptyList()));
+                    List<String> offsets = new ArrayList<>(edgeOffsets.getOrDefault(group, Collections.emptySet()));
 
                     long unique;
-
                     try {
-
-                        Object result = j.eval(
-                                UNION_COUNT,
-                                keys,
-                                offsets
-                        );
-
+                        Object result = j.eval(UNION_COUNT, keys, offsets);
                         if (!(result instanceof Long)) {
-                            throw new IllegalStateException(
-                                    "Invalid bitmap union result"
-                            );
+                            throw new IllegalStateException("Invalid bitmap union result");
                         }
 
                         unique = (Long) result;
@@ -688,51 +511,24 @@ final class RedisWindow implements AutoCloseable {
                         j.unlink(temp);
                     }
 
-                    participation.add(
-                            participationRow(
-                                    group,
-                                    counts.get(group),
-                                    unique
-                            )
-                    );
+                    participation.add(participationRow(group, counts.get(group), unique));
                 }
             }
 
-            participation.sort(
-                    Comparator.comparing(
-                            (Document d) -> d.getString("resortID")
-                    ).thenComparing(
-                            d -> d.getString("dayID")
-                    ).thenComparingInt(
-                            d -> ((Number) d.get("hour")).intValue()
-                    )
-            );
+            participation.sort(Comparator.comparing((Document d) -> d.getString("resortID"))
+                    .thenComparing(d -> d.getString("dayID")).thenComparingInt(d -> ((Number) d.get("hour")).intValue()));
 
             for (Document row : participation) {
-
-                long unique =
-                        ((Number) row.get("uniqueSkiers"))
-                                .longValue();
-
-                long swipes =
-                        ((Number) row.get("totalSwipes"))
-                                .longValue();
-
+                long unique = ((Number) row.get("uniqueSkiers")).longValue();
+                long swipes = ((Number) row.get("totalSwipes")).longValue();
                 if (unique <= 0 || unique > swipes) {
-                    throw new IllegalStateException(
-                            "Inconsistent participation bucket"
-                    );
+                    throw new IllegalStateException("Inconsistent participation bucket");
                 }
             }
         }
 
         // 8. Return all four new analytics results
-        return new Analytics(
-                rateRows(seconds, 1),
-                rateRows(minutes, 60),
-                resortRows(resorts, topN),
-                participation
-        );
+        return new Analytics(rateRows(seconds, 1), rateRows(minutes, 60), resortRows(resorts, topN), participation);
     }
 
     @Override public void close() { pool.close(); }

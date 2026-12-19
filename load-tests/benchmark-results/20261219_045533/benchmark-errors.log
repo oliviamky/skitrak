@@ -1,0 +1,11 @@
+sudo: a password is required
+Clock sync unavailable, checking offset only
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+curl: (7) Failed to connect to 13.185.96.32 port 8080 after 67 ms: Couldn't connect to server
+mv: rename /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_045533/git-sha.txt to /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_045533/raw/git-sha.txt: No such file or directory
+mv: rename /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_045533/git-status.txt to /Users/oliviamiuki/skitrak/load-tests/benchmark-results/20261219_045533/raw/git-status.txt: No such file or directory

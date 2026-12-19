@@ -1,0 +1,689 @@
+{
+  "mongodb": {
+    "version": "8.0.40",
+    "engine": "wiredTiger",
+    "samples": 33,
+    "lockSampling": {
+      "inputRows": 33,
+      "intervals": 32,
+      "continuousIntervals": 32,
+      "finalSampleRows": [
+        33
+      ],
+      "cadenceMs": 5000,
+      "minIntervalMs": 414,
+      "maxIntervalMs": 5029,
+      "pids": [
+        5745
+      ],
+      "firstTimestampMs": 1797685398849,
+      "lastTimestampMs": 1797685554839,
+      "firstUptimeMs": 21165005,
+      "lastUptimeMs": 21321004,
+      "lockSamples": 33,
+      "lockCounterResetSampleRows": [],
+      "samplingWindowComplete": true,
+      "otherCumulativeCounters": {
+        "connections.totalCreated": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "query": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "readCommands": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "writes.insert": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "writes.update": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "writes.delete": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "cache.pages requested from the cache": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "cache.pages read into cache": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "cache.modified pages evicted": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        },
+        "cache.unmodified pages evicted": {
+          "missingSampleRows": [],
+          "decreasesAtSampleRows": []
+        }
+      }
+    },
+    "locks": {
+      "Collection.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Collection.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Collection.r": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Collection.w": {
+        "status": "ok",
+        "acquisitions": 1104,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": 0.0,
+        "averageWaitMicrosPerAcquisition": 0.0,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Database.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Database.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Database.r": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Database.w": {
+        "status": "ok",
+        "acquisitions": 1104,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": 0.0,
+        "averageWaitMicrosPerAcquisition": 0.0,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Global.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Global.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Global.r": {
+        "status": "ok",
+        "acquisitions": 368,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": 0.0,
+        "averageWaitMicrosPerAcquisition": 0.0,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Global.w": {
+        "status": "ok",
+        "acquisitions": 1264,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": 0.0,
+        "averageWaitMicrosPerAcquisition": 0.0,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "MultiDocumentTransactionsBarrier.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "MultiDocumentTransactionsBarrier.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "MultiDocumentTransactionsBarrier.r": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "MultiDocumentTransactionsBarrier.w": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Mutex.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Mutex.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Mutex.r": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "Mutex.w": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "ReplicationStateTransition.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "ReplicationStateTransition.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "ReplicationStateTransition.r": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "ReplicationStateTransition.w": {
+        "status": "ok",
+        "acquisitions": 1260,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": 0.0,
+        "averageWaitMicrosPerAcquisition": 0.0,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "oplog.R": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "oplog.W": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "oplog.r": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      },
+      "oplog.w": {
+        "status": "ok",
+        "acquisitions": 0,
+        "waits": 0,
+        "totalWaitMicros": 0,
+        "contentionPct": null,
+        "averageWaitMicrosPerAcquisition": null,
+        "averageWaitMicros": null,
+        "averageWaitMicrosPerContendedAcquisition": null,
+        "peakIntervalWaitMicros": 0,
+        "peakIntervalMeanMicros": null,
+        "observedIntervals": 32,
+        "timedWaits": 0
+      }
+    },
+    "wiredTigerInternalLockWait": {
+      "samplesWithLockSection": 0,
+      "status": "not_collected",
+      "counters": {}
+    },
+    "wiredTigerCacheHitEstimate": 0.9999915130783462,
+    "cacheEstimateIntervals": 21,
+    "queryIntervals": 32,
+    "cacheCounterIntervals": 32,
+    "cacheRequests": 2003082,
+    "meanCacheUtilization": 0.3685258087335211,
+    "meanReadCommandsPerSec": 0.04487467145329829,
+    "meanWriteOperationsPerSec": 3205.628565933714,
+    "activeSamples": 33,
+    "meanActiveConnections": 4.0,
+    "meanQueriesPerSec": 0.04487467145329829,
+    "peaks": {
+      "current": 12.0,
+      "active": 5.0,
+      "queriesPerSec": 0.9962143853357243,
+      "readCommandsPerSec": 0.9962143853357243,
+      "writeOperationsPerSec": 8236.664012738853,
+      "cacheUtilization": 0.467378456145525,
+      "wiredTigerCacheHitEstimate": 1.0
+    }
+  },
+  "resources": {
+    "storage": {
+      "dbPath": "/var/lib/mongo",
+      "pathSource": "getCmdLineOpts",
+      "filesystem": {
+        "source": "/dev/nvme0n1p1",
+        "target": "/",
+        "fstype": "xfs",
+        "maj:min": "259:1"
+      },
+      "disks": {
+        "nvme0n1": {
+          "serial": "vol0648ba23622dabd25",
+          "volumeId": "vol-0648ba23622dabd25"
+        }
+      }
+    },
+    "peaks": {
+      "mongodCpuPct": 25.793,
+      "hostCpuPct": 15.292,
+      "mongodRssKiB": 305908.0
+    },
+    "meanMongodCpuPct": 7.502565773174813,
+    "meanMongodRssKiB": 303587.63636363635,
+    "diskSamples": {
+      "nvme0n1": 31
+    },
+    "minDiskFreeKiB": 5767980,
+    "diskMeans": {
+      "nvme0n1": {
+        "r/s": 29.161290322580644,
+        "rkB/s": 776.774193548387,
+        "r_await": 0.6608185840707966,
+        "w/s": 36.32258064516129,
+        "wkB/s": 797.0838709677419,
+        "w_await": 1.057548845470693,
+        "aqu-sz": 0.058387096774193556,
+        "%util": 2.5806451612903225
+      }
+    },
+    "diskPeaks": {
+      "nvme0n1": {
+        "r/s": 780.8,
+        "rkB/s": 20840.0,
+        "r_await": 1.0,
+        "w/s": 122.8,
+        "wkB/s": 5286.4,
+        "w_await": 2.0,
+        "aqu-sz": 0.6,
+        "%util": 23.6
+      }
+    }
+  },
+  "application": {
+    "writerPeaks": {
+      "persistedPerSec": 8382.06627680312,
+      "bufferUtilization": 0.0006,
+      "batchQueueUtilization": 0.0
+    },
+    "meanPersistedPerSec": 2747.403703500191,
+    "maxSustainedAtLeast30s": {
+      "start": 1797685460039,
+      "end": 1797685490906,
+      "seconds": 30.867,
+      "persistedPerSec": 7815.855120355071
+    },
+    "consumerPoolCumulative": {
+      "ts": 1797685561065,
+      "checkedOut": 0,
+      "peakCheckedOut": 3,
+      "failures": 0,
+      "timeouts": 0,
+      "success_samples": 1104,
+      "success_meanMs": 0.5423,
+      "success_p50Ms": 0.0384,
+      "success_p95Ms": 0.0686,
+      "success_p99Ms": 0.1679,
+      "failure_samples": 0,
+      "failure_meanMs": null,
+      "failure_p50Ms": null,
+      "failure_p95Ms": null,
+      "failure_p99Ms": null
+    },
+    "clientHeapPeaks": {
+      "usedBytes": 229290552.0,
+      "committedBytes": 519110656.0,
+      "maxBytes": 2075918336.0
+    }
+  },
+  "producers": {
+    "confirmedByHost": {
+      "13.185.96.32": 500000
+    },
+    "confirmed": 500000
+  },
+  "serviceResources": {
+    "ingest": {
+      "13.185.96.32": {
+        "samples": 38,
+        "mean": {
+          "cpuPct": 62.959943416498795,
+          "gcCollectionsPerSec": 2.3486472331855737,
+          "gcMillisPerSec": 17.050638994023085,
+          "rssBytes": 230736949.89473686,
+          "heapUsedBytes": 60141934.315789476,
+          "heapCommittedBytes": 84961172.21052632,
+          "heapMaxBytes": 233177088.0,
+          "tomcatBusyThreads": 1.6216216216216217,
+          "tomcatActiveConnections": 90.29729729729729
+        },
+        "peak": {
+          "cpuPct": 196.64938173115277,
+          "gcCollectionsPerSec": 8.356545961002785,
+          "gcMillisPerSec": 92.52597921662671,
+          "rssBytes": 276316160.0,
+          "heapUsedBytes": 97759928.0,
+          "heapCommittedBytes": 110784512.0,
+          "heapMaxBytes": 233177088.0,
+          "tomcatBusyThreads": 13.0,
+          "tomcatActiveConnections": 267.0
+        }
+      }
+    },
+    "consumer": {
+      "samples": 36,
+      "mean": {
+        "cpuPct": 26.202921481648907,
+        "gcCollectionsPerSec": 3.2831350832085433,
+        "gcMillisPerSec": 21.806571921001325,
+        "hostCpuPct": 15.622222222222218,
+        "rssBytes": 182771712.0,
+        "heapUsedBytes": 60106414.63888889,
+        "heapMaxBytes": 233182330.0
+      },
+      "peak": {
+        "cpuPct": 131.70441001191895,
+        "gcCollectionsPerSec": 16.289233214143824,
+        "gcMillisPerSec": 82.16783216783217,
+        "hostCpuPct": 66.93,
+        "rssBytes": 237969408.0,
+        "heapUsedBytes": 121446072.0,
+        "heapMaxBytes": 233182330.0
+      }
+    },
+    "client": {
+      "samples": 16,
+      "mean": {
+        "cpuPct": 72.46958149485225,
+        "gcCollectionsPerSec": 0.7220216606498194,
+        "gcMillisPerSec": 12.207514373579354,
+        "heapUsedBytes": 154427870.5,
+        "heapCommittedBytes": 519110656.0,
+        "heapMaxBytes": 2075918336.0,
+        "httpPoolLeased": 196.0,
+        "httpPoolAvailable": 10.9375,
+        "httpPoolPending": 0.0,
+        "httpPoolMax": 256.0,
+        "httpPoolUtilizationPct": 76.5625
+      },
+      "peak": {
+        "cpuPct": 130.93093093093094,
+        "gcCollectionsPerSec": 1.4598540145985401,
+        "gcMillisPerSec": 35.23523523523524,
+        "heapUsedBytes": 229290552.0,
+        "heapCommittedBytes": 519110656.0,
+        "heapMaxBytes": 2075918336.0,
+        "httpPoolLeased": 256.0,
+        "httpPoolAvailable": 175.0,
+        "httpPoolPending": 0.0,
+        "httpPoolMax": 256.0,
+        "httpPoolUtilizationPct": 100.0
+      }
+    },
+    "rabbitmq": {
+      "samples": 30,
+      "mean": {
+        "cpuPct": 88.10654252575632,
+        "readIops": 0.34385621520108983,
+        "writeIops": 17.430865062886014,
+        "readKiBPerSec": 5.157843228016348,
+        "writeKiBPerSec": 628.0930527819291,
+        "publishPerSec": 3379.8024149286507,
+        "consumePerSec": 3379.8024149286507,
+        "rssBytes": 196028962.13333333,
+        "uptimeSeconds": 21244.89896666667
+      },
+      "peak": {
+        "cpuPct": 200.9123740733732,
+        "readIops": 6.991685563114134,
+        "writeIops": 106.05461020973486,
+        "readKiBPerSec": 58.2010582010582,
+        "writeKiBPerSec": 3858.238947753014,
+        "publishPerSec": 8287.397833111576,
+        "consumePerSec": 8345.751758220871,
+        "rssBytes": 224727040.0,
+        "uptimeSeconds": 21320.275
+      }
+    }
+  },
+  "problems": []
+}

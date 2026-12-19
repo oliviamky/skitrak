@@ -197,7 +197,7 @@ public class SkierServlet extends HttpServlet {
         }
 
         try {
-            LiftRide liftRide = gson.fromJson(req.getReader(), LiftRide.class);
+            LiftRide liftRide = parseLiftRide(req.getInputStream().readAllBytes(), req.getCharacterEncoding());
             if (liftRide == null || !isLiftRideValid(liftRide)) {
                 res.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 res.getWriter().write("{\"message\":\"invalid JSON body\"}");
@@ -206,7 +206,7 @@ public class SkierServlet extends HttpServlet {
             String resortId = Integer.toString(Integer.parseInt(urlParts[1]));
             String dayId = Integer.toString(Integer.parseInt(urlParts[5]));
             String skierId = Integer.toString(Integer.parseInt(urlParts[7]));
-            String timestamp = Instant.now().toString();
+            String timestamp = nowIso();
             String eventId = req.getHeader("Idempotency-Key");
             if (eventId == null) {
                 eventId = newEventId();
@@ -343,10 +343,85 @@ public class SkierServlet extends HttpServlet {
 
     private String queueMessage(String eventId, String resortId, String dayId, String skierId,
                                String serverId, String timestamp, int liftId, int vertical, int time){
-        return String.format("{\"eventId\":\"%s\"," + "\"resortID\":\"%s\"," + "\"dayID\":\"%s\"," +
-                        "\"skierID\":\"%s\"," + "\"liftID\":\"%s\"," + "\"vertical\":%d," + "\"time\":%d," +
-                        "\"timestamp\":\"%s\"," + "\"serverId\":\"%s\"}", eventId, resortId, dayId, skierId,
-                liftId, vertical, time, timestamp, serverId);
+        return new StringBuilder(256).append("{\"eventId\":\"").append(eventId)
+                .append("\",\"resortID\":\"").append(resortId)
+                .append("\",\"dayID\":\"").append(dayId)
+                .append("\",\"skierID\":\"").append(skierId)
+                .append("\",\"liftID\":\"").append(liftId)
+                .append("\",\"vertical\":").append(vertical)
+                .append(",\"time\":").append(time)
+                .append(",\"timestamp\":\"").append(timestamp)
+                .append("\",\"serverId\":\"").append(serverId).append("\"}").toString();
+    }
+
+    // ---- ingest hot-path helpers (package-private for testing) ----
+
+    private static final Gson FALLBACK_GSON = new Gson();
+
+    /** Fast path for the exact body {"time":N,"liftID":M} (either order, optional spaces, plain ints, no other keys);
+     *  everything else goes through Gson, so validation behaviour is identical to the old code. */
+    static LiftRide parseLiftRide(byte[] body, String charset) throws IOException {
+        LiftRide fast = parseLiftRideFast(body);
+        if (fast != null) return fast;
+        java.nio.charset.Charset cs = charset == null ? java.nio.charset.StandardCharsets.ISO_8859_1
+                : java.nio.charset.Charset.forName(charset);
+        return FALLBACK_GSON.fromJson(new String(body, cs), LiftRide.class);
+    }
+
+    private static boolean isWs(byte c) { return c == ' ' || c == '\t' || c == '\n' || c == '\r'; }
+
+    static LiftRide parseLiftRideFast(byte[] b) {
+        int n = b.length, i = 0;
+        int time = 0, lift = 0; boolean haveTime = false, haveLift = false;
+        while (i < n && isWs(b[i])) i++;
+        if (i >= n || b[i++] != '{') return null;
+        for (int field = 0; field < 2; field++) {
+            while (i < n && isWs(b[i])) i++;
+            if (i >= n || b[i++] != '"') return null;
+            boolean isTime;
+            if (i + 5 <= n && b[i] == 't' && b[i + 1] == 'i' && b[i + 2] == 'm' && b[i + 3] == 'e' && b[i + 4] == '"') { isTime = true; i += 5; }
+            else if (i + 7 <= n && b[i] == 'l' && b[i + 1] == 'i' && b[i + 2] == 'f' && b[i + 3] == 't'
+                    && b[i + 4] == 'I' && b[i + 5] == 'D' && b[i + 6] == '"') { isTime = false; i += 7; }
+            else return null;
+            while (i < n && isWs(b[i])) i++;
+            if (i >= n || b[i++] != ':') return null;
+            while (i < n && isWs(b[i])) i++;
+            int start = i; long v = 0;
+            while (i < n && b[i] >= '0' && b[i] <= '9') { v = v * 10 + (b[i] - '0'); if (v > 1_000_000_000L) return null; i++; }
+            int digits = i - start;
+            if (digits == 0 || (digits > 1 && b[start] == '0')) return null;
+            if (isTime) { if (haveTime) return null; haveTime = true; time = (int) v; }
+            else { if (haveLift) return null; haveLift = true; lift = (int) v; }
+            while (i < n && isWs(b[i])) i++;
+            if (i >= n) return null;
+            if (field == 0) { if (b[i++] != ',') return null; }
+            else { if (b[i++] != '}') return null; }
+        }
+        while (i < n && isWs(b[i])) i++;
+        if (i != n || !haveTime || !haveLift) return null;
+        return new LiftRide(time, lift);
+    }
+
+    private static final class SecondPrefix {
+        final long second; final String prefix;
+        SecondPrefix(long second, String prefix) { this.second = second; this.prefix = prefix; }
+    }
+    private static volatile SecondPrefix cachedSecond = new SecondPrefix(Long.MIN_VALUE, "");
+
+    /** ISO-8601 UTC with millisecond precision, e.g. 2026-12-19T12:00:00.123Z (Instant.parse accepts it). */
+    static String nowIso() {
+        long ms = System.currentTimeMillis();
+        long sec = Math.floorDiv(ms, 1000L);
+        SecondPrefix c = cachedSecond;
+        if (c.second != sec) {
+            String t = Instant.ofEpochSecond(sec).toString();   // yyyy-MM-ddTHH:mm:ssZ
+            c = new SecondPrefix(sec, t.substring(0, t.length() - 1));
+            cachedSecond = c;
+        }
+        int milli = (int) Math.floorMod(ms, 1000L);
+        return new StringBuilder(24).append(c.prefix).append('.')
+                .append((char) ('0' + milli / 100)).append((char) ('0' + milli / 10 % 10)).append((char) ('0' + milli % 10))
+                .append('Z').toString();
     }
 
     private boolean isGetUrlValid(String[] urlParts){
