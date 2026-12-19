@@ -1,0 +1,27 @@
+INFO: TIMING_SUMMARY_STARTED
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_LAG_SUMMARY samples=500000 mean=24.780 ms, max=716 ms, >=100ms=13916 (2.78%), invalid=0
+Dec 19, 2026 10:59:00 AM ConsumerPool logDatabaseSample
+INFO: DB_WRITER_SAMPLE ts=1797677940359 persistedDeliveries=500000 batches=504 bufferDepth=0 bufferCapacity=10000 bufferUtilization=0.000000 batchQueueDepth=0 batchQueueCapacity=4 batchQueueUtilization=0.000000
+Dec 19, 2026 10:59:00 AM util.MongoDB logPoolStats
+INFO: DB_POOL_CHECKOUT ts=1797677940359 checkedOut=0 peakCheckedOut=4 failures=0 timeouts=0 CONSUMER_TIMING_DB_CHECKOUT_WAIT samples=545 mean=1.3832 ms p50=0.0420 ms p95=0.1147 ms p99=2.9164 ms CONSUMER_TIMING_DB_FAILED_CHECKOUT_WAIT samples=0
+Dec 19, 2026 10:59:00 AM util.MongoDB logPoolStats
+INFO: DB_POOL size=4 checkedOut=0 max=20
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: DB_WRITE_METRICS persistedDeliveries=500000 writeThroughput=6567.14 events/s batches=504 meanBatch=992.06 maxBatch=1000 bufferDepth=0 batchQueueDepth=0 batchQueueCapacity=4 sampledPeakQueuedBatches=2
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_DB_BATCH_WRITE samples=504 mean=78.4584 ms p50=69.2060 ms p95=125.8291 ms p99=245.3668 ms
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_JSON_DESERIALIZATION samples=500000 mean=0.0114 ms p50=0.0034 ms p95=0.0114 ms p99=0.0225 ms
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_SKIER_VERTICAL samples=500000 mean=0.0015 ms p50=0.0006 ms p95=0.0014 ms p99=0.0024 ms
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_TOPN samples=500000 mean=0.0007 ms p50=0.0002 ms p95=0.0008 ms p99=0.0086 ms
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_TIMING_RESORT_LOCK_WAIT samples=500000 mean=0.0001 ms p50=0.0001 ms p95=0.0001 ms p99=0.0002 ms
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: BATCH_ACK_METRICS ackCalls=13907 fallbackChannels=0 multiAckCalls=13676 maxAckBatch=50 nackCalls=0 ackSendFailures=0 ackGenerations=0 connectionRecoveries=0 staleDeliveries=0 staleCompletions=0 tracked=0 maxTrackedPerChannel=723
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: CONSUMER_INCOMPLETE_STATS received=500000 consumed=500000 processed=500000 aggregationFailures=0
+Dec 19, 2026 10:59:00 AM ConsumerPool printTimingStats
+INFO: TIMING_SUMMARY_COMPLETED

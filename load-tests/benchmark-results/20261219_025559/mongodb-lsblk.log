@@ -1,0 +1,5 @@
+NAME          TYPE SIZE FSTYPE MOUNTPOINT
+nvme0n1       disk   8G        
+├─nvme0n1p1   part   8G xfs    /
+├─nvme0n1p127 part   1M        
+└─nvme0n1p128 part  10M vfat   /boot/efi

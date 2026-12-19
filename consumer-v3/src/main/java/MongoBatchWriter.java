@@ -10,6 +10,8 @@ import org.bson.Document;
 import org.bson.types.Binary;
 import util.SwipeBson;
 import util.TimeMetric;
+import com.mongodb.MongoBulkWriteException;
+import com.mongodb.bulk.BulkWriteError;
 
 import java.util.*;
 import java.util.concurrent.*;
@@ -19,6 +21,7 @@ import java.util.logging.Logger;
 final class MongoBatchWriter {
 
     private static final Logger logger = Logger.getLogger(MongoBatchWriter.class.getName());
+    private static final boolean INSERT_MODE = "insert".equalsIgnoreCase(System.getProperty("skitrak.writeMode", "upsert"));
     private final MongoCollection<Document> collection;
     private final java.util.function.Consumer<Throwable> databaseUnavailable;
     private final int batchSize, flushMs;
@@ -55,8 +58,8 @@ final class MongoBatchWriter {
                     .append("time", s.getTime()).append("timestamp", timestamp).append("serverId", s.getServerID());
 
             document = d;
-            operation = new UpdateOneModel<>(Filters.eq("_id", d.get("_id")), new Document("$setOnInsert", d),
-                    new UpdateOptions().upsert(true));
+            operation = INSERT_MODE ? new InsertOneModel<>(d) : new UpdateOneModel<>(Filters.eq("_id", d.get("_id")),
+                    new Document("$setOnInsert", d), new UpdateOptions().upsert(true));
         }
     }
 
@@ -247,13 +250,25 @@ final class MongoBatchWriter {
 
         for (int attempt = 0; ; attempt++) {
             try {
-                BulkWriteResult result = collection.bulkWrite(ops, new BulkWriteOptions().ordered(false));
+                Set<Integer> inserted = new HashSet<>();
+                if (INSERT_MODE) {
+                    for (int i = 0; i < batch.size(); i++) inserted.add(i);
+                    try {
+                        collection.bulkWrite(ops, new BulkWriteOptions().ordered(false));
+                    } catch (MongoBulkWriteException e) {
+                        for (BulkWriteError err : e.getWriteErrors()) {
+                            if (err.getCode() != 11000) throw e;
+                            inserted.remove(err.getIndex());
+                        }
+                    }
+                } else {
+                    BulkWriteResult result = collection.bulkWrite(ops, new BulkWriteOptions().ordered(false));
+                    for (BulkWriteUpsert u : result.getUpserts()) inserted.add(u.getIndex());
+                }
                 List<Pending> valid = new ArrayList<>(batch.size());
-                List<Document> documents = canonicalDocuments(batch, result, valid);
+                List<Document> documents = canonicalDocuments(batch, inserted, valid);
                 recordSuccess(start, System.nanoTime(), valid.size(), generation);
                 if (valid.isEmpty()) return;
-                // Projection uses canonical persisted timestamps, including matched upserts and retries.
-                // Do not retry raw writes for projection errors; fail the completion instead.
                 try {
                     committedBatch.apply(documents).whenComplete((ignored, projectionError) -> {
                         if (projectionError != null) fail(valid, projectionError);
@@ -288,17 +303,12 @@ final class MongoBatchWriter {
         return false;
     }
 
-    private List<Document> canonicalDocuments(List<Pending> batch, BulkWriteResult result, List<Pending> valid) {
-        Set<Integer> inserted = new HashSet<>();
-        for (BulkWriteUpsert u : result.getUpserts()) inserted.add(u.getIndex());
+    private List<Document> canonicalDocuments(List<Pending> batch, Set<Integer> inserted, List<Pending> valid) {
         Set<Binary> existingIds = new HashSet<>();
         for (int i = 0; i < batch.size(); i++) if (!inserted.contains(i))
             existingIds.add(batch.get(i).document.get("_id", Binary.class));
         Map<Binary, Document> existing = new HashMap<>();
         if (!existingIds.isEmpty()) {
-            // A retry can match an insert whose first acknowledgement was lost. Force a real
-            // journal-confirmed metadata write on those documents before using their contents.
-            // Domain fields stay immutable; this is not another event or vertical increment.
             long matched = collection.updateMany(Filters.in("_id", existingIds),
                     Updates.set("_confirmedWrite", UUID.randomUUID().toString())).getMatchedCount();
             if (matched != existingIds.size()) throw new IllegalStateException("Matched swipes disappeared");
@@ -374,4 +384,5 @@ final class MongoBatchWriter {
     public String timingSummary() {
         return latency.summary("DB_BATCH_WRITE");
     }
+
 }
