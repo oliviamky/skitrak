@@ -18,7 +18,6 @@ if (( period == 0 )); then
     printf '%s\n' "$monitor" "$admin" "$fallback" | bash collect-db-metrics.sh 0 "$port"
     exit
 fi
-df -Pk "$data" > mongodb-space.log
 
 finish() {
     local result=$?

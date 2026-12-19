@@ -1,1 +1,0 @@
-Cannot acquire cluster benchmark lock

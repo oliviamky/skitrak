@@ -1041,8 +1041,8 @@ read -r peak_ready avg_ready peak_pending avg_pending <<< "$(awk -F, 'NR>1 {n++;
   echo "Other producer idle check: NOT AVAILABLE (requires isolated benchmark environment or ingestion gate)"
   echo "Consumer lag: ${lag_line:-NOT AVAILABLE}"
   echo "Queue depth CSV: $QUEUE_CSV"
-  echo "Client log: $CLIENT_LOG"
-  echo "Consumer journal: $CONSUMER_JOURNAL"
+  echo "Client log: ./raw/client.log"
+  echo "Consumer journal: ./raw/consumer-journal.log"
   echo "Consumer summary: $SUMMARY_FILE"
 } > "$REPORT"
 printf 'Result: %s | HTTP 201=%s | failed=%s | final queue ready=%s unacked=%s dlq=%s\n' \
@@ -1102,35 +1102,6 @@ fi
 finish_monitoring || fail_run 'Monitoring incomplete, see monitor.log and benchmark-errors.log'
 verify_redis_readiness "$CONSUMER_JOURNAL"
 
-echo "Collecting Consumer heap histogram..."
-assert_same_invocation
-if ! ssh_consumer '
-    set -euo pipefail
-    PID=$(systemctl show skitrak-consumer.service -p MainPID --value)
-
-    if [[ ! "$PID" =~ ^[1-9][0-9]*$ ]]; then
-        echo "Invalid Consumer PID" >&2
-        exit 1
-    fi
-
-    OWNER=$(ps -o user:32= -p "$PID" | xargs)
-    JAVA_EXE=$(sudo -n readlink -f "/proc/$PID/exe")
-    JCMD="${JAVA_EXE%/*}/jcmd"
-    if [[ ! -x "$JCMD" ]]; then
-        JCMD=$(command -v jcmd) || {
-            echo "jcmd is unavailable. Install java-17-amazon-corretto-devel on the Consumer host." >&2
-            exit 1
-        }
-    fi
-
-    sudo -n -u "$OWNER" "$JCMD" "$PID" GC.class_histogram
-
-' > "$RESULT_DIR/heap-histogram.txt" 2>&1; then
-
-    echo "WARNING: Heap histogram collection failed"
-
-fi
-
 assert_same_invocation
 
 queue_status=$(read_queues)
@@ -1161,4 +1132,25 @@ fi
 RESTART_NEEDED=0
 
 echo 'Consumer JVM restarted. Aggregator state reset.'
+
+# Keep the result folder readable: raw collector output and verification records move to raw/
+# only after the report is final. A failed run keeps every file in place for debugging.
+# PRUNE_RAW=true deletes raw/ instead of keeping it.
+archive_raw_files() {
+  local raw="$RESULT_DIR/raw" f
+  mkdir -p "$raw"
+  shopt -s nullglob
+  for f in "$RESULT_DIR"/consumer-journal.log "$RESULT_DIR"/client.log "$RESULT_DIR"/client-heap.csv \
+           "$RESULT_DIR"/mongodb-status.jsonl "$RESULT_DIR"/mongodb-locks.csv "$RESULT_DIR"/mongodb-disk-io.log \
+           "$RESULT_DIR"/mongodb-device-chain.log "$RESULT_DIR"/mongodb-filesystem.json \
+           "$RESULT_DIR"/rabbitmq-resources.log "$RESULT_DIR"/queue-policies.json \
+           "$RESULT_DIR"/metrics*.log "$RESULT_DIR"/ingest-*.log "$RESULT_DIR"/ingest-log-offset-*.txt \
+           "$RESULT_DIR"/expected-*.txt "$RESULT_DIR"/runtime-*.txt \
+           "$RESULT_DIR"/git-sha.txt "$RESULT_DIR"/git-status.txt; do
+    mv -f "$f" "$raw/"
+  done
+  shopt -u nullglob
+  if [[ "${PRUNE_RAW:-false}" == true ]]; then rm -rf "$raw"; fi
+}
+archive_raw_files || echo "WARNING: could not archive raw files" >&2
 echo 'Benchmark completed successfully.'

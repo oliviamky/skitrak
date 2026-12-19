@@ -34,7 +34,6 @@ record_mongodb_storage() {
         echo "WARNING: Cannot confirm dbPath. Using configured $MONGO_DATA_PATH" >&2
     fi
     printf 'MONGO_DATA_PATH=%s\nMONGO_DATA_PATH_SOURCE=%s\n' "$MONGO_DATA_PATH" "$source" >> "$RESULT_DIR/config.txt"
-    mongo_ssh 'lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT' > "$RESULT_DIR/mongodb-lsblk.log"
     mongo_ssh "df -Pk '$MONGO_DATA_PATH' >/dev/null &&
         findmnt --json --target '$MONGO_DATA_PATH' -o SOURCE,TARGET,FSTYPE,MAJ:MIN" > "$RESULT_DIR/mongodb-filesystem.json"
     # Walk from the mount's device number through partitions and device-mapper aliases.
@@ -323,15 +322,6 @@ finish_monitoring() {
             fi
         done
         read_journal > "$CONSUMER_JOURNAL.tmp" && mv "$CONSUMER_JOURNAL.tmp" "$CONSUMER_JOURNAL" || failed=1
-        if [[ -f "$RESULT_DIR/query-status.txt" ]]; then
-            for stage in metrics-buckets metrics metrics-snapshot metrics-redis; do
-                if grep -Fxq "$stage PASS" "$RESULT_DIR/query-status.txt"; then
-                    java -Djava.awt.headless=true "$MONITOR_DIR/ClientLogCapture.java" \
-                        "$RESULT_DIR/$stage.log" || failed=1
-                    break
-                fi
-            done
-        fi
         python3 "$MONITOR_DIR/summarize-benchmark.py" "$RESULT_DIR" >> "$REPORT" || failed=1
     fi
     if [[ $MONITOR_REMOTE =~ ^/tmp/skitrak-monitor\.[a-zA-Z0-9]+$ ]]; then
