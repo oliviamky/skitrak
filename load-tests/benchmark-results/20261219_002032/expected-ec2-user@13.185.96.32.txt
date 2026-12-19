@@ -1,0 +1,8 @@
+OVERLOAD_ENABLED=false
+OVERLOAD_GLOBAL_RPS=10727
+OVERLOAD_POLL_SECONDS=2
+OVERLOAD_INGEST_COUNT=1
+OVERLOAD_METRICS_URL=http://172.31.47.20:15692/metrics/detailed?vhost=/&family=queue_coarse_metrics&family=queue_consumer_count&family=queue_delivery_metrics&family=queue_exchange_metrics
+CHANNEL_POOL_SIZE=128
+POST_RATE_LIMIT=0
+REDIS_BUCKETS_ENABLED=true

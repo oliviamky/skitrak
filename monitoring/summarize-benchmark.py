@@ -56,14 +56,15 @@ def lines(path):
 
 
 LOCK_COUNTERS = ("acquireCount", "acquireWaitCount", "timeAcquiringMicros")
-SPARSE_VERSION = "8.0.38"  # r8.0.38 src/mongo/db/concurrency/lock_stats.cpp, lines 63-115
+# Verified in LockStats::_report in src/mongo/db/concurrency/lock_stats.cpp for these releases.
+SPARSE_LOCK_VERSIONS = ("8.0.38", "8.0.40")
 
 
 def lock_value(sample, name, counter, mode):
     locks = sample.get("locks")
     if not isinstance(locks, dict) or not locks:
         return None
-    sparse = sample.get("version") == SPARSE_VERSION
+    sparse = sample.get("version") in SPARSE_LOCK_VERSIONS
     resource = locks.get(name, {})
     if not isinstance(resource, dict) or (name in locks and not resource):
         return None
@@ -99,7 +100,7 @@ def lock_analysis(root, samples, problems):
             problems.add("Missing MongoDB locks sample")
             continue
         for name, resource in resources.items():
-            modes = set("rRwW") if sample.get("version") == SPARSE_VERSION else set()
+            modes = set("rRwW") if sample.get("version") in SPARSE_LOCK_VERSIONS else set()
             if isinstance(resource, dict):
                 for key in LOCK_COUNTERS:
                     if isinstance(resource.get(key), dict):

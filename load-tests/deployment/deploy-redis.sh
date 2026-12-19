@@ -151,10 +151,17 @@ REMOTE
 password=$(ssh "${SSH_OPTS[@]}" "$REDIS_SSH_HOST" 'cat "$HOME/skitrak-redis/password"')
 [[ "$password" =~ ^[0-9a-f]{64}$ ]] || { echo 'ERROR: Invalid Redis credential' >&2; exit 1; }
 
-for IP in "${SERVERS[@]}" "$EC2_IP"; do
+targets=("${SERVERS[@]}")
+services=()
+for IP in "${SERVERS[@]}"; do services+=(skitrak-tomcat.service); done
+if [[ -n "$EC2_IP" ]]; then
+    targets+=("$EC2_IP")
+    services+=(skitrak-consumer.service)
+fi
+for index in "${!targets[@]}"; do
+    IP=${targets[index]}
     host="$SSH_USER@$IP"
-    service=skitrak-tomcat.service
-    if [[ "$IP" == "$EC2_IP" ]]; then service=skitrak-consumer.service; fi
+    service=${services[index]}
     echo "Checking Redis TCP connectivity from $IP..."
     ssh "${SSH_OPTS[@]}" "$host" "timeout 3 bash -c 'exec 3<>/dev/tcp/$REDIS_PRIVATE_IP/$REDIS_PORT'" || { echo 'ERROR: Redis unreachable; check private routing and Security Group' >&2; exit 1; }
 

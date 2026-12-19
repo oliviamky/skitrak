@@ -17,9 +17,12 @@ if ! command -v rabbitmqctl >/dev/null 2>&1; then
     exit 1
 fi
 
+# Keep the Docker-backed CLI from consuming this script when it is sent over SSH stdin.
+rabbitmqctl() { sudo -n rabbitmqctl "$@" </dev/null; }
+
 # Only change limits after the existing topology has drained.
-queues=$(sudo rabbitmqctl -q list_queues -p / name messages_ready messages_unacknowledged)
-bindings=$(sudo rabbitmqctl -q list_bindings -p / source_name destination_name routing_key)
+queues=$(rabbitmqctl -q list_queues -p / name messages_ready messages_unacknowledged)
+bindings=$(rabbitmqctl -q list_bindings -p / source_name destination_name routing_key)
 for i in {1..10}; do
     queue="resort.$i"
     for name in "$queue" "$queue.dlq"; do
@@ -30,7 +33,7 @@ for i in {1..10}; do
         $1=="skitrak.dl" && $2==q ".dlq" && $3==q {dlq=1} END {exit !(main && dlq)}' <<< "$bindings" ||
         { echo "Missing binding for $queue" >&2; exit 1; }
 done
-sudo rabbitmqctl -q list_operator_policies -p / --formatter=json | python3 -c '
+rabbitmqctl -q list_operator_policies -p / --formatter=json | python3 -c '
 import json, re, sys
 for policy in json.load(sys.stdin):
     if policy["name"] == "skitrak-overload":
@@ -42,7 +45,7 @@ for policy in json.load(sys.stdin):
         sys.exit("Conflicting operator policy: " + policy["name"])
 ' "$QUEUE_PATTERN"
 
-sudo rabbitmqctl -q list_policies -p / --formatter=json | python3 -c '
+rabbitmqctl -q list_policies -p / --formatter=json | python3 -c '
 import json, re, sys
 
 for policy in json.load(sys.stdin):
@@ -54,7 +57,7 @@ for policy in json.load(sys.stdin):
 
 echo "Configuring RabbitMQ resort queues..."
 
-sudo rabbitmqctl set_policy -p / \
+rabbitmqctl set_policy -p / \
     --apply-to queues \
     "$POLICY_NAME" \
     "$QUEUE_PATTERN" \
@@ -62,20 +65,20 @@ sudo rabbitmqctl set_policy -p / \
 
 echo "Configuring Leaderboard queue expiration..."
 
-sudo rabbitmqctl set_policy -p / \
+rabbitmqctl set_policy -p / \
     --apply-to queues \
     skitrak-leaderboard-expiry \
     '^leaderboard\.server[0-9]+$' \
     '{"expires":600000}'
 
 # Effective numeric limits use the lower applicable policy or queue argument.
-sudo rabbitmqctl set_operator_policy -p / --priority 50 --apply-to queues \
+rabbitmqctl set_operator_policy -p / --priority 50 --apply-to queues \
     skitrak-overload "$QUEUE_PATTERN" '{"max-length":20000,"overflow":"reject-publish","message-ttl":3600000}'
-sudo rabbitmq-plugins enable rabbitmq_prometheus
-sudo rabbitmqctl list_operator_policies -p /
+sudo -n rabbitmq-plugins enable rabbitmq_prometheus </dev/null
+rabbitmqctl list_operator_policies -p /
 
 echo "Verifying RabbitMQ policy..."
 
-sudo rabbitmqctl list_policies -p /
+rabbitmqctl list_policies -p /
 
 echo "RabbitMQ policy configuration completed."

@@ -43,21 +43,33 @@ public class IngestPath {
     }
 
     public static void main(String[] args) throws Exception {
+        List<String> heapSamples = new ArrayList<>();
         var monitor = Executors.newSingleThreadScheduledExecutor();
         try {
-            monitor.scheduleAtFixedRate(IngestPath::logHeap, 0, 5, TimeUnit.SECONDS);
+            monitor.scheduleAtFixedRate(() -> {
+                synchronized (heapSamples) {
+                    if (!monitor.isShutdown()) {
+                        heapSamples.add(captureHeapSample());
+                    }
+                }
+            }, 0, 5, TimeUnit.SECONDS);
             runClient(args);
         } finally {
             monitor.shutdownNow();
-            logHeap();
+            // Keep the sample timestamps for the report without writing to stdout during the load.
+            synchronized (heapSamples) {
+                heapSamples.add(captureHeapSample());
+                heapSamples.forEach(System.out::println);
+            }
         }
     }
 
-    private static void logHeap() {
+    private static String captureHeapSample() {
         Runtime vm = Runtime.getRuntime();
-        System.out.println("CLIENT_HEAP ts=" + System.currentTimeMillis()
-                + " usedBytes=" + (vm.totalMemory() - vm.freeMemory())
-                + " committedBytes=" + vm.totalMemory() + " maxBytes=" + vm.maxMemory());
+        long committedBytes = vm.totalMemory();
+        return "CLIENT_HEAP ts=" + System.currentTimeMillis()
+                + " usedBytes=" + (committedBytes - vm.freeMemory())
+                + " committedBytes=" + committedBytes + " maxBytes=" + vm.maxMemory();
     }
 
     private static void runClient(String[] args) throws Exception {

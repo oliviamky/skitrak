@@ -20,7 +20,8 @@ TOTAL_SWIPES="${TOTAL_SWIPES:-500000}"
 CLIENT_LOCATION="${CLIENT_LOCATION:-remote}"
 CLIENT_REMOTE_DIR=''
 
-TARGET_HOST="${TARGET_HOST:-$ALB_HOST}"
+TARGET_HOST="${TARGET_HOST:-${ALB_HOST:-$EC1_IP}}"
+: "${TARGET_HOST:?Set TARGET_HOST, ALB_HOST or EC1_IP before starting the benchmark}"
 
 if [[ "$TARGET_HOST" == "$ALB_HOST" ]]; then
     TARGET_PORT="${TARGET_PORT:-80}"
@@ -86,7 +87,8 @@ DEPLOY_REDIS=$DEPLOY_REDIS
 RUN_SNAPSHOT=$RUN_SNAPSHOT
 EOF
 
-cat "$RESULT_DIR/config.txt"
+printf 'Benchmark target %s:%s | swipes=%s | client threads=%s\n' \
+  "$TARGET_HOST" "$TARGET_PORT" "$TOTAL_SWIPES" "$CLIENT_THREADS"
 CLIENT_LOG="$RESULT_DIR/client.log"
 QUEUE_CSV="$RESULT_DIR/queue-depth.csv"
 REPORT="$RESULT_DIR/report.txt"
@@ -334,7 +336,10 @@ cleanup() {
     echo "Cleanup failed; check benchmark-errors.log" > "$RESULT_DIR/failure-reason.txt"
     echo "Overall result: FAIL during cleanup" >> "$REPORT"
   fi
-  if (( rc != 0 )); then cat "$RESULT_DIR/failure-reason.txt"; fi
+  if (( rc != 0 )); then
+    cat "$RESULT_DIR/failure-reason.txt"
+    printf 'Report saved to %s\n' "$REPORT"
+  fi
   exit "$rc"
 }
 trap cleanup EXIT
@@ -349,7 +354,6 @@ record_queues() {
   status=$(read_queues) || return 1
   read -r ready unacked dead largest <<< "$status"
   printf '%s,%s,%s,%s\n' "$(date +%Y-%m-%dT%H:%M:%S%z)" "$ready" "$unacked" "$dead" >> "$QUEUE_CSV"
-  echo "Queue ready=$ready unacked=$unacked dlq=$dead"
 }
 
 for value in "$CLIENT_THREADS" "$CONSUMER_THREADS" \
@@ -745,24 +749,21 @@ while kill -0 "$CLIENT_PID" 2>/dev/null; do
   (( dead == 0 )) || fail_run "DLQ contains $dead messages"
   (( largest < READY_STOP )) || fail_run "Resort queue reached $largest ready messages"
   if (( ready > previous_ready )); then growth=$((growth+1)); else growth=0; fi
-  if (( growth >= 3 )); then echo "WARNING: ready depth increased for $growth samples ($ready)" | tee -a "$RESOURCE" >&2; fi
+  if (( growth == 3 )); then echo "WARNING: ready depth increased for $growth samples ($ready)" | tee -a "$RESOURCE" >&2; fi
   previous_ready=$ready
   disk_sample || fail_run 'MongoDB disk below threshold or unavailable'
   assert_same_invocation || fail_run 'Consumer stopped or invocation changed'
   sleep "$SAMPLE_SEC"
 done
-set +e
-wait "$CLIENT_PID"
-client_rc=$?
-set -e
+client_rc=0
+wait "$CLIENT_PID" || client_rc=$?
 CLIENT_PID=''
 printf 'CLIENT_EXIT_UTC=%s\n' "$(date -u +%FT%TZ)" >> "$RESULT_DIR/config.txt"
 record_queues
 (( dead == 0 )) || fail_run "DLQ contains $dead messages at client exit"
 assert_same_invocation || fail_run 'Consumer stopped or invocation changed at client exit'
 if (( client_rc != 0 )); then
-  echo "ERROR: benchmark client exited with code $client_rc" >&2
-  exit 1
+  fail_run "Benchmark client exited with code $client_rc. See $CLIENT_LOG"
 fi
 
 # IngestPath is expected to run 2 phases (warmup and main).
@@ -853,10 +854,7 @@ echo 'Waiting for resort queues to drain (three consecutive zero samples by defa
 zero_count=0
 drain_start=$SECONDS
 while (( SECONDS - drain_start <= MAX_DRAIN_SEC )); do
-  queue_status=$(read_queues)
-  read -r ready unacked dead largest <<< "$queue_status"
-  printf '%s,%s,%s,%s\n' "$(date +%Y-%m-%dT%H:%M:%S%z)" "$ready" "$unacked" "$dead" >> "$QUEUE_CSV"
-  echo "Draining: ready=$ready unacked=$unacked dlq=$dead"
+  record_queues || fail_run 'Queue monitoring failed while draining'
   if (( ready == 0 && unacked == 0 )); then
     zero_count=$((zero_count + 1))
   else
@@ -1029,8 +1027,9 @@ read -r peak_ready avg_ready peak_pending avg_pending <<< "$(awk -F, 'NR>1 {n++;
   echo "Consumer journal: $CONSUMER_JOURNAL"
   echo "Consumer summary: $SUMMARY_FILE"
 } > "$REPORT"
-cat "$REPORT"
-printf '\nSaved: %s\n' "$RESULT_DIR"
+printf 'Result: %s | HTTP 201=%s | failed=%s | final queue ready=%s unacked=%s dlq=%s\n' \
+  "$verdict" "$http_success" "$http_failed" "$final_ready" "$final_unacked" "$final_dead"
+printf 'Report saved to %s\n' "$REPORT"
 if [[ "$verdict" != 'PASS_BASELINE' &&
       "$verdict" != 'PASS_WITH_RETRIES' ]]; then
   echo 'Benchmark validation failed; Consumer state preserved.' >&2

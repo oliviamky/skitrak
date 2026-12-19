@@ -1,0 +1,16 @@
+ M consumer-v3/src/main/java/IngestPath.java
+ M load-tests/deployment/cluster.env
+ M load-tests/deployment/deploy-redis.sh
+ M load-tests/deployment/monitor-benchmark.sh
+ M load-tests/deployment/run-benchmark.sh
+ M load-tests/deployment/setup-rabbitmq.sh
+ M load-tests/deployment/ssh-all.sh
+ M monitoring/README.md
+ M monitoring/summarize-benchmark.py
+?? consumer-v3/dependency-reduced-pom.xml
+?? load-tests/benchmark-results/20261218_235730/
+?? load-tests/benchmark-results/20261219_002032/
+?? load-tests/deployment/setup-app-env.sh
+?? load-tests/deployment/setup-consumer.sh
+?? load-tests/deployment/setup-data.sh
+?? load-tests/deployment/setup-tomcat.sh

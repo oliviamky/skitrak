@@ -194,9 +194,13 @@ producer_snapshot() {
         if [[ $value =~ ^[a-fA-F0-9]{32}\ [0-9]+$ ]]; then
             printf '%s %s %s\n' "$phase" "$ip" "$value" >> "$RESULT_DIR/producer-snapshots.txt"
             if [[ $phase == before ]]; then
-                # Tomcat's forking unit sends Java output to Catalina, not journald.
+                # Packaged Tomcat writes to the journal. Forking units can also use catalina.out.
                 ssh "${SSH_OPTS[@]}" "$SSH_USER@$ip" \
-                    "sudo -n stat -Lc '%i %s' /opt/tomcat9/logs/catalina.out" \
+                    'if sudo -n test -f /opt/tomcat9/logs/catalina.out; then
+                         sudo -n stat -Lc "%i %s" /opt/tomcat9/logs/catalina.out
+                     else
+                         printf "journal\n"
+                     fi' \
                     > "$RESULT_DIR/ingest-log-offset-$ip.txt" || failed=1
             fi
         else
@@ -224,7 +228,7 @@ finish_monitoring() {
         MONITOR_PID=''
     fi
     if [[ $MONITOR_STARTED == true ]]; then
-        if scp "${SSH_OPTS[@]}" "$MONGO_HOST:$MONITOR_REMOTE/mongodb-*" "$RESULT_DIR/"; then
+        if scp -q "${SSH_OPTS[@]}" "$MONGO_HOST:$MONITOR_REMOTE/mongodb-*" "$RESULT_DIR/"; then
             mongo_ssh "cd '$MONITOR_REMOTE' && rm -f mongodb-*.log mongodb-resources.csv mongodb-status.jsonl stop" || failed=1
         else
             echo "Partial monitor files retained at $MONITOR_REMOTE" >> "$REPORT"
@@ -237,8 +241,11 @@ finish_monitoring() {
             ssh "${SSH_OPTS[@]}" "$SSH_USER@$ip" \
                 "sudo -n journalctl --no-pager -o short-iso-precise _SYSTEMD_INVOCATION_ID=$invocation" \
                 > "$RESULT_DIR/ingest-$ip.log" || failed=1
-            if read -r inode bytes < "$RESULT_DIR/ingest-log-offset-$ip.txt" &&
-               [[ $inode =~ ^[0-9]+$ && $bytes =~ ^[0-9]+$ ]]; then
+            if ! read -r inode bytes < "$RESULT_DIR/ingest-log-offset-$ip.txt"; then
+                failed=1
+            elif [[ "$inode" == journal && -z "$bytes" ]]; then
+                continue
+            elif [[ $inode =~ ^[0-9]+$ && $bytes =~ ^[0-9]+$ ]]; then
                 ssh "${SSH_OPTS[@]}" "$SSH_USER@$ip" "
                     set -e
                     file=/opt/tomcat9/logs/catalina.out
@@ -261,7 +268,7 @@ finish_monitoring() {
         if [[ -f "$RESULT_DIR/query-status.txt" ]] && grep -Eq '^metrics(-[a-z]+)? PASS$' "$RESULT_DIR/query-status.txt"; then
             java -Djava.awt.headless=true "$MONITOR_DIR/ClientLogCapture.java" "$CLIENT_LOG" || failed=1
         fi
-        python3 "$MONITOR_DIR/summarize-benchmark.py" "$RESULT_DIR" | tee -a "$REPORT" || failed=1
+        python3 "$MONITOR_DIR/summarize-benchmark.py" "$RESULT_DIR" >> "$REPORT" || failed=1
     fi
     if [[ $MONITOR_REMOTE =~ ^/tmp/skitrak-monitor\.[a-zA-Z0-9]+$ ]]; then
         mongo_ssh "cd '$MONITOR_REMOTE' && rm -f collect-db-metrics.sh collect-resources.sh && rmdir '$MONITOR_REMOTE'" || failed=1
