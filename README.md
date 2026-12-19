@@ -15,12 +15,12 @@ Converting MongoDB from upsert to insertMany on one server t3.small
 | `server-v2/` | Ingest WAR, Stats/Metrics/Dashboard APIs, WebSocket backplane |
 | `consumer-v3/` | Consumer, MongoDB batch writer, Redis projection, load generator and Metrics client |
 | `database/schema.js` | Compact swipe schema, indexes and supporting collections |
-| `load-tests/deployment/` | Cluster settings, deployment, benchmark and query scripts |
+| `load-tests/deployment/` | Cluster settings, deployment, benchmark and query scripts. `run-benchmark.sh` is a short entry script; its steps live in `benchmark/01-config.sh` … `07-verify-report.sh` |
 | `load-tests/benchmark-results/` | Formal baseline, stress, endurance and batch-tuning results |
-| `load-tests/resilience-results/` | Recovery, fallback and poison-message evidence |
-| `load-tests/monitoring/` | Historical query/cache optimization and correctness evidence |
-| `monitoring/` | Database/host collectors, summarizer, runtime verification, screenshot generator |
-| `load-tests/supporting-evidence/` | Historical deployment, controlled-load and backup evidence |
+| `load-tests/evidence/resilience-results/` | Recovery, fallback and poison-message evidence |
+| `load-tests/evidence/tuning-experiments/` | Historical query/cache optimization and correctness evidence |
+| `monitoring/` | Database/host collectors, summarizer, runtime verification |
+| `load-tests/evidence/supporting-evidence/` | Historical deployment, controlled-load and backup evidence |
 | `AI_USAGE.md` | AI usage reflection |
 
 ### Original AWS deployment
