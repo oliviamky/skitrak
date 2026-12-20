@@ -2,6 +2,10 @@
 ### Persistence, Stats, and Analytics
 
 ## Dec, 20, 2026 Optimization
+New Architecture Diagram
+
+![architecture-v2.png](architecture-v2.png)
+
 Apply sharding on RabbitMQ
 ![sharding-before-after.png](sharding-before-after.png)
 ### Deployment
