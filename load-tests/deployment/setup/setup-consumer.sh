@@ -29,8 +29,9 @@ install_app_env "$CONSUMER_HOST" skitrak-consumer.service
 bash "$dir/deploy-redis.sh"
 bash "$dir/deploy-ec2.sh"
 ssh "${ssh_opts[@]}" "$CONSUMER_HOST" 'sudo -n systemctl enable skitrak-consumer'
+SSH_OPTS=("${ssh_opts[@]}")   # rabbit_ssh (cluster.env) reads SSH_OPTS
 for attempt in {1..20}; do
-    if ssh "${ssh_opts[@]}" "$RABBIT_HOST" 'sudo -n rabbitmqctl -q list_queues name consumers' |
+    if rabbit_ssh 'sudo -n rabbitmqctl -q list_queues name consumers' |
         awk '$1 ~ /^resort\.(10|[1-9])$/ && $2 == 1 {n++} END {exit n != 10}'; then
         echo 'Consumer registered on all ten resort queues.'
         exit 0

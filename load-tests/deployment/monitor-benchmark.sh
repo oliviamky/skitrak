@@ -4,7 +4,7 @@ MONITOR_DIR="$PROJECT_ROOT/monitoring"
 MONITOR_REMOTE=''
 MONITOR_PID=''
 REDIS_MONITOR_PID=''
-RABBIT_MONITOR_PID=''
+RABBIT_MONITOR_PIDS=()   # one sampler per RabbitMQ broker
 MONITOR_STARTED=false
 MONITOR_FINISHED=false
 INGEST_UNIT=skitrak-tomcat.service
@@ -59,7 +59,13 @@ def mapping(value):
         # RabbitMQ 4.4 encodes AMQP table entries as [key, field type, value].
         return {entry[0]: entry[-1] for entry in value}
     return dict(value or {})
-queues = {q["name"]:q for q in json.load(open(sys.argv[1]))}
+# One JSON array per broker, written back to back.
+text, queues, position, decoder = open(sys.argv[1]).read(), {}, 0, json.JSONDecoder()
+while position < len(text):
+    batch, position = decoder.raw_decode(text, position)
+    queues.update((q["name"], q) for q in batch)
+    while position < len(text) and text[position].isspace():
+        position += 1
 limits = []
 for i in range(1, 11):
     q = queues["resort." + str(i)]
@@ -182,14 +188,19 @@ rabbit_samples() {
     done
 }
 
+# One sampler per broker k. Broker 1 keeps the old file name (rabbitmq-resources.log); the others get -2, -3.
+# The control pipe of broker k is file descriptor 7 (k=0), 21 or 22.
 start_rabbit_monitor() {
-    local fifo="$RESULT_DIR/.rabbit-monitor-control"
+    local k=$1 fd=7 metrics_host log=rabbitmq-resources.log
+    local fifo="$RESULT_DIR/.rabbit-monitor-control-$k"
+    metrics_host=${RABBIT_METRICS_HOST:-127.0.0.1}
+    if (( k > 0 )); then fd=$((20 + k)); metrics_host=${RABBIT_PRIVATE_IPS[k]}; log=rabbitmq-resources-$((k + 1)).log; fi
     mkfifo "$fifo"
-    ssh "${SSH_OPTS[@]}" "$RABBIT_HOST" "bash -c $(printf '%q' "$(declare -f rabbit_samples)
-        rabbit_samples $(printf '%q' "${RABBIT_METRICS_HOST:-127.0.0.1}") '$SAMPLE_SEC'")" \
-        < "$fifo" > "$RESULT_DIR/rabbitmq-resources.log" &
-    RABBIT_MONITOR_PID=$!
-    exec 7>"$fifo"
+    ssh "${SSH_OPTS[@]}" "${RABBIT_HOSTS[k]}" "bash -c $(printf '%q' "$(declare -f rabbit_samples)
+        rabbit_samples $(printf '%q' "$metrics_host") '$SAMPLE_SEC'")" \
+        < "$fifo" > "$RESULT_DIR/$log" &
+    RABBIT_MONITOR_PIDS+=($!)
+    eval "exec $fd>\"\$fifo\""
     unlink "$fifo"
 }
 
@@ -206,7 +217,7 @@ start_monitoring() {
     unlink "$fifo"
     monitor_credentials >&9
     if [[ $REDIS_ENABLED == true ]]; then start_redis_monitor; fi
-    start_rabbit_monitor
+    for ((k=0; k<${#RABBIT_HOSTS[@]}; k++)); do start_rabbit_monitor "$k"; done
     for ((attempt=0; attempt<SAMPLE_SEC+30; attempt++)); do
         kill -0 "$MONITOR_PID" 2>/dev/null || break
         # A header or one initial counter snapshot cannot establish a rate.
@@ -269,13 +280,16 @@ producer_snapshot() {
 }
 
 finish_monitoring() {
-    local failed=0 ip invocation stage inode bytes
+    local failed=0 ip invocation stage inode bytes k fd
     [[ $MONITOR_FINISHED == false ]] || return 0
-    if [[ -n $RABBIT_MONITOR_PID ]]; then
-        (printf 'stop\n' >&7) 2>/dev/null || :
-        exec 7>&-
-        wait "$RABBIT_MONITOR_PID" || echo 'RabbitMQ resource sampler exited early.' >> "$REPORT"
-        RABBIT_MONITOR_PID=''
+    if (( ${#RABBIT_MONITOR_PIDS[@]} )); then
+        for k in "${!RABBIT_MONITOR_PIDS[@]}"; do
+            fd=7; (( k == 0 )) || fd=$((20 + k))
+            eval "(printf 'stop\\n' >&$fd) 2>/dev/null" || :
+            eval "exec $fd>&-"
+            wait "${RABBIT_MONITOR_PIDS[k]}" || echo "RabbitMQ resource sampler $((k + 1)) exited early." >> "$REPORT"
+        done
+        RABBIT_MONITOR_PIDS=()
     fi
     if [[ -n $REDIS_MONITOR_PID ]]; then
         (printf 'stop\n' >&8) 2>/dev/null || failed=1

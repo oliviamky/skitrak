@@ -76,9 +76,10 @@ rabbit|redis) ;;
 *) echo "Usage: $0 [all|mongo|rabbit|redis]" >&2; exit 2 ;;
 esac
 if [[ ${1:-all} == rabbit || ${1:-all} == all ]]; then
+    for ((k=0; k<${#RABBIT_HOSTS[@]}; k++)); do   # every RabbitMQ broker
     printf 'RABBITMQ_DEFAULT_USER=%s\nRABBITMQ_DEFAULT_PASS=%s\n' "$RABBITMQ_USER" "$RABBITMQ_PASSWORD" |
-        remote "$RABBIT_HOST" "sudo -n sh -c 'umask 077; cat > /etc/skitrak-rabbit.env'"
-    remote "$RABBIT_HOST" sudo -n bash -s -- "$RABBIT_PRIVATE_IP" <<'RABBIT'
+        remote "${RABBIT_HOSTS[k]}" "sudo -n sh -c 'umask 077; cat > /etc/skitrak-rabbit.env'"
+    remote "${RABBIT_HOSTS[k]}" sudo -n bash -s -- "${RABBIT_PRIVATE_IPS[k]}" <<'RABBIT'
 set -euo pipefail
 dnf install -y docker
 systemctl enable --now docker
@@ -98,6 +99,7 @@ for cli in rabbitmqctl rabbitmq-plugins; do
 done
 docker exec "$name" rabbitmq-plugins enable rabbitmq_prometheus
 RABBIT
+    done
 fi
 if [[ ${1:-all} == redis || ${1:-all} == all ]]; then
     remote "$REDIS_SSH_HOST" 'sudo -n dnf install -y redis6'

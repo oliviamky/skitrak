@@ -4,6 +4,9 @@ set -euo pipefail
 
 POLICY_NAME="skitrak-resort-limits"
 QUEUE_PATTERN='^resort\.(10|[1-9])$'
+# Position of this broker when the resort queues are sharded (run once per broker: setup-rabbitmq.sh <index> <count>).
+BROKER_INDEX="${1:-0}"; BROKER_COUNT="${2:-1}"
+owns() { (( ($1 - 1) % BROKER_COUNT == BROKER_INDEX )); }
 
 POLICY='{
   "message-ttl": 3600000,
@@ -24,6 +27,7 @@ rabbitmqctl() { sudo -n rabbitmqctl "$@" </dev/null; }
 queues=$(rabbitmqctl -q list_queues -p / name messages_ready messages_unacknowledged)
 bindings=$(rabbitmqctl -q list_bindings -p / source_name destination_name routing_key)
 for i in {1..10}; do
+    owns "$i" || continue
     queue="resort.$i"
     for name in "$queue" "$queue.dlq"; do
         awk -v name="$name" '$1 == name && $2 == "0" && $3 == "0" {ok=1} END {exit !ok}' <<< "$queues" ||

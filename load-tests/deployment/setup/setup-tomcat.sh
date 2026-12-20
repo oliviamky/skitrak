@@ -42,4 +42,6 @@ sudo -n systemctl enable skitrak-tomcat
 sudo -n systemctl restart skitrak-tomcat
 curl --retry 15 --retry-delay 2 --retry-all-errors -fsS --max-time 5 http://127.0.0.1:8080/ski-servlet/health
 REMOTE
-ssh "${ssh_opts[@]}" "$RABBIT_HOST" 'bash -s' < "$dir/setup-rabbitmq.sh"
+for ((i=0; i<${#RABBIT_HOSTS[@]}; i++)); do
+    ssh "${ssh_opts[@]}" "${RABBIT_HOSTS[i]}" "bash -s -- $i ${#RABBIT_HOSTS[@]}" < "$dir/setup-rabbitmq.sh"
+done

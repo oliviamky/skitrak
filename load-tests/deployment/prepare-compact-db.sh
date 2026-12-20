@@ -12,7 +12,7 @@ source "$PROJECT_ROOT/load-tests/deployment/deploy-mongodb.sh"
 SSH_OPTS=(-i "$SSH_KEY" -o BatchMode=yes -o ConnectTimeout=10)
 SERVICE=skitrak-consumer.service
 check_queues_empty() {
-  ssh "${SSH_OPTS[@]}" "$RABBIT_HOST" 'sudo -n rabbitmqctl -q list_queues name messages_ready messages_unacknowledged' | awk '
+  rabbit_ssh 'sudo -n rabbitmqctl -q list_queues name messages_ready messages_unacknowledged' | awk '
     $1 ~ /^resort\.(10|[1-9])(\.dlq)?$/ {
       if (seen[$1]++ || $2 !~ /^[0-9]+$/ || $3 !~ /^[0-9]+$/ || $2!=0 || $3!=0) bad=1
       if ($1 ~ /\.dlq$/) dlq++; else resorts++

@@ -13,11 +13,13 @@ ssh_opts=(-nT -i "$SSH_KEY" -o IdentitiesOnly=yes -o BatchMode=yes
           -o ServerAliveInterval=10 -o ServerAliveCountMax=2)
 
 failed=0
-numbers=(1 2 3 4 5 6 7 8 9)
-if [[ ${SINGLE_INGEST:-false} == true ]]; then
-    numbers=(1 4 5 6)
-    [[ -z "$EC2_IP" || "$EC2_IP" == "$EC1_IP" ]] || numbers+=(2)
-fi
+# Check the fixed hosts (ingest 1, consumer, rabbitmq, mongodb, redis, client)
+# plus every extra ingest (EC3, EC8, EC9) and RabbitMQ broker (EC10, EC11) that has an IP set in cluster.local.env.
+numbers=(1 2 4 5 6 7)
+for extra in 3 8 9 10 11; do
+    variable="EC${extra}_IP"
+    [[ -z "${!variable:-}" ]] || numbers+=("$extra")
+done
 for number in "${numbers[@]}"; do
     variable="EC${number}_IP"
     ip="${!variable}"

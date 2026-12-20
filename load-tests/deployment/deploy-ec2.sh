@@ -23,7 +23,7 @@ verify_compact_db || { echo "ERROR: prepare the compact MongoDB schema before de
 
 # Avoid wiping JVM aggregation state while any resort messages remain.
 echo '[1/6] Checking RabbitMQ resort queues on EC4...'
-queue_status=$(ssh "${SSH_OPTS[@]}" "$RABBIT_HOST" \
+queue_status=$(rabbit_ssh \
   'sudo -n rabbitmqctl -q list_queues name messages_ready messages_unacknowledged' \
   | awk '$1 ~ /^resort\.(10|[1-9])$/ { ready += $2; unacked += $3; n++ }
          END { if (n != 10) exit 1; print ready, unacked }') || {

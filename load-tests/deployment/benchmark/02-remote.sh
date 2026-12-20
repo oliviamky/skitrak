@@ -3,7 +3,7 @@
 source "$PROJECT_ROOT/load-tests/deployment/monitor-benchmark.sh"
 
 ssh_consumer() { ssh "${SSH_OPTS[@]}" "$CONSUMER_HOST" "$@"; }
-ssh_broker() { ssh "${SSH_OPTS[@]}" "$RABBIT_HOST" "$@"; }
+ssh_broker() { rabbit_ssh "$@"; }   # every RabbitMQ broker, outputs concatenated
 ssh_client() {
     ssh "${SSH_OPTS[@]}" "$SSH_USER@$EC7_IP" "$@"
 }

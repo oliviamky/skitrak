@@ -31,7 +31,7 @@ fi
 
 TARGET_RPS="${TARGET_RPS:-0}"
 POST_RATE_LIMIT="${POST_RATE_LIMIT:-0}"
-OVERLOAD_ENABLED="${OVERLOAD_ENABLED:-true}"
+OVERLOAD_ENABLED="${OVERLOAD_ENABLED:-false}"
 OVERLOAD_GLOBAL_RPS="${OVERLOAD_GLOBAL_RPS:-10727}"
 OVERLOAD_POLL_SECONDS="${OVERLOAD_POLL_SECONDS:-2}"
 # This deployment is a disposable benchmark environment. Override with RESET_DB=false to preserve data.

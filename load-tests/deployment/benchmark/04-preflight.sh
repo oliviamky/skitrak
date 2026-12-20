@@ -72,6 +72,13 @@ MONGO_DATA_PATH=${MONGO_DATA_PATH:-/var/lib/mongo}
 [[ "$MIN_MONGO_FREE_KIB" =~ ^[1-9][0-9]*$ &&
    "$MONGO_DATA_PATH" =~ ^/[a-zA-Z0-9_./-]+$ ]] || fail_run "Invalid queue or disk threshold"
 printf 'MIN_MONGO_FREE_KIB=%s\n' "$MIN_MONGO_FREE_KIB" >> "$RESULT_DIR/config.txt"
+# Confirm every host is reachable first (also records new host keys after an IP change).
+bash "$PROJECT_ROOT/load-tests/deployment/ssh-all.sh" || fail_run 'SSH check failed for one or more instances (see ssh-all output above)'
+for _ip in "${RABBIT_PRIVATE_IPS[@]}"; do
+  [[ -n $_ip ]] || fail_run 'Every RabbitMQ broker needs a private IP: RABBIT_PRIVATE_IP, RABBIT2_PRIVATE_IP, RABBIT3_PRIVATE_IP'
+done
+[[ -z $EC11_IP || -n $EC10_IP ]] || fail_run 'EC11_IP is set but EC10_IP is not: brokers must be filled in order'
+echo "RabbitMQ brokers: $RABBITMQ_HOSTS"
 ssh_consumer 'mkdir /tmp/skitrak-benchmark.lock' || fail_run 'Cannot acquire cluster benchmark lock'
 LOCK_HELD=true
 
