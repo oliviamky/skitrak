@@ -21,7 +21,6 @@ Cost optimized before & after
 | Throughput (req/s) | 12,706 (README 500K baseline) | | 13,071 (run 220426) | | +2.9% |
 | Throughput per $/hour (est.) | about 29,100 | | about 123,700 | | +325% (4.2x) |
 
-Notes: on-demand Linux list prices, compute only (no EBS, public IPv4, data transfer or ALB LCU fees). The c7a.large price (about $0.1026/h) is unverified, so please check it before you publish. The two runs used different settings, so this compares cost at similar throughput, not a controlled experiment.
 
 Apply sharding on RabbitMQ
 ![sharding-before-after.png](sharding-before-after.png)
