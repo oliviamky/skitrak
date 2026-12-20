@@ -18,9 +18,7 @@ public class MetricsClient {
         }
 
         String mode = args.length == 4 ? args[3] : "raw";
-        if (!"raw".equals(mode)
-                && !"preaggregated".equals(mode)
-                && !"snapshot".equals(mode)
+        if (!"raw".equals(mode) && !"preaggregated".equals(mode) && !"snapshot".equals(mode)
                 && !"redis".equals(mode) && !"buckets".equals(mode)) {
             throw new IllegalArgumentException("Invalid analytics mode");
         }
@@ -78,50 +76,21 @@ public class MetricsClient {
                 JsonObject sources =
                         json.getAsJsonObject("analyticsQuerySources");
 
-                String[] fields = {
-                        "activeSkiers",
-                        "mostActiveSkiers",
-                        "swipesPerSecond",
-                        "swipesPerMinute",
-                        "mostActiveResorts",
-                        "participationPatterns"
-                };
-
+                String[] fields = {"activeSkiers", "mostActiveSkiers", "swipesPerSecond", "swipesPerMinute",
+                        "mostActiveResorts", "participationPatterns"};
                 requireFields(sources, fields);
-
                 String generation = null;
-
                 for (String field : fields) {
-
-                    JsonObject source =
-                            sources.getAsJsonObject(field);
-
-                    requireFields(
-                            source,
-                            "source",
-                            "generation"
-                    );
-
-                    if (!"redis_buckets".equals(
-                            source.get("source").getAsString())) {
-
-                        throw new IllegalStateException(
-                                "Redis bucket test fell back: " + field
-                        );
+                    JsonObject source = sources.getAsJsonObject(field);
+                    requireFields(source, "source", "generation");
+                    if (!"redis_buckets".equals(source.get("source").getAsString())) {
+                        throw new IllegalStateException("Redis bucket test fell back: " + field);
                     }
-
-                    String current =
-                            source.get("generation").getAsString();
-
+                    String current = source.get("generation").getAsString();
                     if (generation == null) {
-
                         generation = current;
-
                     } else if (!generation.equals(current)) {
-
-                        throw new IllegalStateException(
-                                "Mixed bucket generations"
-                        );
+                        throw new IllegalStateException("Mixed bucket generations");
                     }
                 }
             }

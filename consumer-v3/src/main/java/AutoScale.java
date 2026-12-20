@@ -5,6 +5,7 @@ import util.JvmResources;
 
 import java.io.IOException;
 import java.lang.management.ManagementFactory;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -25,7 +26,7 @@ public class AutoScale implements AutoCloseable {
     private static final long MONITOR_INTERVAL_SECONDS = 5;
     private static final long COOLDOWN_MS = 30000;
     private final ConsumerPool consumerPool;
-    private final Channel monitorChannel;
+    private final List<Channel> monitorChannels;   // one per broker, same order as RabbitBrokers.hosts()
     private final OperatingSystemMXBean osBean = (OperatingSystemMXBean) ManagementFactory.getOperatingSystemMXBean();
     private final long expectedSwipes = Long.parseLong(System.getenv().getOrDefault("EXPECTED_SWIPES", "0"));
     private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
@@ -46,9 +47,9 @@ public class AutoScale implements AutoCloseable {
     private int idleChecks = 0;
     private final AtomicBoolean summaryPrinted = new AtomicBoolean(false);
 
-    public AutoScale(ConsumerPool consumerPool, Channel monitorChannel) {
+    public AutoScale(ConsumerPool consumerPool, List<Channel> monitorChannels) {
         this.consumerPool = consumerPool;
-        this.monitorChannel = monitorChannel;
+        this.monitorChannels = monitorChannels;
     }
 
     public void start() {
@@ -153,11 +154,12 @@ public class AutoScale implements AutoCloseable {
     }
 
     private long getTotalQueueDepth() throws IOException {
-        if (monitorChannel == null || !monitorChannel.isOpen()) {
-            throw new IOException("Monitoring channel unavailable");
-        }
         long total = 0;
         for (int resortId = 1; resortId <= RESORT_COUNT; resortId++) {
+            Channel monitorChannel = monitorChannels.get(RabbitBrokers.brokerFor(resortId, monitorChannels.size()));
+            if (!monitorChannel.isOpen()) {
+                throw new IOException("Monitoring channel unavailable");
+            }
             total += monitorChannel.queueDeclarePassive("resort." + resortId).getMessageCount();
         }
         return total;

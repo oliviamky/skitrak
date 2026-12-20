@@ -9,6 +9,7 @@ import com.rabbitmq.client.impl.recovery.AutorecoveringChannel;
 import util.TimeMetric;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -28,6 +29,8 @@ import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 // Required: pool and reuse channels — do NOT open one per publish.
+// One ChannelPool talks to ONE broker and owns the queues of the resorts it is given;
+// ShardedChannelPool puts several of these side by side. Each pool has its own in-flight window.
 public class ChannelPool implements AutoCloseable{
     //Global channel pool
     private static final String EXCHANGE_NAME = "skitrak.exchange";
@@ -40,6 +43,8 @@ public class ChannelPool implements AutoCloseable{
     private final int channelCount;
     private final BlockingQueue<PublisherSlot> pool;
     private final Connection connection;
+    private final String label;
+    private final List<Integer> resorts;
 
     private static final Logger LOG = Logger.getLogger(ChannelPool.class.getName());
     private final TimeMetric borrowWait = new TimeMetric();
@@ -60,13 +65,19 @@ public class ChannelPool implements AutoCloseable{
         return thread;
     });
 
+    /** One broker (the primary host) that owns every resort, as before sharding. */
     public ChannelPool() throws Exception{
-        this(connectionFactory());
+        this(RabbitBrokers.primaryHost(), RabbitBrokers.resortsOf(0, 1));
     }
 
-    private static ConnectionFactory connectionFactory() {
+    /** One broker at {@code host} that owns only the queues of {@code resorts}. */
+    public ChannelPool(String host, List<Integer> resorts) throws Exception {
+        this(connectionFactory(host), POOL_COUNT, host, resorts);
+    }
+
+    private static ConnectionFactory connectionFactory(String host) {
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(System.getProperty("rabbitmq.host", "localhost"));
+        factory.setHost(host);
         factory.setPort(5672);
         factory.setUsername(System.getenv().getOrDefault("RABBITMQ_USER", "guest"));
         factory.setPassword(System.getenv().getOrDefault("RABBITMQ_PASSWORD", "guest"));
@@ -82,6 +93,13 @@ public class ChannelPool implements AutoCloseable{
     }
 
     public ChannelPool(ConnectionFactory factory, int channelCount) throws Exception {
+        this(factory, channelCount, factory.getHost(), RabbitBrokers.resortsOf(0, 1));
+    }
+
+    public ChannelPool(ConnectionFactory factory, int channelCount, String label, List<Integer> resorts)
+            throws Exception {
+        this.label = label;
+        this.resorts = resorts;
         this.channelCount = channelCount;
         this.pool = new ArrayBlockingQueue<>(channelCount);
         this.channelPeaks = new AtomicIntegerArray(channelCount);
@@ -114,8 +132,8 @@ public class ChannelPool implements AutoCloseable{
     private void init() throws Exception {
         try(Channel setupChannel = connection.createChannel()){
             setupChannel.exchangeDeclare(EXCHANGE_NAME, "topic", true);
-            DeadLetterQueue.setup(setupChannel);
-            for (int i = 1; i <= 10; i++) {
+            DeadLetterQueue.setup(setupChannel, resorts);
+            for (int i : resorts) {
                 String routingKey = "resort." + i;
                 setupChannel.queueDeclare(routingKey, true, false, false, null);
                 setupChannel.queueBind(routingKey, EXCHANGE_NAME, routingKey);
@@ -332,7 +350,7 @@ public class ChannelPool implements AutoCloseable{
     }
 
     public String metricsSummary() {
-        return "PUBLISHER_METRICS acks=" + acks.sum() + " nacks=" + nacks.sum() + " timeouts=" + timeouts.sum()
+        return "PUBLISHER_METRICS broker=" + label + " acks=" + acks.sum() + " nacks=" + nacks.sum() + " timeouts=" + timeouts.sum()
                 + " publishFailures=" + failures.sum() + " inFlight=" + inFlight.get() + " peakInFlight=" + peakInFlight.get()
                 + " availablePermits=" + window.availablePermits() + " availableSlots=" + pool.size()
                 + " peakInFlightByChannel=" + channelPeaks

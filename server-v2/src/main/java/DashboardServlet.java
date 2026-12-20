@@ -30,7 +30,7 @@ public final class DashboardServlet extends HttpServlet {
 
     private Document loadLive(Instant start, Instant end) {
         MongoDatabase db = MongoDB.database(getServletContext());
-        Reader reader = new MaterializedAnalytics(db).reader(start, end, DashboardSnapshots.TOP_N, false, false);
+        Reader reader = new Reader(new SwipeQueries(db), start, end, DashboardSnapshots.TOP_N);
         if (buckets != null) reader.enableBuckets(buckets, db);
         return new Document("activeSkiers", reader.activeSkiers()).append("swipesPerSecond", reader.swipeRate("second"))
                 .append("swipesPerMinute", reader.swipeRate("minute")).append("mostActiveSkiers", reader.mostActiveSkiers())

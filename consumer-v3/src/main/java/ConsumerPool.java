@@ -42,8 +42,9 @@ public class ConsumerPool implements AutoCloseable {
     private final LongAdder rejectedAggregations = new LongAdder();
 
     private final List<Channel> channels = new ArrayList<>();
-    private Channel monitorChannel;
-    private Connection connection;
+    // One connection (and one monitor channel) per RabbitMQ broker; a resort's queue lives on broker (resort - 1) % N.
+    private final List<Connection> connections = new ArrayList<>();
+    private final List<Channel> monitorChannels = new ArrayList<>();
     private AutoScale autoScale;
     private AsyncLeaderboardBroadcast leaderboardPublisher;
 
@@ -210,25 +211,29 @@ public class ConsumerPool implements AutoCloseable {
                 if (!DYNAMIC_SCALING) {
                     consumerPool.prestartAllCoreThreads();
                 }
-                this.connection = factory.newConnection(consumerPool);
-                if (connection instanceof Recoverable) {
-                    Recoverable recoverable = (Recoverable) connection;
-                    recoverable.addRecoveryListener(new RecoveryListener() {
-                        @Override
-                        public void handleRecoveryStarted(Recoverable r) {
-                            long count = recoveryStarted.incrementAndGet();
-                            logger.info("CONSUMER_RECOVERY_STARTED count=" + count);
-                        }
-                        @Override
-                        public void handleRecovery(Recoverable r) {
-                            long count = recoveryCompleted.incrementAndGet();
-                            logger.info("CONSUMER_RECOVERY_COMPLETED count=" + count);
-                        }
-                    });
+                for (String host : RabbitBrokers.hosts()) {
+                    factory.setHost(host);
+                    Connection connection = factory.newConnection(consumerPool);
+                    connections.add(connection);
+                    if (connection instanceof Recoverable) {
+                        Recoverable recoverable = (Recoverable) connection;
+                        recoverable.addRecoveryListener(new RecoveryListener() {
+                            @Override
+                            public void handleRecoveryStarted(Recoverable r) {
+                                long count = recoveryStarted.incrementAndGet();
+                                logger.info("CONSUMER_RECOVERY_STARTED broker=" + host + " count=" + count);
+                            }
+                            @Override
+                            public void handleRecovery(Recoverable r) {
+                                long count = recoveryCompleted.incrementAndGet();
+                                logger.info("CONSUMER_RECOVERY_COMPLETED broker=" + host + " count=" + count);
+                            }
+                        });
+                    }
                 }
                 leaderboardPublisher = new AsyncLeaderboardBroadcast(BROADCAST_CHANNEL_COUNT);
                 for (int i = 0; i < RESORT_COUNT; i++) {
-                    Channel channel = connection.createChannel();
+                    Channel channel = connections.get(RabbitBrokers.brokerFor(i + 1, connections.size())).createChannel();
                     channel.basicQos(prefetchCount);
                     channels.add(channel);
                 }
@@ -359,9 +364,11 @@ public class ConsumerPool implements AutoCloseable {
                         }
                     }, ACK_FLUSH_MS, ACK_FLUSH_MS, TimeUnit.MILLISECONDS);
                 }
-                monitorChannel = connection.createChannel();
+                for (Connection connection : connections) {
+                    monitorChannels.add(connection.createChannel());
+                }
                 started.set(true);
-                autoScale = new AutoScale(this, monitorChannel);
+                autoScale = new AutoScale(this, monitorChannels);
                 autoScale.start();
                 leaderboardScheduler.scheduleWithFixedDelay(
                         this::refreshLeaderboards,
@@ -714,24 +721,27 @@ public class ConsumerPool implements AutoCloseable {
                 }
             }
         }
-        if (monitorChannel != null) {
+        for (Channel monitorChannel : monitorChannels) {
             try {
                 monitorChannel.close();
             } catch (Exception e) {
                 logger.log(Level.WARNING, "Monitor close failed", e);
-                monitorChannel.abort();
+                try {
+                    monitorChannel.abort();
+                } catch (Exception ignored) {
+                }
             }
-            monitorChannel = null;
         }
-        if (connection != null) {
+        monitorChannels.clear();
+        for (Connection connection : connections) {
             try {
                 connection.close();
             } catch (Exception e) {
                 logger.log(Level.WARNING, "Connection close failed", e);
                 connection.abort();
             }
-            connection = null;
         }
+        connections.clear();
         consumerPool.shutdown();
         boolean terminated = false;
         boolean forcedShutdown = false;
@@ -800,7 +810,6 @@ public class ConsumerPool implements AutoCloseable {
 
     public static void main(String[] args) throws Exception {
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(System.getProperty("rabbitmq.host", "localhost"));
         factory.setPort(5672);
         factory.setUsername(System.getenv().getOrDefault("RABBITMQ_USER", "guest"));
         factory.setPassword(System.getenv().getOrDefault("RABBITMQ_PASSWORD", "guest"));

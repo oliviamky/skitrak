@@ -19,40 +19,12 @@ public class SkierNode {
         return skierId;
     }
 
-    public void setSkierId(String skierId) {
-        this.skierId = skierId;
-    }
-
-    public SkierNode getNext() {
-        return next;
-    }
-
-    public void setNext(SkierNode next) {
-        this.next = next;
-    }
-
-    public SkierNode getPrev() {
-        return prev;
-    }
-
-    public void setPrev(SkierNode prev) {
-        this.prev = prev;
-    }
-
     public String getResortId() {
         return resortId;
     }
 
-    public void setResortId(String resortId) {
-        this.resortId = resortId;
-    }
-
     public String getDayId() {
         return dayId;
-    }
-
-    public void setDayId(String dayId) {
-        this.dayId = dayId;
     }
 
     public long getTotalVertical() {
@@ -63,7 +35,4 @@ public class SkierNode {
         this.totalVertical = totalVertical;
     }
 
-    public void addTotalVertical(long vertical){
-        this.totalVertical += vertical;
-    }
 }

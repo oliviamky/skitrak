@@ -30,7 +30,7 @@ public class LeaderboardSubscriber implements AutoCloseable{
     public LeaderboardSubscriber() throws IOException, TimeoutException {
         String queueName = SERVER_NAME + SERVER_ID;
         ConnectionFactory factory = new ConnectionFactory();
-        factory.setHost(System.getProperty("rabbitmq.host", "localhost"));
+        factory.setHost(RabbitBrokers.primaryHost());
         factory.setPort(5672);
         factory.setUsername(System.getenv().getOrDefault("RABBITMQ_USER", "guest"));
         factory.setPassword(System.getenv().getOrDefault("RABBITMQ_PASSWORD", "guest"));

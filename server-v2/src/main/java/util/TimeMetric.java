@@ -50,10 +50,6 @@ public class TimeMetric {
         throw new IllegalStateException("Histogram count mismatch");
     }
 
-    public String summary(String name) {
-        return summaryWithLabel("CONSUMER_TIMING_" + name);
-    }
-
     public synchronized String summaryWithLabel(String name) {
         if (count == 0) {
             return String.format(Locale.US, "%s samples=0", name);

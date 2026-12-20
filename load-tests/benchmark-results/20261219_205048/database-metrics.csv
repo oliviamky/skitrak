@@ -1,0 +1,46 @@
+metric,scope,unit,mean,peak,peakIntervalMean,waitCount,note,totalAcquisitions,totalWaitMicros,contentionPct,averageWaitMicrosPerAcquisition,averageWaitMicrosPerContendedAcquisition,peakIntervalWaitMicros,status
+MongoDB server-side active connections,connections.active,connections,5.09375,6.0,,,32/32 samples,,,,,,,
+Queries/sec,opcounters.query,queries/s,0.10539490152163891,1.7914012738853504,,,31 intervals,,,,,,,
+Read commands/sec,metrics.commands,commands/s,0.10539490152163891,1.7914012738853504,,,"find + aggregate + count + distinct, may overlap Queries/sec",,,,,,,
+Write operations/sec,opcounters.insert + update + delete,ops/s,3293.8936828930905,8376.545672118069,,,"Server operations received, including failures",,,,,,,
+Persisted swipes/sec,Consumer persistedDeliveries,swipes/s,2828.566256335988,8598.788352550322,,,"Successful deliveries over writer sampling window, including duplicate-key (already persisted) deliveries",,,,,,,
+Database lock wait time,Collection.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Collection.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Collection.r,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Collection.w,us/wait,,,,0,No waits; per-contended-acquisition average undefined,1054,0,0.0,0.0,,0,ok
+Database lock wait time,Database.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Database.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Database.r,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Database.w,us/wait,,,,0,No waits; per-contended-acquisition average undefined,1054,0,0.0,0.0,,0,ok
+Database lock wait time,Global.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Global.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Global.r,us/wait,,,,0,No waits; per-contended-acquisition average undefined,575,0,0.0,0.0,,0,ok
+Database lock wait time,Global.w,us/wait,,,,0,No waits; per-contended-acquisition average undefined,1209,0,0.0,0.0,,0,ok
+Database lock wait time,MultiDocumentTransactionsBarrier.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,MultiDocumentTransactionsBarrier.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,MultiDocumentTransactionsBarrier.r,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,MultiDocumentTransactionsBarrier.w,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Mutex.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Mutex.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Mutex.r,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,Mutex.w,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,ReplicationStateTransition.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,ReplicationStateTransition.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,ReplicationStateTransition.r,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,ReplicationStateTransition.w,us/wait,,,,0,No waits; per-contended-acquisition average undefined,1205,0,0.0,0.0,,0,ok
+Database lock wait time,oplog.R,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,oplog.W,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,oplog.r,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+Database lock wait time,oplog.w,us/wait,,,,0,No acquisitions or waits; rates and averages undefined,0,0,,,,0,ok
+WiredTiger internal lock wait time,wiredTiger.lock,us,,,,,No internal lock wait timers in raw samples,,,,,,,not_collected
+WiredTiger cache-hit estimate,wiredTiger.cache,%,99.99740830219763,100.0,,,"21 valid intervals, weighted by page requests",,,,,,,
+MongoDB CPU,mongod,%,9.986199399021116,82.863,,,100% per CPU core,,,,,,,
+MongoDB memory,mongod RSS,MiB,293.11572265625,331.86328125,,,,,,,,,,
+Disk I/O,nvme0n1 r/s,IOPS,27.452,633.33,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 rkB/s,KiB/s,1029.8623333333335,24566.87,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 r_await,ms,0.7060589392393997,1.0,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 w/s,IOPS,34.64333333333333,111.8,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 wkB/s,KiB/s,783.7343333333334,3029.6,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 w_await,ms,1.064574232656596,2.66,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 aqu-sz,requests,0.05566666666666668,0.49,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,
+Disk I/O,nvme0n1 %util,%,3.0716666666666668,23.75,,,"vol-0648ba23622dabd25, 30 samples",,,,,,,

@@ -82,19 +82,6 @@ final class CompactUuidSet {
         return size.get();
     }
 
-    // Primitive array payload size, excluding object headers.
-    long arrayBytes() {
-        long n = 0;
-
-        for (Shard s : shards) {
-            synchronized (s) {
-                n += 17L * s.used.length;
-            }
-        }
-
-        return n;
-    }
-
     private static final class Shard {
 
         long[] high = new long[16];

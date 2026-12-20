@@ -17,8 +17,4 @@ public class RequestStats {
     public static long getPostCount() {
         return postRequests.get();
     }
-    public static String getStats() {
-        return String.format("GET: %d, POST: %d, Total: %d",
-                getGetCount(), getPostCount(), getGetCount() + getPostCount());
-    }
 }

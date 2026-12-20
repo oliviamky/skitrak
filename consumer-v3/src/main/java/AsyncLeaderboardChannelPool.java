@@ -68,7 +68,7 @@ public final class AsyncLeaderboardChannelPool implements AutoCloseable {
     public AsyncLeaderboardChannelPool(int poolSize) throws IOException, TimeoutException {
         if (poolSize < 1) throw new IllegalArgumentException("poolSize must be positive");
         ConnectionFactory f = new ConnectionFactory();
-        f.setHost(System.getProperty("rabbitmq.host", "localhost"));
+        f.setHost(RabbitBrokers.primaryHost());   // leaderboard fanout lives on the first broker
         f.setPort(5672);
         f.setUsername(System.getenv().getOrDefault("RABBITMQ_USER", "guest"));
         f.setPassword(System.getenv().getOrDefault("RABBITMQ_PASSWORD", "guest"));

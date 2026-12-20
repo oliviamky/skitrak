@@ -169,7 +169,6 @@ final class RedisBuckets implements AutoCloseable {
 
     void addBatch(List<Document> docs) {
         if (!valid || docs.isEmpty()) return;
-
         try (Jedis j = pool.getResource()) {
             if (!runId.equals(j.get(namespace + "alive"))) {
                 throw new IllegalStateException("Redis generation lost");
@@ -203,11 +202,9 @@ final class RedisBuckets implements AutoCloseable {
                                 Long.toString(Math.floorDiv(ts, 60_000L)), Long.toString(Math.floorDiv(ts, 300_000L)),
                                 Long.toString(vertical), resort, resort + ":" + day + ":" + ((time - 1) / 60));
                     }
-
                     results.add(p.eval(UPDATE, Collections.singletonList(namespace), args));
                     sizes.add(to - from);
                 }
-
                 p.sync();
                 for (int i = 0; i < results.size(); i++) {
                     Object result = results.get(i).get();

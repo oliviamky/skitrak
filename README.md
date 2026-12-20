@@ -1,6 +1,40 @@
 # Distributed System Project : Skitrak 
 ### Persistence, Stats, and Analytics
 
+## Dec, 20, 2026 Optimization
+Apply sharding on RabbitMQ
+![sharding-before-after.png](sharding-before-after.png)
+### Deployment
+| Role | Count | Instance type |
+|---|---|---|
+| Client (load generator, 256 threads) | 1 | t3.micro* |
+| ALB (sticky, health `/ski-servlet/health`) | 1 | - |
+| Ingest (Tomcat 9, servlet async) | 2 | t3.micro* |
+| RabbitMQ 4.2 (Docker) | 1 -> 2 | t3.micro* (broker 2: same family, check console) |
+| Consumer (10 threads) | 1 | t3.micro* |
+| MongoDB 8.0 | 1 | t3.micro* |
+| Redis | 1 | t3.micro* |
+\* t3.micro = 2 vCPU burstable, 1 GiB. Confirmed for the original 6 instances earlier; broker 2 was launched manually, verify in the EC2 console.
+
+### Settings (all runs)
+500,000 swipes, CLIENT_THREADS=256, CONSUMER_THREADS=10, PREFETCH_COUNT=1000, CHANNEL_POOL_SIZE=128,
+BATCH_ACK_SIZE=50, DB_BATCH_SIZE=500, DB_FLUSH_MS=500, DB_WRITER_THREADS=4, REDIS_PROJECTION_THREADS=2,
+MONGO_MAX_POOL_SIZE=10, TARGET_RPS=0, POST_RATE_LIMIT=0, OVERLOAD_ENABLED=false, RESET_DB=true.
+(Run 203932 used DB_BATCH_SIZE=1000.) Sharding: resort i -> broker (i-1) % N.
+
+### Results
+| | 1 ingest, 1 RabbitMQ (205048) | 2 ingest, 1 RabbitMQ (203932) | 2 ingest, 2 RabbitMQ (220426) |
+|---|---|---|---|
+| Throughput mean (req/s) | 7,820 | 7,233 | 13,071 |
+| DB write rate (events/s) | 7,001 | 6,713 | 11,308 |
+| RabbitMQ CPU mean (% of 1 vCPU) | 90.2 | 90.1 | 59.9 / 57.0 |
+| RabbitMQ CPU peak | 205 | 213 | 194 / 194 |
+| Ingest CPU mean | 60.7 (one server) | 41.8 / 41.9 | 40.5 / 42.3 |
+| Consumer CPU mean (process / host) | 27 / 15 | 26 / 15 | 31 / 17 |
+| Client CPU mean | 74 | 73 | 120 (peak 175) |
+| Consumer lag mean | 23.8 ms | 25.0 ms | 23.7 ms |
+| Consumer lag >=100 ms | 2.3% | 2.0% | 4.0% |
+| Failures / lost | 0 | 0 | 0 (500,000 persisted) |
 ## Dec, 19, 2026 Optimization
 Converting MongoDB from upsert to insertMany on one server t3.micro
 ![upsert-vs-insertmany.png](upsert-vs-insertmany.png)

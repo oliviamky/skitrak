@@ -346,7 +346,6 @@ final class MongoBatchWriter {
                     && writer.awaitTermination(deadline - System.nanoTime(), TimeUnit.NANOSECONDS)) {
                 return !workerFailed;
             }
-
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }

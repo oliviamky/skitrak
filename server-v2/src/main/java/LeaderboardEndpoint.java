@@ -4,6 +4,8 @@ import javax.websocket.server.ServerEndpoint;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -34,6 +36,13 @@ public class LeaderboardEndpoint {
         }
     }
 
+    private static final class Sender {
+        final AtomicBoolean sending = new AtomicBoolean();
+        final AtomicReference<String> pending = new AtomicReference<>();
+    }
+
+    private static final String SENDER_KEY = "leaderboardSender";
+
     public static void broadcast(String resortId, String json) {
         Set<Session> sessions = subscribers.get(resortId);
         if (sessions == null || sessions.isEmpty()) return;
@@ -42,16 +51,39 @@ public class LeaderboardEndpoint {
                 removeSession(resortId, session);
                 continue;
             }
+            Sender sender = (Sender) session.getUserProperties().computeIfAbsent(SENDER_KEY, k -> new Sender());
+            sender.pending.set(json);
+            drain(resortId, session, sender);
+        }
+    }
+
+    private static void drain(String resortId, Session session, Sender sender) {
+        while (sender.pending.get() != null) {
+            if (!sender.sending.compareAndSet(false, true)) return;
+            String next = sender.pending.getAndSet(null);
+            if (next == null) {
+                sender.sending.set(false);
+                continue;
+            }
             try {
-                session.getAsyncRemote().sendText(json, result -> {
+                session.getAsyncRemote().sendText(next, result -> {
+                    sender.sending.set(false);
                     if (!result.isOK()) {
                         logger.log(Level.WARNING, "Failed to send leaderboard", result.getException());
                         removeSession(resortId, session);
+                        return;
                     }
+                    drain(resortId, session, sender);
                 });
+                return;
             } catch (RuntimeException e) {
-                logger.log(Level.WARNING, "Failed to enqueue WebSocket message", e);
-                removeSession(resortId, session);
+                sender.sending.set(false);
+                if (!session.isOpen()) {
+                    removeSession(resortId, session);
+                } else {
+                    logger.log(Level.WARNING, "Failed to enqueue WebSocket message", e);
+                }
+                return;
             }
         }
     }

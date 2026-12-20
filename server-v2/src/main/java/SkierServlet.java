@@ -43,7 +43,7 @@ public class SkierServlet extends HttpServlet {
     private static final int[] liftVertical = {-1, 167, 74, 344, 273, 383, 397, 104, 88, 288, 183,
             204, 214, 222, 104, 364, 357, 213, 336, 173, 223, 267, 315, 250, 200, 368, 181, 223, 88, 138, 99,
             262, 213, 70, 125, 340, 63, 296, 103, 374, 269};
-    private ChannelPool channelPool;
+    private ShardedChannelPool channelPool;
     private QueuePressureMonitor queuePressureMonitor;
     private static final int POST_RATE_LIMIT = Integer.parseInt(System.getenv().getOrDefault("POST_RATE_LIMIT", "0"));
     private static long windowStartNs = System.nanoTime();
@@ -78,7 +78,7 @@ public class SkierServlet extends HttpServlet {
     @Override
     public void init() throws ServletException{
         try{
-            channelPool = new ChannelPool();
+            channelPool = new ShardedChannelPool();
             queuePressureMonitor = QueuePressureMonitor.startFromEnv();
         } catch (Exception e) {
             if (channelPool != null) channelPool.close();
@@ -91,7 +91,7 @@ public class SkierServlet extends HttpServlet {
         if (queuePressureMonitor != null) {
             queuePressureMonitor.close();
         }
-        ChannelPool pool = channelPool;
+        ShardedChannelPool pool = channelPool;
         channelPool = null;
 
         if (pool != null) {

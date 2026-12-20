@@ -15,22 +15,17 @@ import util.Redis;
 import com.mongodb.client.MongoDatabase;
 
 public class MetricsServlet extends HttpServlet {
-    private Redis redis;
     private RedisWindow buckets;
     private boolean redisConfigured;
 
     @Override
     public void init() {
         redisConfigured = Redis.enabled();
-        redis = Redis.open();
         if (Boolean.parseBoolean(System.getenv().getOrDefault("REDIS_BUCKETS_ENABLED", "false"))) buckets = new RedisWindow();
     }
 
     @Override
     public void destroy() {
-        if (redis != null) {
-            redis.close();
-        }
         if (buckets != null) buckets.close();
     }
 
@@ -69,8 +64,7 @@ public class MetricsServlet extends HttpServlet {
             end = Instant.parse(required(req, "endTime"));
             analyticsMode = req.getParameter("analyticsMode") == null ? (buckets == null ? "raw" : "buckets") : req.getParameter("analyticsMode");
 
-            if (!"raw".equals(analyticsMode) && !"preaggregated".equals(analyticsMode) && !"snapshot".equals(analyticsMode)
-                    && !"redis".equals(analyticsMode) && !"buckets".equals(analyticsMode)) {
+            if (!"raw".equals(analyticsMode) && !"buckets".equals(analyticsMode)) {
                 throw new IllegalArgumentException("Invalid analyticsMode");
             }
             start.toEpochMilli();
@@ -88,11 +82,7 @@ public class MetricsServlet extends HttpServlet {
         try {
             MongoDatabase db = MongoDB.database(getServletContext());
             SwipeQueries q = new SwipeQueries(db);
-            Reader reader = new MaterializedAnalytics(db).reader(start, end, topN, !"raw".equals(analyticsMode) && !"buckets".equals(analyticsMode),
-                    "snapshot".equals(analyticsMode) || "redis".equals(analyticsMode));
-            if ("redis".equals(analyticsMode)) {
-                reader.enableRedis(redis, redisConfigured);
-            }
+            Reader reader = new Reader(new SwipeQueries(db), start, end, topN);
             if ("buckets".equals(analyticsMode)) reader.enableBuckets(buckets, db);
             QueryLog queries = new QueryLog(requestId, analyticsMode, reader);
             Document core = new Document("skierStats",
@@ -120,11 +110,6 @@ public class MetricsServlet extends HttpServlet {
                     .append("analyticsMode", analyticsMode)
                     .append("cacheStatus", reader.cacheStatus())
                     .append("analyticsQuerySources", reader.sources());
-
-            if (!"raw".equals(analyticsMode)) {
-                response.append(
-                        "cacheReadStats", reader.cacheReadStats());
-            }
 
             res.getWriter().write(response.toJson());
         } catch (MongoException | IllegalStateException e) {
@@ -183,8 +168,6 @@ public class MetricsServlet extends HttpServlet {
                 String fallback = "none";
                 if (source != null && !"raw".equals(mode)) {
                     if ("raw".equals(source.getString("source"))) fallback = source.getString("reason");
-                    else if ("redis".equals(mode) && "materialized".equals(source.getString("source")))
-                        fallback = reader.cacheStatus();
                 }
                 if (!success || !"none".equals(fallback)) {
                     log((success ? "METRICS_QUERY_FALLBACK" : "METRICS_QUERY_FAILED") + " requestId=" + requestId

@@ -28,10 +28,6 @@ public class QueueMessage {
         return eventId;
     }
 
-    public void setEventID(String eventID) {
-        this.eventId = eventID;
-    }
-
     public String getResortID() {
         return resortID;
     }
@@ -60,10 +56,6 @@ public class QueueMessage {
         return vertical;
     }
 
-    public void setVertical(int vertical) {
-        this.vertical = vertical;
-    }
-
     public int getTime() {
         return time;
     }
@@ -74,10 +66,6 @@ public class QueueMessage {
 
     public String getTimestamp() {
         return timestamp;
-    }
-
-    public void setTimestamp(String timestamp) {
-        this.timestamp = timestamp;
     }
 
     public String getSkierID() {
@@ -92,16 +80,6 @@ public class QueueMessage {
         return serverId;
     }
 
-    public void setServerID(String serverID) {
-        this.serverId = serverID;
-    }
-
     //todo: for testing only, will removed or modified
     private int sequenceNumber;
-    public int getSequenceNumber() {
-        return sequenceNumber;
-    }
-    public void setSequenceNumber(int sequenceNumber) {
-        this.sequenceNumber = sequenceNumber;
-    }
 }

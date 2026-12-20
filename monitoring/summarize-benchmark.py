@@ -620,27 +620,39 @@ def service_resources(root, config):
                 sample["httpPoolUtilizationPct"] = 100 * usage
             client.append(sample)
 
-    rabbit = []
-    for line in lines(root / "rabbitmq-resources.log"):
-        if "RABBITMQ_RESOURCES " in line:
-            sample = values(line.split("RABBITMQ_RESOURCES ", 1)[1])
-            if "deliveredManual" in sample and "deliveredAuto" in sample:
-                sample["delivered"] = sample["deliveredManual"] + sample["deliveredAuto"]
-            rabbit.append(sample)
+    # Broker 1 writes rabbitmq-resources.log; extra sharded brokers write rabbitmq-resources-2.log, -3.log, ...
+    rabbit_sets = {}
+    for suffix in ("",) + tuple(f"-{n}" for n in range(2, 10)):
+        log = root / f"rabbitmq-resources{suffix}.log"
+        if suffix and not log.exists():
+            continue
+        rabbit = []
+        for line in lines(log):
+            if "RABBITMQ_RESOURCES " in line:
+                sample = values(line.split("RABBITMQ_RESOURCES ", 1)[1])
+                if "deliveredManual" in sample and "deliveredAuto" in sample:
+                    sample["delivered"] = sample["deliveredManual"] + sample["deliveredAuto"]
+                rabbit.append(sample)
+        rabbit_sets[suffix] = rabbit
 
-    return dict(ingest=ingest,
+    extra = {f"rabbitmq{suffix}": service_table(root, f"rabbitmq-resources{suffix}.csv", rows, RABBIT_RATES,
+                                                ("rssBytes", "uptimeSeconds"))
+             for suffix, rows in rabbit_sets.items() if suffix}
+    return dict(ingest=ingest, **extra,
                 consumer=service_table(root, "consumer-resources.csv", consumer, JVM_RATES,
                                        ("hostCpuPct", "rssBytes", "heapUsedBytes", "heapMaxBytes")),
                 client=service_table(root, "client-resources.csv", client, JVM_RATES,
                                      (*heap, "httpPoolLeased", "httpPoolAvailable", "httpPoolPending",
                                       "httpPoolMax", "httpPoolUtilizationPct")),
-                rabbitmq=service_table(root, "rabbitmq-resources.csv", rabbit, RABBIT_RATES,
+                rabbitmq=service_table(root, "rabbitmq-resources.csv", rabbit_sets[""], RABBIT_RATES,
                                        ("rssBytes", "uptimeSeconds")))
 
 
 def service_report(services):
     rows = [(f"Ingest {host}", service) for host, service in services["ingest"].items()]
     rows.extend((name, services[name.lower()]) for name in ("Consumer", "RabbitMQ", "Client"))
+    rows.extend((f"RabbitMQ{key[8:]}", service) for key, service in services.items()
+                if key.startswith("rabbitmq-"))
     if not any(service["samples"] for _, service in rows):
         return
     print("\nService resources | mean and peak in monitoring-summary.json and *-resources.csv")
