@@ -6,6 +6,23 @@ New Architecture Diagram
 
 ![architecture-v2.png](architecture-v2.png)
 
+Cost optimized before & after
+
+| Role | Before (original deployment in README) | $/h | After (current experiment) | $/h | Change |
+|---|---|---|---|---|---|
+| Ingest | 4 servers (EC1 t2.micro + 3 × t3.micro) | 0.043 | 2 × t3.micro | 0.021 | -51.4% |
+| Consumer | t3.large | 0.083 | t3.micro | 0.010 | -87.5% |
+| RabbitMQ | 1 × c7a.large | 0.103 | 2 × t3.micro (sharded) | 0.021 | -79.7% |
+| MongoDB | t3.large | 0.083 | t3.micro | 0.010 | -87.5% |
+| Redis | t3.large | 0.083 | t3.micro | 0.010 | -87.5% |
+| Client | t3.medium | 0.042 | t3.micro | 0.010 | -75.0% |
+| ALB | none | 0.000 | 1 ALB (base fee) | 0.023 | new |
+| **Total** | | **$0.437** | | **$0.106** | **-75.8%** |
+| Throughput (req/s) | 12,706 (README 500K baseline) | | 13,071 (run 220426) | | +2.9% |
+| Throughput per $/hour (est.) | about 29,100 | | about 123,700 | | +325% (4.2x) |
+
+Notes: on-demand Linux list prices, compute only (no EBS, public IPv4, data transfer or ALB LCU fees). The c7a.large price (about $0.1026/h) is unverified, so please check it before you publish. The two runs used different settings, so this compares cost at similar throughput, not a controlled experiment.
+
 Apply sharding on RabbitMQ
 ![sharding-before-after.png](sharding-before-after.png)
 ### Deployment
